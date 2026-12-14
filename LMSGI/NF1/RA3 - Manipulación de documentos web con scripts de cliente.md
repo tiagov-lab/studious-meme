@@ -1,1 +1,1 @@
-- [ ] TODO(tiago): Completar los apuntes de este RA.
+- [ ] TODO: Completar los apuntes de este RA.
