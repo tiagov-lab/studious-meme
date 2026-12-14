@@ -46,12 +46,14 @@ En este repositorio, el sitio de Pages será público. Para usar Pages con un
 repositorio personal privado, la cuenta necesita GitHub Pro.
 Consulta las [reglas de visibilidad de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-1. En **Settings → Pages**, elige **GitHub Actions** como origen.
-2. En **Actions → Generar los apuntes en HTML**, pulsa **Run workflow** en `main`.
-3. Marca la opción **Publicar los apuntes en GitHub Pages con acceso público** y ejecuta el flujo.
-4. Cuando termine el despliegue, abre <https://tiagov-lab.github.io/studious-meme/>.
+En **Settings → Pages**, elige **GitHub Actions** como origen. Cada push a
+`main` genera el sitio y lo publica si la generación termina con éxito.
+El sitio está disponible en <https://tiagov-lab.github.io/studious-meme/>.
 
-Vuelve a ejecutar el flujo con esa opción para publicar cambios en el sitio.
+Para publicar de forma manual, abre **Actions → Generar los apuntes en HTML**,
+pulsa **Run workflow** en `main` y marca **Publicar los apuntes en GitHub Pages
+con acceso público**. Si dejas la opción desmarcada, el flujo solo genera el
+artefacto `apuntes-web`.
 
 ### Vista previa local
 

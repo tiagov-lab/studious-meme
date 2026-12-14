@@ -30,8 +30,8 @@ jobs:
         with:
           quartz-version: 5.5.0
           directory: ${{ steps.content.outputs.path }}
-          base-url: ${{ inputs.publish_pages && github.ref == 'refs/heads/main' && 'tiagov-lab.github.io/studious-meme' || '' }}
-          upload-pages-artifact: ${{ inputs.publish_pages && github.ref == 'refs/heads/main' }}
+          base-url: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish_pages) && 'tiagov-lab.github.io/studious-meme' || '' }}
+          upload-pages-artifact: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish_pages) }}
       - uses: actions/upload-artifact@v7
         with:
           name: apuntes-web
@@ -39,7 +39,7 @@ jobs:
           if-no-files-found: error
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish_pages)
     needs: build
     runs-on: ubuntu-latest
     permissions:
