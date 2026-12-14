@@ -64,20 +64,25 @@ Cada apunte de tema sirve como guía de estudio. Después de leerlo, el lector p
 
 El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` y `LMSGI`). No edites los archivos generados.
 
-- Consulta los requisitos y los pasos de instalación, uso y generación en el apartado «Generar los PDFs» de `README.md`.
-- Ejecuta `tools/build.py [MODULE ...]`. El script prepara los apuntes y después ejecuta `pandoc` con el escritor y el motor de Typst. La opción `--md-only` solo escribe `build/<MODULE>.md`.
-- El script guarda el resultado en `dist/<MODULE>.pdf`. Git ignora `dist/`.
+- Consulta los requisitos y los comandos de instalación y uso en el apartado «Generar los PDFs» de `README.md`.
+- El punto de entrada es `tools/build.py [MODULE ...]`.
+- Git ignora `build/` y `dist/`.
 - Usa un estilo académico sencillo. Aplica el estilo predeterminado de Typst con texto en tipografía con remates y sin color.
-- Ordena el contenido de cada PDF por módulo, NF, RA y tema. Usa el número en cada nivel.
-- `mmdc` convierte cada bloque Mermaid a SVG en `build/diagrams/`. Typst inserta los archivos SVG.
-- `tools/build.py` mueve las respuestas de cada bloque `<details>` a un apartado al final de su RA. Las preguntas quedan al final de su apunte.
-- Las líneas `TODO:` se incluyen en el PDF. Ejecuta `tools/build.py --no-todos` para quitar las marcas actuales y las antiguas.
 - Escribe los apuntes en Markdown sencillo. Usa solo elementos que Pandoc pueda convertir.
   - Encabezados y viñetas.
   - Tablas y bloques de código delimitados.
   - Enlaces, negrita y bloques `<details>`.
 - Las herramientas necesarias son `typst`, `pandoc` y `mmdc`. En el equipo `thinky`, las tres están en `~/.local/bin`.
-- `tools/mermaid.json` desactiva las etiquetas HTML para que Typst pueda mostrar el texto de los SVG.
+
+### Pasos del script
+
+1. Recorre `<MÓDULO>/NF<n>/RA<n>` por módulo. Ordena los NF, RA y temas por número. Coloca el resumen de cada RA antes de sus temas.
+2. Conserva las marcas `TODO:` por defecto. Si se usa `--no-todos`, quita las marcas actuales y las antiguas.
+3. Mueve las respuestas de cada bloque `<details>` a un apartado `Respuestas` al final de su RA. Las preguntas quedan al final de cada apunte.
+4. Convierte los bloques Mermaid a SVG en `build/diagrams/` con `mmdc`. El archivo `tools/mermaid.json` desactiva las etiquetas HTML para que Typst pueda mostrar el texto de los SVG. Con `--md-only`, el script omite la conversión a SVG.
+5. Ajusta el nivel de los encabezados de los temas para que cada RA sea un capítulo.
+6. Escribe `build/<MODULE>.md`.
+7. Ejecuta `pandoc` con el escritor de Typst y la opción `--pdf-engine=typst` para generar `dist/<MODULE>.pdf`. Con `--md-only`, omite este paso.
 
 ## Git
 

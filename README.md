@@ -33,9 +33,11 @@ Un script genera un PDF por módulo (`BD`, `ED`, `DASP`, `LMSGI`) en `dist/`.
 - Node.js y [`mmdc`](https://github.com/mermaid-js/mermaid-cli) (mermaid-cli). Solo hace falta para los diagramas Mermaid. `mmdc` descarga su propio Chromium al instalarse.
 - Los tres programas deben estar en el `PATH`.
 
-### Instalación (sin sudo, en `~/.local/bin`)
+### Instalación en Linux x86_64 (sin sudo, en `~/.local/bin`)
 
 ```bash
+mkdir -p ~/.local/bin
+
 # pandoc
 curl -sL -o pandoc.tgz https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
 tar xzf pandoc.tgz && cp pandoc-3.14/bin/pandoc ~/.local/bin/
@@ -43,28 +45,48 @@ tar xzf pandoc.tgz && cp pandoc-3.14/bin/pandoc ~/.local/bin/
 # mmdc (mermaid-cli)
 npm install -g --prefix ~/.local @mermaid-js/mermaid-cli
 
-# typst: descarga el binario de la página de releases y cópialo a ~/.local/bin/
+# typst
+(
+  typst_tmp=$(mktemp -d) || exit 1
+  trap 'rm -rf -- "$typst_tmp"' EXIT
+  curl -fLSs -o "$typst_tmp/typst.tar.xz" https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz &&
+    tar -xJf "$typst_tmp/typst.tar.xz" -C "$typst_tmp" &&
+    install -m 755 "$typst_tmp/typst-x86_64-unknown-linux-musl/typst" ~/.local/bin/typst
+)
 ```
 
-### Uso
+### Instalación en Windows (PowerShell)
+
+```powershell
+winget install --exact --id Python.Python.3.14
+winget install --exact --id Typst.Typst
+winget install --exact --id JohnMacFarlane.Pandoc
+winget install --exact --id OpenJS.NodeJS.LTS
+```
+
+Cierra PowerShell y vuelve a abrirlo para cargar el `PATH` actualizado. Instala Mermaid CLI en la nueva ventana.
+
+```powershell
+npm.cmd install --global @mermaid-js/mermaid-cli
+$env:Path += ";$(npm.cmd config get prefix)"
+```
+
+### Uso en Linux
 
 ```bash
-tools/build.py            # los cuatro módulos
-tools/build.py BD ED      # solo los módulos indicados
-tools/build.py --no-todos # PDFs sin las marcas TODO
-tools/build.py --md-only  # solo escribe build/<MÓDULO>.md, sin pandoc ni typst
+tools/build.py             # los cuatro módulos
+tools/build.py BD ED       # solo los módulos indicados
+tools/build.py --no-todos   # PDFs sin las marcas TODO
+tools/build.py --md-only    # genera el Markdown sin compilar los PDF
 ```
 
-### Pasos del script
+### Uso en Windows (PowerShell)
 
-1. Recorre `<MÓDULO>/NF<n>/RA<n>`. Orden: NF, RA, tema (por número). El resumen del RA va primero.
-2. Mantiene las líneas `TODO:` y las marcas antiguas equivalentes en el PDF. Con `--no-todos` las quita.
-3. Mueve cada bloque `<details>` (respuestas) a una sección `Respuestas` al final de su RA.
-4. Convierte cada bloque `mermaid` en un SVG con `mmdc` (`build/diagrams/`, configuración en `tools/mermaid.json`).
-5. Baja el nivel de los encabezados de los temas, para que cada RA sea un capítulo.
-6. Escribe `build/<MÓDULO>.md`.
-7. Ejecuta `pandoc` con `--pdf-engine=typst` y escribe `dist/<MÓDULO>.pdf`.
+En la misma ventana de PowerShell, abre la carpeta del repositorio y ejecuta el comando que necesites.
 
-`build/` y `dist/` no se versionan. No edites los archivos generados.
-
-Las reglas completas para agentes están en [AGENTS.md](AGENTS.md).
+```powershell
+python .\tools\build.py             # los cuatro módulos
+python .\tools\build.py BD ED       # solo los módulos indicados
+python .\tools\build.py --no-todos  # PDFs sin las marcas TODO
+python .\tools\build.py --md-only   # genera el Markdown sin compilar los PDF
+```

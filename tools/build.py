@@ -62,9 +62,9 @@ def render_mermaid(text, use_mmdc):
         src = BUILD / "diagrams" / f"{name}.mmd"
         svg = src.with_suffix(".svg")
         src.parent.mkdir(parents=True, exist_ok=True)
-        src.write_text(code + "\n")
+        src.write_text(code + "\n", encoding="utf-8")
         if use_mmdc and not svg.exists():
-            cmd = ["mmdc", "-i", str(src), "-o", str(svg), "-q",
+            cmd = [shutil.which("mmdc") or "mmdc", "-i", str(src), "-o", str(svg), "-q",
                    "-c", str(ROOT / "tools" / "mermaid.json")]
             subprocess.run(cmd, check=True)
         return f"![](diagrams/{name}.svg)"
@@ -110,7 +110,7 @@ def build_module(mod, use_mmdc, keep_todos=True):
         for ra in sorted(nf.iterdir(), key=lambda p: num_key(p.name)):
             ra_answers, ra_title = [], ra.stem
             for path, shift in ra_files(ra):
-                text = path.read_text()
+                text = path.read_text(encoding="utf-8")
                 if not keep_todos:
                     text = TODO.sub("", text)
                 text, answers = extract_answers(text)
@@ -128,7 +128,7 @@ def build_module(mod, use_mmdc, keep_todos=True):
                 parts.append("\n".join(key))
     BUILD.mkdir(exist_ok=True)
     md = BUILD / f"{mod}.md"
-    md.write_text("\n\n".join(parts))
+    md.write_text("\n\n".join(parts), encoding="utf-8")
     return md
 
 
