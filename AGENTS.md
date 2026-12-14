@@ -65,6 +65,7 @@ Each topic note is a study guide. After reading it, the reader can pass a self-t
 
 The end result is one PDF per materia (`BD`, `ED`, `DASP`, `LMSGI`). A script builds them from the notes. Do not edit generated files.
 
+- Docs for requirements, install steps, usage and build steps: `README.md`, section "Generar los PDFs".
 - Script: `tools/build.py [MODULE ...]`. Pipeline: preprocess in `tools/build.py`, then `pandoc` (typst writer and typst engine). `--md-only` writes only `build/<MODULE>.md`.
 - Output goes to `dist/<MODULE>.pdf`. `dist/` is gitignored.
 - Style: plain academic. Default typst look, serif body, no color.
