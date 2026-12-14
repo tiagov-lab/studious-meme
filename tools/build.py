@@ -215,6 +215,23 @@ def build_module(mod, use_mmdc, keep_todos=True):
     return md
 
 
+def subject_index(mod, definitions):
+    """Select PDF entries without changing the definition registry or links."""
+    selection = ROOT / "tools" / f"{mod}.index.json"
+    if selection.exists():
+        labels = json.loads(selection.read_text(encoding="utf-8"))
+    else:
+        labels = {anchor: item["term"] for anchor, item in definitions.items()}
+    entries = [
+        f'({json.dumps(label, ensure_ascii=False)}, <{anchor}>),'
+        for anchor, label in labels.items() if anchor in definitions
+    ]
+    if not entries:
+        return ""
+    template = (ROOT / "tools/subject-index.typ").read_text(encoding="utf-8")
+    return template.replace("// definitions", "\n".join(entries))
+
+
 def main(argv):
     md_only = "--md-only" in argv
     mods = [a for a in argv if not a.startswith("--")] or list(MODULES)
@@ -235,12 +252,7 @@ def main(argv):
         pdf = DIST / f"{mod}.pdf"
         index = BUILD / f"{mod}.index.typ"
         definitions = json.loads((BUILD / f"{mod}.definitions.json").read_text(encoding="utf-8"))
-        entries = [f'({json.dumps(item["term"], ensure_ascii=False)}, <{anchor}>),'
-                   for anchor, item in definitions.items()]
-        template = (ROOT / "tools/subject-index.typ").read_text(encoding="utf-8")
-        if not md.stat().st_size:
-            template = ""
-        index.write_text(template.replace("// definitions", "\n".join(entries)), encoding="utf-8")
+        index.write_text(subject_index(mod, definitions), encoding="utf-8")
         subprocess.run([
             "pandoc", str(md), "-f", "gfm", "--pdf-engine=typst",
             "--lua-filter", str(ROOT / "tools" / "definitions.lua"),

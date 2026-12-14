@@ -23,7 +23,7 @@ Preparamos los apuntes de los cuatro módulos. Incluimos ejemplos resueltos cuan
 
 - `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`: un archivo por tema.
 - Cada carpeta de RA tiene un resumen con los datos comunes.
-- Cada PDF empieza con la tabla de contenidos organizada por núcleo formativo (NF), resultado de aprendizaje (RA) y tema. El índice temático final enlaza los temas y las primeras definiciones en orden alfabético.
+- Cada PDF empieza con la tabla de contenidos organizada por núcleo formativo (NF), resultado de aprendizaje (RA) y tema. El índice temático final ordena los conceptos de consulta por orden alfabético. En BD, `tools/BD.index.json` asocia cada ancla seleccionada con el texto del índice. El registro de definiciones conserva todos los términos.
 - Para localizar una definición en los apuntes de BD, ejecuta `python3 tools/build.py BD --md-only`. Consulta `build/BD.definitions.json`. Cada clave identifica el ancla de la definición. El campo `path` indica el archivo y `line` indica la línea de origen.
 - `DASP` y `LMSGI`: un archivo por RA, con una sección `##` por tema.
 

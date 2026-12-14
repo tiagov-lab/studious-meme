@@ -97,6 +97,7 @@ GROUP BY cliente;
 ### Archivo de resumen del RA
 
 - El PDF de cada módulo empieza con una tabla de contenidos agrupada por NF. Dentro de cada NF, muestra cada RA con sus temas. Enlaza el título del NF al primer RA del grupo. Termina con un índice temático alfabético con enlaces y números de página. No añadas índices a los resúmenes de RA.
+- En el índice temático, selecciona los conceptos que el estudiante buscaría por separado. Agrupa las propiedades que se explican juntas, como las cinco V de Big Data. Deja los títulos del temario en la tabla de contenidos. En BD, actualiza `tools/BD.index.json` al revisar cada tema. Conserva todas las definiciones en los apuntes aunque no aparezcan en el índice.
 - Presenta el caso del RA en un párrafo breve. Empieza cada RA en página nueva. Mantén el flujo de texto entre temas. Deja que el generador inserte los saltos de página.
 - No copies los detalles de los apuntes de cada tema.
 - Presenta aquí el caso común. Si el esquema o el documento XML ya se entiende, inclúyelo en el resumen. Si el tema enseña a construirlo, introduce los datos en el primer ejemplo que los necesite. Usa el mismo conjunto en los demás ejemplos. No enlaces los nombres de las tablas ni los datos del ejemplo al resumen del RA.
