@@ -11,7 +11,7 @@ Este repositorio contiene apuntes compartidos para repasar los exámenes finales
 ## Estructura
 
 - Usa los módulos `BD`, `ED`, `DASP` y `LMSGI`.
-- Usa la ruta `<MÓDULO>/NF<n>/RA<n> - <nombre>/<n.m> - <tema>.md`.
+- Usa la ruta `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`.
 - Cada carpeta de RA tiene un archivo de resumen con el nombre `RA<n> - <nombre>.md`.
 - En `DASP` y `LMSGI` hay un solo archivo por RA. No crees archivos por tema.
 - No cambies el nombre ni la ubicación de los archivos. Usa nombres nuevos cortos para respetar el límite de longitud de las rutas en Windows.
@@ -73,7 +73,7 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
 
 ### Pasos del script
 
-1. Recorre `<MÓDULO>/NF<n>/RA<n>` por módulo. Ordena los NF, RA y temas por número. Coloca el resumen de cada RA antes de sus temas.
+1. Recorre `<MÓDULO>/NF<n> - <tema del NF>/RA<n>` por módulo. Ordena los NF, RA y temas por número. Coloca el resumen de cada RA antes de sus temas.
 2. Conserva las marcas `TODO:` por defecto. Si se usa `--no-todos`, quita las marcas actuales y las antiguas.
 3. Mueve las respuestas de cada bloque `<details>` a un apartado `Respuestas` al final de su RA. Las preguntas quedan al final de cada apunte.
 4. Convierte los bloques Mermaid a SVG en `build/diagrams/` con `mmdc`. El archivo `tools/mermaid.json` desactiva las etiquetas HTML para que Typst pueda mostrar el texto de los SVG. Con `--md-only`, el script omite la conversión a SVG.

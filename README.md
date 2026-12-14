@@ -11,7 +11,7 @@ Apuntes para los exámenes finales del segundo semestre de DAM.
 
 ## Estructura
 
-- `<MÓDULO>/NF<n>/RA<n> - <nombre>/<n.m> - <tema>.md`: un archivo por tema.
+- `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`: un archivo por tema.
 - Cada carpeta de RA tiene un archivo resumen con el índice de temas.
 - `DASP` y `LMSGI`: un archivo por RA, con una sección `##` por tema.
 
