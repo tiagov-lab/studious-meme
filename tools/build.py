@@ -158,12 +158,16 @@ class NoteIndex:
 
 def build_module(mod, use_mmdc, keep_todos=True):
     parts = []
+    chapter_groups = []
     index = NoteIndex()
     for nf in sorted((ROOT / mod).iterdir(), key=lambda p: num_key(p.name.replace("NF", ""))):
         if not nf.is_dir():
             continue
         for ra in sorted(nf.iterdir(), key=lambda p: num_key(p.name)):
-            for path, shift in ra_files(ra):
+            files = ra_files(ra)
+            if files:
+                chapter_groups.append(nf.name)
+            for path, shift in files:
                 text = path.read_text(encoding="utf-8")
                 index.scan(path, text)
                 if ra.is_file() and not text.lstrip().startswith("# "):
@@ -179,6 +183,11 @@ def build_module(mod, use_mmdc, keep_todos=True):
     md.write_text("\n\n".join(parts), encoding="utf-8")
     data = json.dumps(index.definitions, ensure_ascii=False, indent=2, sort_keys=True)
     (BUILD / f"{mod}.definitions.json").write_text(data + "\n", encoding="utf-8")
+    if use_mmdc:
+        template = (ROOT / "tools/contents.typ").read_text(encoding="utf-8")
+        groups = ", ".join(json.dumps(name, ensure_ascii=False) for name in chapter_groups)
+        (BUILD / f"{mod}.contents.typ").write_text(
+            template.replace("// chapter groups", groups + ","), encoding="utf-8")
     return md
 
 
@@ -209,7 +218,7 @@ def main(argv):
         subprocess.run([
             "pandoc", str(md), "-f", "gfm", "--pdf-engine=typst",
             "--lua-filter", str(ROOT / "tools" / "definitions.lua"),
-            "--include-before-body", str(ROOT / "tools/contents.typ"),
+            "--include-before-body", str(BUILD / f"{mod}.contents.typ"),
             "--include-after-body", str(index),
             "--resource-path", str(BUILD),
             "-V", "lang=es", "-V", "papersize=a4",

@@ -1,4 +1,31 @@
-#outline(title: [Tabla de contenidos], depth: 2)
+#heading(outlined: false)[Tabla de contenidos]
+#context {
+  let groups = (
+    // chapter groups
+  )
+  let chapter = 0
+  let previous = none
+  set par(spacing: 0.26em)
+  for h in query(heading) {
+    if not h.outlined or h.level > 2 { continue }
+    let loc = h.location()
+    let is-ra = h.level == 1
+    if is-ra {
+      let group = groups.at(chapter)
+      chapter += 1
+      if group != previous {
+        block(above: 0.85em, sticky: true, link(loc.position(), strong(group)))
+        previous = group
+      }
+    }
+    let number = counter(page).at(loc).first()
+    block(inset: (left: if is-ra { 1em } else { 2.2em }), spacing: 6.5pt,
+      width: 100%, breakable: false, sticky: is-ra,
+      link(loc.position(), [#h.body #box(width: 1fr, repeat[.]) #number])
+    )
+  }
+  assert.eq(chapter, groups.len())
+}
 #pagebreak(weak: true)
 #set page(margin: (x: 25mm, y: 24mm))
 #set text(size: 11.5pt)
