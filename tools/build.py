@@ -3,7 +3,7 @@
 
 Usage: tools/build.py [MODULE ...] [--md-only] [--no-todos]
 
-TODO(tiago) lines stay in the PDF. --no-todos removes them.
+TODO lines stay in the PDF. --no-todos removes them.
 
 Pipeline: notes -> preprocess (this file) -> pandoc (typst writer) -> typst.
 Output: dist/<MODULE>.pdf. Intermediate files: build/.

@@ -71,7 +71,7 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
 - Ordena el contenido de cada PDF por módulo, NF, RA y tema. Usa el número en cada nivel.
 - `mmdc` convierte cada bloque Mermaid a SVG en `build/diagrams/`. Typst inserta los archivos SVG.
 - `tools/build.py` mueve las respuestas de cada bloque `<details>` a un apartado al final de su RA. Las preguntas quedan al final de su apunte.
-- `tools/build.py` quita del PDF las líneas `TODO:`.
+- Las líneas `TODO:` se incluyen en el PDF. Ejecuta `tools/build.py --no-todos` para quitar las marcas actuales y las antiguas.
 - Escribe los apuntes en Markdown sencillo. Usa solo elementos que Pandoc pueda convertir.
   - Encabezados y viñetas.
   - Tablas y bloques de código delimitados.
