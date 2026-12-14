@@ -68,6 +68,23 @@ def render_figures(text, path):
     return re.sub(r"^!\[\]\((figuras/[\w-]+\.svg)\)$", copy, text, flags=re.M)
 
 
+CAPTION = re.compile(
+    r"^!\[\]\((diagrams/[\w.-]+\.svg)\)\n\n\*\*(Figura \d+\.)\*\* \*(.+)\*$", flags=re.M)
+
+
+def typst_escape(text):
+    return re.sub(r"([\\#$*_@<>\[\]`~])", r"\\\1", text)
+
+
+def render_captions(text):
+    """Muestra B: figure and caption stay together; caption is centered, 8 pt serif."""
+    def block(m):
+        return ("```{=typst}\n#align(center, block(breakable: false)[\n"
+                f"#image(\"build/{m[1]}\")\n#v(2pt)\n"
+                f"#text(size: 8pt)[*{m[2]}* {typst_escape(m[3])}]\n])\n```")
+    return CAPTION.sub(block, text)
+
+
 def render_mermaid(text, use_mmdc):
     def sub(m):
         code = m.group(1)
@@ -194,6 +211,7 @@ def build_module(mod, use_mmdc, keep_todos=True):
                     text = TODO.sub("", text)
                 text = render_figures(text, path)
                 text = render_mermaid(text, use_mmdc)
+                text = render_captions(text)
                 text = shift_headings(text, shift)
                 chapter.append(text)
             if chapter and (not use_mmdc or has_notes(chapter)):
@@ -254,7 +272,7 @@ def main(argv):
         definitions = json.loads((BUILD / f"{mod}.definitions.json").read_text(encoding="utf-8"))
         index.write_text(subject_index(mod, definitions), encoding="utf-8")
         subprocess.run([
-            "pandoc", str(md), "-f", "gfm", "--pdf-engine=typst",
+            "pandoc", str(md), "-f", "gfm+raw_attribute", "--pdf-engine=typst",
             "--lua-filter", str(ROOT / "tools" / "definitions.lua"),
             "--include-before-body", str(BUILD / f"{mod}.contents.typ"),
             "--include-after-body", str(index),
