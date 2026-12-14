@@ -9,11 +9,13 @@ Pipeline: notes -> preprocess (this file) -> pandoc (typst writer) -> typst.
 Output: dist/<MODULE>.pdf. Intermediate files: build/.
 """
 import hashlib
+import json
 import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
@@ -29,8 +31,6 @@ MODULES = {
 FENCE = re.compile(r"^\s*(```|~~~)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 MERMAID = re.compile(r"```mermaid[ \t]*\n(.*?)\n```", re.S)
-DETAILS = re.compile(r"<details[^>]*>(.*?)</details>", re.S | re.I)
-SUMMARY = re.compile(r"<summary>.*?</summary>", re.S | re.I)
 TODO = re.compile(r"^\s*(?:-[ \t]+\[[ xX]\][ \t]+)?TODO(?:\(tiago\))?:.*\n?", re.M)
 
 
@@ -72,25 +72,6 @@ def render_mermaid(text, use_mmdc):
     return MERMAID.sub(sub, text)
 
 
-def extract_answers(text):
-    """Remove <details> blocks. Return (text, [(label, body)])."""
-    answers, label = [], "Respuestas"
-    out, pos = [], 0
-    for m in DETAILS.finditer(text):
-        before = text[pos:m.start()]
-        for line in before.splitlines():
-            h = HEADING.match(line)
-            if h and "autoevaluaci" not in h.group(2).lower():
-                label = h.group(2).strip()
-        body = SUMMARY.sub("", m.group(1)).strip()
-        answers.append((label, body))
-        out.append(before)
-        out.append("_Respuestas: ver la clave al final del RA._")
-        pos = m.end()
-    out.append(text[pos:])
-    return "".join(out), answers
-
-
 def ra_files(entry):
     if entry.is_file():
         return [(entry, 0)]
@@ -102,33 +83,102 @@ def ra_files(entry):
             for p in files]
 
 
+DEFINITION = re.compile(r'<a id="(def-[a-z0-9-]+)"></a>\*\*([^*]+)\*\*')
+REFERENCE = re.compile(r'\[[^\]]+\]\(<?([^#>)]*)#(def-[^>)]+)>?\)')
+REDUNDANT = {"idea clave", "explicación", "índice", "índice temático", "tabla de contenidos"}
+DEFERRED = re.compile(r"^(prácticas?|ejercicios?|respuestas?|soluciones?|tarjetas de anki)\b")
+
+
+class NoteIndex:
+    """Check each source line and resolve references after reading the module."""
+
+    def __init__(self):
+        self.definitions = {}
+        self.terms = {}
+        self.references = []
+
+    def scan(self, path, text):
+        source = path.relative_to(ROOT).as_posix()
+        seen = set()
+        closing = None
+        for number, line in enumerate(text.splitlines(), 1):
+            where = f"{source}:{number}"
+            if closing:
+                if closing.fullmatch(line):
+                    closing = None
+                continue
+            fence = re.match(r'^\s*(`{3,}|~{3,})(.*)$', line)
+            if fence:
+                mark, language = fence.groups()
+                if not language.strip():
+                    raise ValueError(f"{where}: falta el lenguaje del bloque")
+                closing = re.compile(r'\s*' + mark[0] + '{' + str(len(mark)) + r',}\s*')
+                continue
+            heading = HEADING.match(line.strip())
+            if heading:
+                title = heading[2].strip(' #*:').casefold()
+                if DEFERRED.match(title):
+                    raise ValueError(f"{where}: apartado aplazado «{heading[2]}»")
+                if title in REDUNDANT:
+                    raise ValueError(f"{where}: encabezado redundante «{heading[2]}»")
+                if heading[1] == "##" and path.relative_to(ROOT).parts[0] in ("DASP", "LMSGI"):
+                    seen.clear()
+
+            prose = re.sub(r'(`+).*?\1', '', line)
+            if re.search(r'<details\b', prose, re.I):
+                raise ValueError(f"{where}: bloque de respuestas aplazado")
+            if re.search(r'\]\(<?(?:[^()#]*/)?RA\d+[^#)]*\.md>?\)', prose, re.I):
+                raise ValueError(f"{where}: enlaza la definición en lugar del resumen del RA")
+            if '<a id="def-' in DEFINITION.sub('', prose):
+                raise ValueError(f"{where}: ancla de definición sin término en negrita")
+            for anchor, term in DEFINITION.findall(prose):
+                key = " ".join(term.casefold().split())
+                if anchor in self.definitions or key in self.terms:
+                    first = self.terms.get(key, anchor)
+                    origin = self.definitions[first]
+                    raise ValueError(f"{where}: definición duplicada. Usa {origin['path']}"
+                                     f":{origin['line']}#{first}")
+                self.terms[key] = anchor
+                self.definitions[anchor] = dict(term=term, path=source, line=number)
+            for target, anchor in REFERENCE.findall(prose):
+                if anchor in seen:
+                    raise ValueError(f"{where}: enlace repetido a #{anchor}")
+                seen.add(anchor)
+                destination = path.parent / unquote(target) if target else path
+                self.references.append((where, destination.resolve(), anchor))
+        if closing:
+            raise ValueError(f"{source}: bloque de código sin cerrar")
+
+    def validate(self):
+        for where, path, anchor in self.references:
+            definition = self.definitions.get(anchor)
+            if not definition or path != (ROOT / definition["path"]).resolve():
+                raise ValueError(f"{where}: destino incorrecto para #{anchor}")
+
+
 def build_module(mod, use_mmdc, keep_todos=True):
     parts = []
+    index = NoteIndex()
     for nf in sorted((ROOT / mod).iterdir(), key=lambda p: num_key(p.name.replace("NF", ""))):
         if not nf.is_dir():
             continue
         for ra in sorted(nf.iterdir(), key=lambda p: num_key(p.name)):
-            ra_answers, ra_title = [], ra.stem
             for path, shift in ra_files(ra):
                 text = path.read_text(encoding="utf-8")
+                index.scan(path, text)
+                if ra.is_file() and not text.lstrip().startswith("# "):
+                    text = f"# {ra.stem}\n\n{text}"
                 if not keep_todos:
                     text = TODO.sub("", text)
-                text, answers = extract_answers(text)
                 text = render_mermaid(text, use_mmdc)
                 text = shift_headings(text, shift)
                 parts.append(text)
-                ra_answers += answers
-                if is_overview(path) or ra.is_file():
-                    m = HEADING.match(text.splitlines()[0]) if text.strip() else None
-                    ra_title = m.group(2) if m else ra_title
-            if ra_answers:
-                key = [f"# Respuestas: {ra_title}\n"]
-                for label, body in ra_answers:
-                    key.append(f"## {label}\n\n{body}\n")
-                parts.append("\n".join(key))
+    index.validate()
     BUILD.mkdir(exist_ok=True)
     md = BUILD / f"{mod}.md"
     md.write_text("\n\n".join(parts), encoding="utf-8")
+    data = json.dumps(index.definitions, ensure_ascii=False, indent=2, sort_keys=True)
+    (BUILD / f"{mod}.definitions.json").write_text(data + "\n", encoding="utf-8")
     return md
 
 
@@ -150,9 +200,18 @@ def main(argv):
         if md_only:
             continue
         pdf = DIST / f"{mod}.pdf"
+        index = BUILD / f"{mod}.index.typ"
+        definitions = json.loads((BUILD / f"{mod}.definitions.json").read_text(encoding="utf-8"))
+        entries = [f'({json.dumps(item["term"], ensure_ascii=False)}, <{anchor}>),'
+                   for anchor, item in definitions.items()]
+        template = (ROOT / "tools/subject-index.typ").read_text(encoding="utf-8")
+        index.write_text(template.replace("// definitions", "\n".join(entries)), encoding="utf-8")
         subprocess.run([
             "pandoc", str(md), "-f", "gfm", "--pdf-engine=typst",
-            "--toc", "--resource-path", str(BUILD),
+            "--lua-filter", str(ROOT / "tools" / "definitions.lua"),
+            "--include-before-body", str(ROOT / "tools/contents.typ"),
+            "--include-after-body", str(index),
+            "--resource-path", str(BUILD),
             "-V", "lang=es", "-V", "papersize=a4",
             "-M", f"title={mod}: {MODULES[mod]}",
             "-o", str(pdf),
@@ -161,4 +220,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    try:
+        main(sys.argv[1:])
+    except ValueError as error:
+        sys.exit(str(error))
