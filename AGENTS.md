@@ -1,81 +1,85 @@
 # AGENTS.md
 
-This repo holds shared study notes for the second-semester final exams of DAM (Spanish vocational degree). The notes are for revision. The exams are practical.
+Este repositorio contiene apuntes compartidos para repasar los exámenes finales del segundo semestre de Desarrollo de Aplicaciones Multiplataforma (DAM). Los exámenes son prácticos.
 
-## Role of the agent
+## Función del agente
 
-- Write and revise the notes with the team. Follow the note format below.
-- Add missing rules or examples when the course material supports them. Mark gaps that need review with a `TODO:` line.
-- Mark doubtful text with a `TODO:` line and keep it available for review.
+- Escribe y revisa los apuntes con el equipo. Sigue el formato que se indica en este archivo.
+- Añade las reglas o los ejemplos que falten si el material del curso los respalda. Marca con una línea `TODO:` lo que quede por revisar.
+- Marca el texto dudoso con una línea `TODO:` y consérvalo para su revisión.
 
-## Layout
+## Estructura
 
-- Modules: `BD`, `ED`, `DASP`, `LMSGI`.
-- Path: `<MODULE>/NF<n>/RA<n> - <name>/<n.m> - <topic>.md`.
-- Each RA folder has one overview file `RA<n> - <name>.md`.
-- `DASP` and `LMSGI` have one file per RA. No topic files.
-- Never rename or move a file. The names are short for the Windows path limit. Keep new names short.
+- Usa los módulos `BD`, `ED`, `DASP` y `LMSGI`.
+- Usa la ruta `<MÓDULO>/NF<n>/RA<n> - <nombre>/<n.m> - <tema>.md`.
+- Cada carpeta de RA tiene un archivo de resumen con el nombre `RA<n> - <nombre>.md`.
+- En `DASP` y `LMSGI` hay un solo archivo por RA. No crees archivos por tema.
+- No cambies el nombre ni la ubicación de los archivos. Usa nombres nuevos cortos para respetar el límite de longitud de las rutas en Windows.
 
-## Language
+## Idioma
 
-- Prose in Spanish.
-- Technical keywords stay as the course writes them (`SELECT`, `GROUP BY`, `JOIN`).
-- Tag every fenced code block with its language.
+- Escribe el texto en español.
+- Conserva las palabras clave técnicas tal como aparecen en el curso (`SELECT`, `GROUP BY` y `JOIN`).
+- Indica el lenguaje de cada bloque de código delimitado.
 
-## Note format
+## Formato de los apuntes
 
-Each topic note is a study guide. After reading it, the reader can pass a self-test on the topic.
+Cada apunte de tema sirve como guía de estudio. Después de leerlo, el lector puede superar una autoevaluación sobre el tema.
 
-- Short paragraphs are allowed. Use bullets for lists.
-- Define each new term inline in bold at first use: `**Término**: definición en una frase.`
-- If a note already defined the term, link to that note with a relative markdown link. Example: `[Consultas de resumen](../RA3 - Consultas de datos/3.3 - Consultas de resumen.md)`. Do not redefine it.
-- Each time the note mentions code, add an example code block.
-- Section order is free. Choose the order that teaches the topic best.
-- End each note with a `## Autoevaluación` section:
-  - 3 to 5 practical questions.
-  - Hide the answers in a `<details>` block.
+- Puedes usar párrafos cortos. Usa viñetas para las listas.
+- Define cada término nuevo en el texto la primera vez que aparezca. Escribe el término en negrita con el formato `**Término**: definición en una frase.`
+- Si otro apunte ya define el término, enlaza a ese apunte con un enlace relativo de Markdown. Por ejemplo, `[Consultas de resumen](../RA3 - Consultas de datos/3.3 - Consultas de resumen.md)`. No repitas la definición.
+- Cada vez que menciones código, incluye un bloque con un ejemplo.
+- Ordena los apartados para facilitar el aprendizaje.
+- Termina cada apunte con un apartado `## Autoevaluación`.
+  - Incluye de 3 a 5 preguntas prácticas.
+  - Oculta las respuestas en un bloque `<details>`.
 
-### RA overview file
+### Archivo de resumen del RA
 
-- A topic index with relative links.
-- A 2 to 3 line summary per topic.
-- Do not copy detail from the topic notes.
+- Incluye un índice de temas con enlaces relativos.
+- Resume cada tema en 2 o 3 líneas.
+- No copies los detalles de los apuntes de cada tema.
 
-### Single-file RAs (DASP, LMSGI)
+### RA con un solo archivo (DASP y LMSGI)
 
-- One `##` section per topic.
-- Each section follows the topic note format, including its own `Autoevaluación`.
+- Usa un encabezado de nivel `##` por tema.
+- Aplica el formato de los apuntes de tema a cada apartado e incluye su propia `Autoevaluación`.
 
-## Code dialects
+## Lenguajes y dialectos
 
-- `BD`: MySQL/MariaDB by default.
-- `BD` notes 4.4, 4.5 and all of RA5: T-SQL.
-- `BD` RA7 (NoSQL): MongoDB.
-- `ED`: Java (JUnit for tests). Git commands in `bash` blocks (4.3 and 4.4).
-- `LMSGI`: XML, XSD, XSLT, XPath, JSON. Also HTML, CSS, JavaScript where the RA needs them.
+- En `BD`, usa MySQL/MariaDB por defecto.
+- En los apuntes 4.4 y 4.5 de `BD` y en todo el RA5, usa T-SQL.
+- En el RA7 de `BD` (NoSQL), usa MongoDB.
+- En `ED`, usa Java y JUnit para las pruebas. En los apuntes 4.3 y 4.4, pon los comandos de Git en bloques `bash`.
+- En `LMSGI`, usa XML, XSD, XSLT, XPath y JSON. Usa también HTML, CSS y JavaScript cuando el RA los requiera.
 
-## Diagrams
+## Diagramas
 
-- `ED` UML diagrams (clases, secuencia, casos de uso, actividad, estados) use Mermaid code blocks.
-- Each diagram has a one-line caption.
-- The PDF build renders each Mermaid block to SVG with `mmdc`.
+- En `ED`, usa bloques Mermaid para los diagramas UML de clases, secuencia, casos de uso, actividad y estados.
+- Añade un pie de una línea a cada diagrama.
+- Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
 
-## PDF build
+## Generación de los PDF
 
-The end result is one PDF per materia (`BD`, `ED`, `DASP`, `LMSGI`). A script builds them from the notes. Do not edit generated files.
+El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` y `LMSGI`). No edites los archivos generados.
 
-- Docs for requirements, install steps, usage and build steps: `README.md`, section "Generar los PDFs".
-- Script: `tools/build.py [MODULE ...]`. Pipeline: preprocess in `tools/build.py`, then `pandoc` (typst writer and typst engine). `--md-only` writes only `build/<MODULE>.md`.
-- Output goes to `dist/<MODULE>.pdf`. `dist/` is gitignored.
-- Style: plain academic. Default typst look, serif body, no color.
-- Order in each PDF: module, NF, RA, topic, by number.
-- Mermaid blocks: `mmdc` renders each block to SVG in `build/diagrams/`. Typst embeds the SVG.
-- Self-test answers: `tools/build.py` moves each `<details>` block into an answer key. The key sits at the end of its RA. Questions stay at the end of their note.
-- `tools/build.py` removes `TODO:` lines from the PDF.
-- Write notes in plain markdown. Use only features that pandoc converts: headings, bullets, tables, fenced code, links, bold, `<details>`.
-- Required tools: `typst`, `pandoc`, `mmdc`. On thinky all three sit in `~/.local/bin`. `tools/mermaid.json` turns off HTML labels so typst renders the SVG text.
+- Consulta los requisitos y los pasos de instalación, uso y generación en el apartado «Generar los PDFs» de `README.md`.
+- Ejecuta `tools/build.py [MODULE ...]`. El script prepara los apuntes y después ejecuta `pandoc` con el escritor y el motor de Typst. La opción `--md-only` solo escribe `build/<MODULE>.md`.
+- El script guarda el resultado en `dist/<MODULE>.pdf`. Git ignora `dist/`.
+- Usa un estilo académico sencillo. Aplica el estilo predeterminado de Typst con texto en tipografía con remates y sin color.
+- Ordena el contenido de cada PDF por módulo, NF, RA y tema. Usa el número en cada nivel.
+- `mmdc` convierte cada bloque Mermaid a SVG en `build/diagrams/`. Typst inserta los archivos SVG.
+- `tools/build.py` mueve las respuestas de cada bloque `<details>` a un apartado al final de su RA. Las preguntas quedan al final de su apunte.
+- `tools/build.py` quita del PDF las líneas `TODO:`.
+- Escribe los apuntes en Markdown sencillo. Usa solo elementos que Pandoc pueda convertir.
+  - Encabezados y viñetas.
+  - Tablas y bloques de código delimitados.
+  - Enlaces, negrita y bloques `<details>`.
+- Las herramientas necesarias son `typst`, `pandoc` y `mmdc`. En el equipo `thinky`, las tres están en `~/.local/bin`.
+- `tools/mermaid.json` desactiva las etiquetas HTML para que Typst pueda mostrar el texto de los SVG.
 
 ## Git
 
-- Small commits. One commit per note.
-- Message format: `<MODULE> <RA.topic>: <change>`. Example: `BD 3.3: add GROUP BY example`.
+- Haz commits pequeños. Haz un commit por apunte.
+- Usa el formato `<MÓDULO> <RA.tema>: <cambio>`. Por ejemplo, `BD 3.3: añade un ejemplo de GROUP BY`.
