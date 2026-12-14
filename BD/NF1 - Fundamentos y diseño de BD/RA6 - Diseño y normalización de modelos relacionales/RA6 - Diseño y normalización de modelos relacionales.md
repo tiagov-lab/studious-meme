@@ -1,3 +1,3 @@
 # RA6 - Interpretación de Diagramas Entidad/Relación
 
-- [ ] TODO: Añadir el índice y los resúmenes de los temas.
+- [ ] TODO: Presentar el caso común del RA y los datos de los ejemplos.
