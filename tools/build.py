@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build one PDF per materia from the markdown notes.
 
-Usage: tools/build.py [MODULE ...] [--md-only]
+Usage: tools/build.py [MODULE ...] [--md-only] [--no-todos]
+
+TODO(tiago) lines stay in the PDF. --no-todos removes them.
 
 Pipeline: notes -> preprocess (this file) -> pandoc (typst writer) -> typst.
 Output: dist/<MODULE>.pdf. Intermediate files: build/.
@@ -100,7 +102,7 @@ def ra_files(entry):
             for p in files]
 
 
-def build_module(mod, use_mmdc):
+def build_module(mod, use_mmdc, keep_todos=True):
     parts = []
     for nf in sorted((ROOT / mod).iterdir(), key=lambda p: num_key(p.name.replace("NF", ""))):
         if not nf.is_dir():
@@ -109,7 +111,8 @@ def build_module(mod, use_mmdc):
             ra_answers, ra_title = [], ra.stem
             for path, shift in ra_files(ra):
                 text = path.read_text()
-                text = TODO.sub("", text)
+                if not keep_todos:
+                    text = TODO.sub("", text)
                 text, answers = extract_answers(text)
                 text = render_mermaid(text, use_mmdc)
                 text = shift_headings(text, shift)
@@ -141,7 +144,8 @@ def main(argv):
         sys.exit("missing tools: " + ", ".join(missing))
     DIST.mkdir(exist_ok=True)
     for mod in mods:
-        md = build_module(mod, use_mmdc=not md_only)
+        md = build_module(mod, use_mmdc=not md_only,
+                          keep_todos="--no-todos" not in argv)
         print(f"{mod}: {md.relative_to(ROOT)}")
         if md_only:
             continue
