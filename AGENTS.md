@@ -137,6 +137,7 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
 
 1. Recorre `<MÓDULO>/NF<n> - <tema del NF>/RA<n>` por módulo. Ordena los NF, RA y temas por número. Coloca el resumen de cada RA antes de sus temas.
 2. Conserva las marcas `TODO:` por defecto. Si se usa `--no-todos`, quita las marcas actuales y las antiguas.
+   El PDF omite los RA que solo contienen títulos y tareas pendientes. Los índices solo incluyen los RA publicados. Si el módulo aún no tiene apuntes, el PDF muestra un aviso en una página.
 3. Rechaza las secciones de ejercicios y los bloques de respuestas durante la fase actual.
 4. Convierte los bloques Mermaid a SVG en `build/diagrams/` con `mmdc`. El archivo `tools/mermaid.json` desactiva las etiquetas HTML para que Typst pueda mostrar el texto de los SVG. Con `--md-only`, el script omite la conversión a SVG.
 5. Ajusta el nivel de los encabezados de los temas para que cada RA sea un capítulo.

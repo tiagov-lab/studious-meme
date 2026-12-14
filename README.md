@@ -109,6 +109,8 @@ Abre <http://localhost:8080>.
 
 Un script genera un PDF por módulo (`BD`, `ED`, `DASP`, `LMSGI`) en `dist/`.
 
+El PDF omite los RA que solo contienen títulos y tareas pendientes. Los índices solo incluyen los RA publicados. Si el módulo aún no tiene apuntes, el PDF muestra un aviso en una página.
+
 ### Requisitos
 
 - Python 3 (solo biblioteca estándar).

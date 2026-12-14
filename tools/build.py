@@ -3,7 +3,7 @@
 
 Usage: tools/build.py [MODULE ...] [--md-only] [--no-todos]
 
-TODO lines stay in the PDF. --no-todos removes them.
+PDFs skip placeholder chapters. Other TODO lines stay in the PDF. --no-todos removes them.
 
 Pipeline: notes -> preprocess (this file) -> pandoc (typst writer) -> typst.
 Output: dist/<MODULE>.pdf. Intermediate files: build/.
@@ -156,6 +156,12 @@ class NoteIndex:
                 raise ValueError(f"{where}: destino incorrecto para #{anchor}")
 
 
+def has_notes(chapter):
+    """Ignore headings and pending tasks when deciding whether to print an RA."""
+    return any(line.strip() and not HEADING.match(line)
+               for part in chapter for line in TODO.sub("", part).splitlines())
+
+
 def build_module(mod, use_mmdc, keep_todos=True):
     parts = []
     chapter_groups = []
@@ -165,8 +171,7 @@ def build_module(mod, use_mmdc, keep_todos=True):
             continue
         for ra in sorted(nf.iterdir(), key=lambda p: num_key(p.name)):
             files = ra_files(ra)
-            if files:
-                chapter_groups.append(nf.name)
+            chapter = []
             for path, shift in files:
                 text = path.read_text(encoding="utf-8")
                 index.scan(path, text)
@@ -176,7 +181,10 @@ def build_module(mod, use_mmdc, keep_todos=True):
                     text = TODO.sub("", text)
                 text = render_mermaid(text, use_mmdc)
                 text = shift_headings(text, shift)
-                parts.append(text)
+                chapter.append(text)
+            if chapter and (not use_mmdc or has_notes(chapter)):
+                chapter_groups.append(nf.name)
+                parts.extend(chapter)
     index.validate()
     BUILD.mkdir(exist_ok=True)
     md = BUILD / f"{mod}.md"
@@ -186,6 +194,8 @@ def build_module(mod, use_mmdc, keep_todos=True):
     if use_mmdc:
         template = (ROOT / "tools/contents.typ").read_text(encoding="utf-8")
         groups = ", ".join(json.dumps(name, ensure_ascii=False) for name in chapter_groups)
+        if not chapter_groups:
+            template = "Este módulo aún no tiene apuntes."
         (BUILD / f"{mod}.contents.typ").write_text(
             template.replace("// chapter groups", groups + ","), encoding="utf-8")
     return md
@@ -214,6 +224,8 @@ def main(argv):
         entries = [f'({json.dumps(item["term"], ensure_ascii=False)}, <{anchor}>),'
                    for anchor, item in definitions.items()]
         template = (ROOT / "tools/subject-index.typ").read_text(encoding="utf-8")
+        if not md.stat().st_size:
+            template = ""
         index.write_text(template.replace("// definitions", "\n".join(entries)), encoding="utf-8")
         subprocess.run([
             "pandoc", str(md), "-f", "gfm", "--pdf-engine=typst",

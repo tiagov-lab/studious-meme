@@ -1,6 +1,17 @@
 import unittest
 
-from tools.build import NoteIndex, ROOT
+from tools.build import NoteIndex, ROOT, has_notes
+
+
+class ChapterContent(unittest.TestCase):
+    def test_skip_placeholder_chapter_with_or_without_tasks(self):
+        self.assertFalse(has_notes(["# RA1", "## Tema\n- [ ] TODO: Completar."]))
+        self.assertFalse(has_notes(["# RA1\nTODO(tiago): Revisar."]))
+        self.assertFalse(has_notes(["# RA1", "## Tema"]))
+
+    def test_keep_partially_written_chapter(self):
+        self.assertTrue(has_notes(["# RA1\nTODO: Resumen.", "## Tema\nTexto."]))
+        self.assertTrue(has_notes(["# RA1\n## Tema\n| A | B |"]))
 
 
 class NoteRules(unittest.TestCase):
