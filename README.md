@@ -19,7 +19,6 @@ Apuntes para los exámenes finales del segundo semestre de DAM.
 
 - Cada término nuevo se define en negrita la primera vez que aparece.
 - Cada vez que se menciona código, hay un bloque de código de ejemplo.
-- Al final, una sección `Autoevaluación` con preguntas prácticas y respuestas ocultas.
 
 ## Consultar los apuntes en el navegador
 

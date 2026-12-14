@@ -24,16 +24,13 @@ Este repositorio contiene apuntes compartidos para repasar los exámenes finales
 
 ## Formato de los apuntes
 
-Cada apunte de tema sirve como guía de estudio. Después de leerlo, el lector puede superar una autoevaluación sobre el tema.
+Cada apunte de tema sirve como guía de estudio.
 
 - Puedes usar párrafos cortos. Usa viñetas para las listas.
 - Define cada término nuevo en el texto la primera vez que aparezca. Escribe el término en negrita con el formato `**Término**: definición en una frase.`
 - Si otro apunte ya define el término, enlaza a ese apunte con un enlace relativo de Markdown. Por ejemplo, `[Consultas de resumen](../RA3 - Consultas de datos/3.3 - Consultas de resumen.md)`. No repitas la definición.
 - Cada vez que menciones código, incluye un bloque con un ejemplo.
 - Ordena los apartados para facilitar el aprendizaje.
-- Termina cada apunte con un apartado `## Autoevaluación`.
-  - Incluye de 3 a 5 preguntas prácticas.
-  - Oculta las respuestas en un bloque `<details>`.
 
 ### Archivo de resumen del RA
 
@@ -44,7 +41,7 @@ Cada apunte de tema sirve como guía de estudio. Después de leerlo, el lector p
 ### RA con un solo archivo (DASP y LMSGI)
 
 - Usa un encabezado de nivel `##` por tema.
-- Aplica el formato de los apuntes de tema a cada apartado e incluye su propia `Autoevaluación`.
+- Aplica el formato de los apuntes de tema a cada apartado.
 
 ## Lenguajes y dialectos
 
