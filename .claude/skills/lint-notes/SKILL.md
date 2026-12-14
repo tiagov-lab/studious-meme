@@ -1,11 +1,16 @@
 ---
 name: lint-notes
-description: Check study notes against the note format in AGENTS.md. Use when the user asks to lint, check, review or validate a note, an RA folder or a module, or before a commit that changes a note.
+description: Lint study notes against the AGENTS.md note format and the writing-voice and Claudisms rules, and optionally rewrite the prose to fix style findings. Use when the user asks to lint, check, review, validate, clean or fix a note, an RA folder or a module, or before a commit that changes a note.
 ---
 
 # lint-notes
 
-Check notes against `AGENTS.md`, sections "Formato de los apuntes" and "Estructura". Read `AGENTS.md` first. If it disagrees with this file, `AGENTS.md` wins. Report findings. Do not edit notes unless the user asks.
+Check notes against `AGENTS.md`, sections "Formato de los apuntes" and "Estructura", and against the style rules in `style.md` (same folder). Read `AGENTS.md` and `style.md` first. If `AGENTS.md` disagrees with this file or `style.md`, `AGENTS.md` wins.
+
+## Modes
+
+- **Check** (default): report findings. Do not edit notes.
+- **Fix** (the user passes `--fix` or asks to fix, clean or rewrite): apply the style fixes (V and C checks) to prose only. Follow the "Fixing" section of `style.md`. Structure findings (T, S, R, A) stay as a report, because they change content. Show the diff before any commit. Make one commit per note, in the format of `AGENTS.md`.
 
 ## Scope
 
@@ -58,6 +63,21 @@ Each check has an ID. Report the ID, the file and line, and a one-line fix.
 - **A8** Doubtful text and unverified answers keep a `TODO:` line.
 - **A9** The path follows `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`. Report a path over 200 characters.
 
+### Style (all notes, rules in `style.md`)
+
+- **V1** The prose follows simplified writing: short sentences, one idea each, active voice, one term per concept.
+- **V2** Enumerations of three or more items use bullets, not a comma list.
+- **V3** The text has no banned qualifier, permission-seeker, filler, affirmation opener or dramatic connector.
+- **V4** Each section leads with the point. It does not restate the title, announce itself, or end with a summary.
+- **C1** The text has no em dash, emoji, `---` divider, stacked dashed asides, or run of four short sentences.
+- **C2** The text has no negative parallelism, structure announcement, throat-clearing, sweeping opener or closing one-liner.
+- **C3** The text has no value claim, crowned superlative, invented absolute or honesty qualifier.
+- **C4** The text has no metaphor verb for a plain relation.
+- **C5** The text has no corporate or hype word.
+- **C6** The text has no pseudo-reflection and no invented first-person history.
+
+Severity: C1 and V3 matches outside code are errors. All other V and C matches are warnings. Apply the exemptions in `style.md` before you report.
+
 ## Mechanical pre-checks
 
 Run these from the repo root before the judgment checks.
@@ -74,7 +94,19 @@ grep -rn '^## ' BD ED --include='[0-9]*.md' | grep -v -e '## Idea clave' -e '## 
 
 # A9: long paths
 find BD ED DASP LMSGI -name '*.md' | awk 'length($0)>200'
+
+# C1: em dashes, emoji, horizontal rules in note bodies
+grep -rnP '—|[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' BD ED DASP LMSGI --include='*.md'
+grep -rn '^---$' BD ED DASP LMSGI --include='*.md'
+
+# V3: banned words (case-insensitive, whole words)
+grep -rniwE 'quizás?|tal vez|posiblemente|bastante|simplemente|básicamente|esencialmente|realmente|ciertamente|sin embargo|no obstante|crucialmente|notablemente|vale la pena|cabe destacar|cabe señalar|creo que|parece que' BD ED DASP LMSGI --include='*.md'
+
+# C2/C5: common structure and hype phrases
+grep -rniE 'no solo .* sino|en resumen|en conclusión|veamos|vamos a ver|a continuación|en esencia|al fin y al cabo|cuando se trata de|profundiz|aprovech|robust|holístic|panorama|paradigma' BD ED DASP LMSGI --include='*.md'
 ```
+
+A grep match is a candidate, not a finding. Read the line, apply the exemptions in `style.md`, then report. A text search does not catch a new phrase with the same shape. Read each note once by eye for C2 to C6.
 
 ## Output
 
@@ -82,3 +114,4 @@ find BD ED DASP LMSGI -name '*.md' | awk 'length($0)>200'
 - List findings grouped by file. Use the format `ID file:line - fix`.
 - End with the files that pass all checks.
 - Do not claim that answers run. The team reviews answers by eye.
+- In fix mode, list each rewrite as `ID file:line - old -> new`, then show the diff.
