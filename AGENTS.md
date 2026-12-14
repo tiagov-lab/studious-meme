@@ -124,6 +124,15 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
   - Enlaces y negrita.
 - Las herramientas necesarias son `typst`, `pandoc` y `mmdc`. En el equipo `thinky`, las tres están en `~/.local/bin`.
 
+### Bloques de código del PDF (muestra I)
+
+- Aplica el formato de `tools/contents.typ` a los bloques de código. Conserva el formato del código en línea.
+- Usa Noto Sans Mono de 9,4 pt sobre fondo gris claro `#F9F9F9`. Traza un borde gris de 0,5 pt.
+- Deja 9 pt de margen interior horizontal y 8 pt de margen interior vertical.
+- Numera las líneas de cada bloque desde 1. Cuenta también las líneas vacías. Alinea los números a la derecha y usa gris de 8 pt.
+- Conserva la sangría. Destaca en negrita las palabras clave y los tipos de SQL. Mantén los identificadores y los literales en letra normal.
+- Usa el apartado 2.11 de BD como referencia visual. Comprueba que las 20 líneas de creación de tablas caben en la misma página.
+
 ### Pasos del script
 
 1. Recorre `<MÓDULO>/NF<n> - <tema del NF>/RA<n>` por módulo. Ordena los NF, RA y temas por número. Coloca el resumen de cada RA antes de sus temas.

@@ -112,6 +112,7 @@ Un script genera un PDF por módulo (`BD`, `ED`, `DASP`, `LMSGI`) en `dist/`.
 ### Requisitos
 
 - Python 3 (solo biblioteca estándar).
+- Noto Sans Mono en los estilos normal y negrita para los bloques de código. Si falta esta fuente, Typst usa DejaVu Sans Mono.
 - [`typst`](https://github.com/typst/typst/releases) (probado con 0.15.1).
 - [`pandoc`](https://github.com/jgm/pandoc/releases) 3.1.2 o superior, con el escritor de typst (probado con 3.14).
 - Node.js y [`mmdc`](https://github.com/mermaid-js/mermaid-cli) (mermaid-cli). Solo hace falta para los diagramas Mermaid. `mmdc` descarga su propio Chromium al instalarse.

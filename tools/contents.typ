@@ -9,3 +9,38 @@
   it
 }
 #set raw(theme: none)
+
+// Muestra I. Mantener el código en línea con el formato de la prosa.
+#let sql-token = regex("--.*|'(?:''|[^'])*'|\"[^\"]*\"|`[^`]*`|[A-Za-z_][A-Za-z_0-9]*")
+#let sql-keywords = (
+  "ADD ALTER AND AS AUTO_INCREMENT BY CASCADE CAST CHAR CHECK COLUMN CONSTRAINT "
+  + "COUNT CREATE DATABASE DATE DATETIME DECIMAL DEFAULT DELETE DESCRIBE DROP "
+  + "ENGINE ENUM EXPLAIN FOR FOREIGN FROM GRANT GRANTS GROUP HAVING IDENTIFIED "
+  + "IN INDEX INNER INSERT INT INTO IS JOIN KEY LEFT LIMIT MODIFY NOT NULL ON "
+  + "OPTION OR ORDER PRIMARY REFERENCES RESTRICT REVOKE RIGHT SELECT SET SHOW "
+  + "TABLE TABLES TO UNIQUE UNSIGNED UPDATE USE USER VALUES VARCHAR VIEW WHERE WITH"
+).split(" ")
+#show raw.where(block: true): code => {
+  let lines = code.text.split("\n")
+  set text(font: ("Noto Sans Mono", "DejaVu Sans Mono"), size: 9.4pt, ligatures: false, hyphenate: false)
+  set smartquote(enabled: false)
+  set par(justify: false)
+  block(
+    width: 100%, spacing: 8pt, breakable: lines.len() > 40,
+    inset: (x: 9pt, y: 8pt), fill: rgb("#f9f9f9"), stroke: 0.5pt + luma(130),
+    grid(
+      columns: (14pt, 1fr), column-gutter: 10pt, row-gutter: 4.7pt,
+      ..lines.enumerate(start: 1).map(((n, line)) => (
+        align(right, text(size: 8pt, fill: luma(105), str(n))),
+        {
+          if code.lang == "sql" {
+            show sql-token: token => if token.text in sql-keywords {
+              strong(token)
+            } else { token }
+            text(line)
+          } else { text(line) }
+        },
+      )).flatten()
+    )
+  )
+}
