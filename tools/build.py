@@ -62,7 +62,8 @@ def render_mermaid(text, use_mmdc):
         src.parent.mkdir(parents=True, exist_ok=True)
         src.write_text(code + "\n")
         if use_mmdc and not svg.exists():
-            cmd = ["mmdc", "-i", str(src), "-o", str(svg), "-q"]
+            cmd = ["mmdc", "-i", str(src), "-o", str(svg), "-q",
+                   "-c", str(ROOT / "tools" / "mermaid.json")]
             subprocess.run(cmd, check=True)
         return f"![](diagrams/{name}.svg)"
 

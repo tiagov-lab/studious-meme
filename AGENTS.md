@@ -73,7 +73,7 @@ The end result is one PDF per materia (`BD`, `ED`, `DASP`, `LMSGI`). A script bu
 - Self-test answers: `tools/build.py` moves each `<details>` block into an answer key. The key sits at the end of its RA. Questions stay at the end of their note.
 - `TODO(tiago):` lines: `tools/build.py` removes them from the PDF.
 - Write notes in plain markdown. Use only features that pandoc converts: headings, bullets, tables, fenced code, links, bold, `<details>`.
-- Required tools: `typst`, `pandoc`, `mmdc` (Node and Chromium). On thinky, `typst` is installed. `pandoc` and `mmdc` are missing.
+- Required tools: `typst`, `pandoc`, `mmdc`. On thinky all three sit in `~/.local/bin`. `tools/mermaid.json` turns off HTML labels so typst renders the SVG text.
 
 ## Git
 
