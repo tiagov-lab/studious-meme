@@ -2,11 +2,24 @@
 
 Este repositorio contiene apuntes compartidos para repasar los exámenes finales del segundo semestre de Desarrollo de Aplicaciones Multiplataforma (DAM). Los exámenes son prácticos.
 
+## Fase actual
+
+Redacta y revisa los apuntes de los cuatro módulos. Incluye ejemplos resueltos solo cuando aclaren el contenido. Deja los ejercicios y sus soluciones para una fase posterior. Aplaza también las tarjetas de Anki. Consulta las tareas pendientes en `README.md`.
+
 ## Función del agente
 
 - Escribe y revisa los apuntes con el equipo. Sigue el formato que se indica en este archivo.
 - Añade las reglas o los ejemplos que falten si el material del curso los respalda. Marca con una línea `TODO:` lo que quede por revisar.
 - Marca el texto dudoso con una línea `TODO:` y consérvalo para su revisión.
+
+## Criterio de revisión
+
+Conserva cada elemento que ayude a comprender el tema o a localizar información. Elimina las repeticiones. Conserva el material dudoso con su marca de revisión.
+
+- Antes de redactar, consulta el plan docente y el material del tema. En este equipo están en `~/shared/school/2026-S2/`. Comprueba los términos y el nivel de los ejemplos.
+- Al cambiar el formato, genera una muestra representativa. Revisa el resultado antes de aplicar el cambio a otros módulos. Usa el RA1 de BD como referencia para la prosa.
+- Al terminar, ejecuta `python3 tools/build.py <MÓDULO>`. Revisa los saltos de página y los destinos de los enlaces en el PDF. Comprueba que las tablas y el código caben en la página.
+- Si cambias el generador, ejecuta `python3 -m unittest discover -s tests` y genera los cuatro PDF. Comprueba también la salida con `--no-todos`.
 
 ## Estructura
 
@@ -22,60 +35,61 @@ Este repositorio contiene apuntes compartidos para repasar los exámenes finales
 - Conserva las palabras clave técnicas tal como aparecen en el curso (`SELECT`, `GROUP BY` y `JOIN`).
 - Indica el lenguaje de cada bloque de código delimitado.
 
+## Redacción técnica
+
+- Antes de redactar o revisar texto, lee [Claudisms](vendor/claudisms.md). Usa esta copia local del [catálogo original](https://claudisms.ai/claudisms.md).
+- Antes de entregar el texto, busca los patrones del catálogo y sus equivalentes en español. Reescribe las frases afectadas con palabras directas. Conserva los términos técnicos y el formato que exige este proyecto.
+
+Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y revisar los apuntes.
+
+- Empieza por el concepto o la acción. Usa frases cortas y voz activa.
+- Expresa una idea por frase. Identifica quién realiza cada acción.
+- Usa el mismo término para el mismo concepto. Conserva los nombres técnicos del curso.
+- Usa viñetas para enumerar elementos. Explica cada elemento con una frase directa.
+- Elimina el relleno y las transiciones que solo anuncian el párrafo siguiente.
+- Evita las preguntas retóricas y los contrastes artificiales. No repitas el enunciado ni cierres con una repetición de la respuesta.
+- Evita los elogios de apertura y los intensificadores vacíos. Conserva las condiciones que afectan a la precisión técnica.
+- Antes de entregar el texto, elimina cada frase que no aporte información. Comprueba que los ejemplos expliquen una regla o una decisión.
+
 ## Formato de los apuntes
 
 Cada apunte de tema sirve como guía de estudio.
 
 - Puedes usar párrafos cortos. Usa viñetas para las listas.
-- Define cada término nuevo en el texto la primera vez que aparezca. Escribe el término en negrita con el formato `**Término**: definición en una frase.`
-- Si otro apunte ya define el término, enlaza a ese apunte con un enlace relativo de Markdown. Por ejemplo, `[Consultas de resumen](../RA3 - Consultas de datos/3.3 - Consultas de resumen.md)`. No repitas la definición.
+- Define cada término nuevo en el texto la primera vez que aparezca. Integra la definición en la prosa y destaca el término en negrita.
+- Si otro apunte ya define un término, enlaza su primera mención en el tema a la definición original. No repitas la definición ni el enlace.
+- Antes de definir un término, ejecuta `python3 tools/build.py <MÓDULO> --md-only`. Consulta `build/<MÓDULO>.definitions.json`. Busca el término en `term` y comprueba el contexto en `path` y `line`. Usa la clave del registro como ancla. El archivo solo contiene definiciones explícitas. Si falta un término, revisa los apuntes antes de añadirlo.
+- Marca la primera definición con un identificador único en el módulo. Por ejemplo, `<a id="def-registro"></a>**registro**`. Usa un enlace relativo como `[registro](<1.1 - Archivos.md#def-registro>)`.
 - Cada vez que menciones código, incluye un bloque con un ejemplo.
 - Ordena los apartados para facilitar el aprendizaje.
 - Usa un archivo por tema del currículo. Los apuntes sirven para estudiar y como referencia. El examen es sin apuntes. No añadas apéndices.
-- Limita cada apunte de tema a unas 150 líneas (3 o 4 páginas de PDF).
+- Ajusta la extensión a la dificultad del tema. Usa unas 150 líneas como referencia máxima por tema. No alargues un tema para llenar páginas.
 
 ### Estructura de un apunte de tema
 
-Todos los módulos usan los mismos apartados, en este orden. Cada apartado es un encabezado de nivel `##`.
-
-- `Idea clave`: obligatorio. Contiene las definiciones en negrita con el formato `**Término**: definición en una frase.`
-- `Ejemplo`: opcional. Inclúyelo solo si el tema lo necesita. Muestra un caso resuelto en un bloque de código con su lenguaje.
-- `Práctica`: opcional. Inclúyelo solo si el tema lo necesita. Contiene 2 ejercicios de nivel de examen, para resolver desde cero. Pon cada respuesta en un bloque `<details>`.
+Empieza el texto debajo del título del tema. Omite los encabezados «Idea clave» y «Explicación». Integra los ejemplos breves en la prosa. Reserva el apartado `## Ejemplo` para casos que necesiten más espacio.
 
 ````markdown
-## Idea clave
-
-**Término**: definición en una frase.
+Una <a id="def-consulta"></a>**consulta** permite recuperar datos de una base de datos.
 
 ## Ejemplo
 
 ```sql
-SELECT ...;
+SELECT cliente, SUM(importe) AS total
+FROM Pedidos
+GROUP BY cliente;
 ```
 
-## Práctica
-
-1. Enunciado del ejercicio.
-
-<details>
-<summary>Respuesta</summary>
-
-```sql
-SELECT ...;
-```
-
-</details>
 ````
 
-- Un tema solo de teoría no lleva bloques de código. Usa una tabla o un diagrama Mermaid como ejemplo. Escribe las preguntas de `Práctica` con respuesta corta.
-- Un compañero lee cada respuesta antes del commit. No hace falta ejecutarla en un motor real. Marca con `TODO:` la respuesta dudosa.
+- En temas de teoría, usa una tabla o un diagrama Mermaid si facilita la comprensión.
 
 ### Archivo de resumen del RA
 
-- Incluye un índice de temas con enlaces relativos.
-- Resume cada tema en 2 o 3 líneas.
+- El PDF de cada módulo empieza con una tabla de contenidos por RA y tema. Termina con un índice temático alfabético con enlaces y números de página. No añadas índices a los resúmenes de RA.
+- Presenta el caso del RA en un párrafo breve. Empieza cada RA en página nueva. Mantén el flujo de texto entre temas. Deja que el generador inserte los saltos de página.
 - No copies los detalles de los apuntes de cada tema.
-- Define aquí el conjunto de datos del RA (un esquema o un documento XML). Los ejemplos y los ejercicios de los temas usan ese conjunto y enlazan a este archivo. No lo redefinas en los temas.
+- Define aquí el conjunto de datos del RA (un esquema o un documento XML). Usa el mismo conjunto en los ejemplos. No lo redefinas. No enlaces los nombres de las tablas ni los datos del ejemplo al resumen del RA.
 
 ### RA con un solo archivo (DASP y LMSGI)
 
@@ -107,17 +121,17 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
 - Escribe los apuntes en Markdown sencillo. Usa solo elementos que Pandoc pueda convertir.
   - Encabezados y viñetas.
   - Tablas y bloques de código delimitados.
-  - Enlaces, negrita y bloques `<details>`.
+  - Enlaces y negrita.
 - Las herramientas necesarias son `typst`, `pandoc` y `mmdc`. En el equipo `thinky`, las tres están en `~/.local/bin`.
 
 ### Pasos del script
 
 1. Recorre `<MÓDULO>/NF<n> - <tema del NF>/RA<n>` por módulo. Ordena los NF, RA y temas por número. Coloca el resumen de cada RA antes de sus temas.
 2. Conserva las marcas `TODO:` por defecto. Si se usa `--no-todos`, quita las marcas actuales y las antiguas.
-3. Mueve las respuestas de cada bloque `<details>` a un apartado `Respuestas` al final de su RA. Las preguntas quedan al final de cada apunte.
+3. Rechaza las secciones de ejercicios y los bloques de respuestas durante la fase actual.
 4. Convierte los bloques Mermaid a SVG en `build/diagrams/` con `mmdc`. El archivo `tools/mermaid.json` desactiva las etiquetas HTML para que Typst pueda mostrar el texto de los SVG. Con `--md-only`, el script omite la conversión a SVG.
 5. Ajusta el nivel de los encabezados de los temas para que cada RA sea un capítulo.
-6. Escribe `build/<MODULE>.md`.
+6. Comprueba el formato y los enlaces a definiciones. Escribe los apuntes en `build/<MODULE>.md` y el registro de definiciones en `build/<MODULE>.definitions.json`.
 7. Ejecuta `pandoc` con el escritor de Typst y la opción `--pdf-engine=typst` para generar `dist/<MODULE>.pdf`. Con `--md-only`, omite este paso.
 
 ## Git

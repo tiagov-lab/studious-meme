@@ -2,6 +2,16 @@
 
 Apuntes para los exámenes finales del segundo semestre de DAM.
 
+## Fase actual
+
+Preparamos los apuntes de los cuatro módulos. Incluimos ejemplos resueltos cuando ayudan a comprender una regla o una decisión. Dejamos los ejercicios y las tarjetas de Anki para una fase posterior.
+
+## Tareas pendientes
+
+- [ ] TODO: Añadir ejercicios de nivel de examen que usen los datos de cada RA.
+- [ ] TODO: Revisar las soluciones y agruparlas al final de cada RA.
+- [ ] TODO: Crear tarjetas de Anki a partir de las definiciones revisadas. Incluir una referencia al apunte de origen.
+
 ## Módulos
 
 - `BD`: Bases de datos (MySQL, T-SQL, MongoDB).
@@ -12,13 +22,28 @@ Apuntes para los exámenes finales del segundo semestre de DAM.
 ## Estructura
 
 - `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`: un archivo por tema.
-- Cada carpeta de RA tiene un archivo resumen con el índice de temas.
+- Cada carpeta de RA tiene un resumen con los datos comunes.
+- Cada PDF empieza con la tabla de contenidos del módulo. El índice temático final enlaza los temas y las primeras definiciones en orden alfabético.
+- Para localizar una definición en los apuntes de BD, ejecuta `python3 tools/build.py BD --md-only`. Consulta `build/BD.definitions.json`. Cada clave identifica el ancla de la definición. El campo `path` indica el archivo y `line` indica la línea de origen.
 - `DASP` y `LMSGI`: un archivo por RA, con una sección `##` por tema.
 
 ## Formato de cada apunte
 
 - Cada término nuevo se define en negrita la primera vez que aparece.
 - Cada vez que se menciona código, hay un bloque de código de ejemplo.
+
+## Comprobar los apuntes
+
+Ejecuta estas comprobaciones desde la raíz del repositorio. Solo requieren Python 3.
+
+```bash
+python3 tools/build.py --md-only
+python3 -m unittest discover -s tests
+```
+
+El generador indica el archivo y la línea de cada error detectado. Comprueba los encabezados y los bloques de código. Detecta definiciones duplicadas y enlaces incorrectos a definiciones. Rechaza los apartados de ejercicios durante la fase actual.
+
+Antes de extender un cambio de formato, revisa una muestra del PDF. Comprueba que cada RA empieza en una página nueva y que los temas fluyen sin saltos forzados. Verifica los enlaces de ambos índices. Revisa la utilidad de cada ejemplo con el material del curso.
 
 ## Consultar los apuntes en el navegador
 
