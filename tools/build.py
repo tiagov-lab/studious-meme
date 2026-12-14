@@ -29,7 +29,7 @@ HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 MERMAID = re.compile(r"```mermaid[ \t]*\n(.*?)\n```", re.S)
 DETAILS = re.compile(r"<details[^>]*>(.*?)</details>", re.S | re.I)
 SUMMARY = re.compile(r"<summary>.*?</summary>", re.S | re.I)
-TODO = re.compile(r"^\s*TODO\(tiago\):.*\n?", re.M)
+TODO = re.compile(r"^\s*(?:-[ \t]+\[[ xX]\][ \t]+)?TODO\(tiago\):.*\n?", re.M)
 
 
 def num_key(name):
