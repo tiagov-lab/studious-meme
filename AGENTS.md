@@ -18,7 +18,7 @@ Conserva cada elemento que ayude a comprender el tema o a localizar información
 
 - Antes de redactar, consulta el plan docente y el material del tema. En este equipo están en `~/shared/school/2026-S2/`. Comprueba los términos y el nivel de los ejemplos.
 - Al cambiar el formato, genera una muestra representativa. Revisa el resultado antes de aplicar el cambio a otros módulos. Usa el RA1 de BD como referencia para la prosa.
-- Al terminar, ejecuta `python3 tools/build.py <MÓDULO>`. Revisa los saltos de página y los destinos de los enlaces en el PDF. Comprueba que las tablas y el código caben en la página.
+- Durante la revisión de un solo RA, genera y entrega solo las páginas de ese RA si el usuario lo pide. Para la entrega del módulo completo, ejecuta `python3 tools/build.py <MÓDULO>`. Revisa los saltos de página y los destinos de los enlaces en el PDF. Comprueba que las tablas y el código caben en la página.
 - Si cambias el generador, ejecuta `python3 -m unittest discover -s tests` y genera los cuatro PDF. Comprueba también la salida con `--no-todos`.
 
 ## Estructura
@@ -50,6 +50,16 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Evita las preguntas retóricas y los contrastes artificiales. No repitas el enunciado ni cierres con una repetición de la respuesta.
 - Evita los elogios de apertura y los intensificadores vacíos. Conserva las condiciones que afectan a la precisión técnica.
 - Antes de entregar el texto, elimina cada frase que no aporte información. Comprueba que los ejemplos expliquen una regla o una decisión.
+
+### Criterios de las revisiones
+
+- Define qué es cada concepto antes de explicar para qué sirve. Si dos términos se confunden, muestra la diferencia con el mismo caso. Por ejemplo, el modelo conceptual contiene las reglas y el diagrama las expresa con símbolos.
+- Usa el indicativo para explicar una regla o interpretar un resultado. Reserva el imperativo para los pasos que el lector debe ejecutar.
+- Explica la regla directamente. Omite las referencias a «la práctica» o «el material» que no ayuden a localizar información.
+- Revisa juntos el resumen y los temas. Si el ejemplo ya demuestra una regla, elimina las frases que repiten la misma conclusión. Conserva las condiciones que justifican la decisión.
+- Introduce cada tabla con el caso que explica sus datos. Define las siglas en su primer uso. En una comparación, incluye todas las alternativas y distingue las magnitudes que se comparan.
+- Para explicar una transformación, muestra el estado inicial y el problema concreto. Sigue los mismos datos en cada paso. Indica qué cambia y por qué. Si un paso no requiere cambios, explica qué condición ya se cumple.
+- Cuando una decisión tenga costes, explica sus ventajas y sus límites con consecuencias concretas. Por ejemplo, separar los datos evita corregir el mismo nombre en varias filas y puede exigir reunir varias tablas para una consulta.
 
 ## Formato de los apuntes
 
@@ -89,7 +99,7 @@ GROUP BY cliente;
 - El PDF de cada módulo empieza con una tabla de contenidos agrupada por NF. Dentro de cada NF, muestra cada RA con sus temas. Enlaza el título del NF al primer RA del grupo. Termina con un índice temático alfabético con enlaces y números de página. No añadas índices a los resúmenes de RA.
 - Presenta el caso del RA en un párrafo breve. Empieza cada RA en página nueva. Mantén el flujo de texto entre temas. Deja que el generador inserte los saltos de página.
 - No copies los detalles de los apuntes de cada tema.
-- Define aquí el conjunto de datos del RA (un esquema o un documento XML). Usa el mismo conjunto en los ejemplos. No lo redefinas. No enlaces los nombres de las tablas ni los datos del ejemplo al resumen del RA.
+- Presenta aquí el caso común. Si el esquema o el documento XML ya se entiende, inclúyelo en el resumen. Si el tema enseña a construirlo, introduce los datos en el primer ejemplo que los necesite. Usa el mismo conjunto en los demás ejemplos. No enlaces los nombres de las tablas ni los datos del ejemplo al resumen del RA.
 
 ### RA con un solo archivo (DASP y LMSGI)
 
@@ -111,7 +121,10 @@ GROUP BY cliente;
 - Sigue la notación de NF1. Coloca cada par (mínimo, máximo) junto a la entidad que se cuenta. Comprueba los dos sentidos de lectura y el subrayado de los identificadores en el PDF.
 
 - En `ED`, usa bloques Mermaid para los diagramas UML de clases, secuencia, casos de uso, actividad y estados.
-- Añade un pie de una línea a cada diagrama.
+- Si el lector necesita reconocer una notación, muestra un ejemplo gráfico con los símbolos correctos. Explica cómo se interpreta cada símbolo en ese caso. Evita sustituir la figura por instrucciones de dibujo.
+- En BD, usa tablas compactas con líneas finas y cabeceras de fondo gris claro en los diagramas. Presenta los esquemas relacionales escritos en bloques de tipo `text`. Separa las tablas con saltos de línea.
+- Añade un pie breve a cada diagrama. En el PDF usa la muestra B. Centra el pie bajo la figura en letra con remates de 8 pt. Escribe «Figura n.» en negrita y el resto en redonda. Mantén la figura y su pie en la misma página. Comprueba el tamaño real en el PDF.
+- Tras añadir o mover una figura, revisa la numeración y las referencias en el texto. Comprueba que ninguna etiqueta toque una línea o un borde.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
 
 ## Generación de los PDF
