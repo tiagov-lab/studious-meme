@@ -21,6 +21,64 @@ Apuntes para los exámenes finales del segundo semestre de DAM.
 - Cada vez que se menciona código, hay un bloque de código de ejemplo.
 - Al final, una sección `Autoevaluación` con preguntas prácticas y respuestas ocultas.
 
+## Consultar los apuntes en el navegador
+
+Quartz genera un sitio HTML con los apuntes de `BD`, `ED`, `DASP` y `LMSGI`.
+Admite enlaces Markdown y referencias de Obsidian.
+
+- Nota: `[[Nota]]` o `[[carpeta/Nota|Texto del enlace]]`.
+- Sección o bloque: `[[Nota#Encabezado]]` o `[[Nota#^id]]`.
+- Contenido incrustado: `![[Nota#Encabezado]]` o `![[imagen.png]]`.
+
+### Descargar desde GitHub
+
+GitHub Actions genera el sitio con cada cambio en `main`. Las personas con
+acceso de lectura al repositorio pueden descargar el sitio.
+
+1. En **Actions**, abre la última ejecución correcta de **Generar los apuntes en HTML**.
+2. Descarga el archivo **apuntes-web** de **Artifacts**.
+3. Extrae el ZIP y abre una terminal en la carpeta que contiene `index.html`.
+4. Con Node.js 24, ejecuta `npx --yes serve@14.2.8 --listen tcp://127.0.0.1:8080 .`.
+5. Abre <http://localhost:8080>.
+
+### Publicar el sitio en GitHub Pages
+
+En este repositorio, el sitio de Pages será público. Para usar Pages con un
+repositorio personal privado, la cuenta necesita GitHub Pro.
+Consulta las [reglas de visibilidad de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+1. En **Settings → Pages**, elige **GitHub Actions** como origen.
+2. En **Actions → Generar los apuntes en HTML**, pulsa **Run workflow** en `main`.
+3. Marca la opción **Publicar los apuntes en GitHub Pages con acceso público** y ejecuta el flujo.
+4. Cuando termine el despliegue, abre <https://tiagov-lab.github.io/studious-meme/>.
+
+Vuelve a ejecutar el flujo con esa opción para publicar cambios en el sitio.
+
+### Vista previa local
+
+Usa Python 3, Git y Node.js 24. Añade a Git los apuntes y los adjuntos nuevos.
+Instala Quartz una vez desde la raíz del repositorio.
+
+```bash
+git clone --depth 1 --branch v5.5.0 https://github.com/jackyzha0/quartz.git build/quartz
+(cd build/quartz && npm ci)
+```
+
+Para generar o actualizar el sitio, ejecuta lo siguiente desde la raíz.
+
+```bash
+(
+  content="$(mktemp -d)"
+  trap 'rm -rf -- "$content"' EXIT
+  python3 tools/stage_pages.py "$content" &&
+    cd build/quartz &&
+    node quartz/bootstrap-cli.mjs build --config ../../quartz.config.yaml --directory "$content" --output ../pages
+)
+npx --yes serve@14.2.8 --listen tcp://127.0.0.1:8080 build/pages
+```
+
+Abre <http://localhost:8080>.
+
 ## Generar los PDFs
 
 Un script genera un PDF por módulo (`BD`, `ED`, `DASP`, `LMSGI`) en `dist/`.

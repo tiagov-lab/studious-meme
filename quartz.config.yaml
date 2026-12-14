@@ -1,0 +1,16 @@
+extends: default
+configuration:
+  pageTitle: Apuntes de DAM
+  locale: es-ES
+  baseUrl: null
+  analytics: null
+  contentIndex:
+    enableSiteMap: false
+    enableRSS: false
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    enabled: false
+  - source: "@quartz-community/content-meta"
+    enabled: false
+  - source: "@quartz-community/cname"
+    enabled: false
