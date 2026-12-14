@@ -31,17 +31,56 @@ Cada apunte de tema sirve como guía de estudio.
 - Si otro apunte ya define el término, enlaza a ese apunte con un enlace relativo de Markdown. Por ejemplo, `[Consultas de resumen](../RA3 - Consultas de datos/3.3 - Consultas de resumen.md)`. No repitas la definición.
 - Cada vez que menciones código, incluye un bloque con un ejemplo.
 - Ordena los apartados para facilitar el aprendizaje.
+- Usa un archivo por tema del currículo. Los apuntes sirven para estudiar y como referencia. El examen es sin apuntes. No añadas apéndices.
+- Limita cada apunte de tema a unas 150 líneas (3 o 4 páginas de PDF).
+
+### Estructura de un apunte de tema
+
+Todos los módulos usan los mismos apartados, en este orden. Cada apartado es un encabezado de nivel `##`.
+
+- `Idea clave`: obligatorio. Contiene las definiciones en negrita con el formato `**Término**: definición en una frase.`
+- `Ejemplo`: opcional. Inclúyelo solo si el tema lo necesita. Muestra un caso resuelto en un bloque de código con su lenguaje.
+- `Práctica`: opcional. Inclúyelo solo si el tema lo necesita. Contiene 2 ejercicios de nivel de examen, para resolver desde cero. Pon cada respuesta en un bloque `<details>`.
+
+````markdown
+## Idea clave
+
+**Término**: definición en una frase.
+
+## Ejemplo
+
+```sql
+SELECT ...;
+```
+
+## Práctica
+
+1. Enunciado del ejercicio.
+
+<details>
+<summary>Respuesta</summary>
+
+```sql
+SELECT ...;
+```
+
+</details>
+````
+
+- Un tema solo de teoría no lleva bloques de código. Usa una tabla o un diagrama Mermaid como ejemplo. Escribe las preguntas de `Práctica` con respuesta corta.
+- Un compañero lee cada respuesta antes del commit. No hace falta ejecutarla en un motor real. Marca con `TODO:` la respuesta dudosa.
 
 ### Archivo de resumen del RA
 
 - Incluye un índice de temas con enlaces relativos.
 - Resume cada tema en 2 o 3 líneas.
 - No copies los detalles de los apuntes de cada tema.
+- Define aquí el conjunto de datos del RA (un esquema o un documento XML). Los ejemplos y los ejercicios de los temas usan ese conjunto y enlazan a este archivo. No lo redefinas en los temas.
 
 ### RA con un solo archivo (DASP y LMSGI)
 
 - Usa un encabezado de nivel `##` por tema.
-- Aplica el formato de los apuntes de tema a cada apartado.
+- Aplica el formato de los apuntes de tema a cada apartado. Los apartados de la estructura bajan un nivel y son de nivel `###`.
 
 ## Lenguajes y dialectos
 
