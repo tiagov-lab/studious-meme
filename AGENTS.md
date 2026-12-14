@@ -1,13 +1,12 @@
 # AGENTS.md
 
-This repo holds Tiago's study notes for the second-semester final exams of DAM (Spanish vocational degree). The notes are for revision. The exams are practical.
+This repo holds shared study notes for the second-semester final exams of DAM (Spanish vocational degree). The notes are for revision. The exams are practical.
 
 ## Role of the agent
 
-- Fix format only. Do not change the facts in a note.
-- Flag a gap with a `TODO(tiago):` line in place. A gap is a missing rule or a missing example. Do not fill it.
-- Do not delete content. Move doubtful text to a `TODO(tiago):` line.
-- Tiago writes the content. The agent enforces the format.
+- Write and revise the notes with the team. Follow the note format below.
+- Add missing rules or examples when the course material supports them. Mark gaps that need review with a `TODO:` line.
+- Mark doubtful text with a `TODO:` line and keep it available for review.
 
 ## Layout
 
@@ -72,7 +71,7 @@ The end result is one PDF per materia (`BD`, `ED`, `DASP`, `LMSGI`). A script bu
 - Order in each PDF: module, NF, RA, topic, by number.
 - Mermaid blocks: `mmdc` renders each block to SVG in `build/diagrams/`. Typst embeds the SVG.
 - Self-test answers: `tools/build.py` moves each `<details>` block into an answer key. The key sits at the end of its RA. Questions stay at the end of their note.
-- `TODO(tiago):` lines: `tools/build.py` removes them from the PDF.
+- `tools/build.py` removes `TODO:` lines from the PDF.
 - Write notes in plain markdown. Use only features that pandoc converts: headings, bullets, tables, fenced code, links, bold, `<details>`.
 - Required tools: `typst`, `pandoc`, `mmdc`. On thinky all three sit in `~/.local/bin`. `tools/mermaid.json` turns off HTML labels so typst renders the SVG text.
 

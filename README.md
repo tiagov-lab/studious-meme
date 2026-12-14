@@ -57,7 +57,7 @@ tools/build.py --md-only  # solo escribe build/<MÓDULO>.md, sin pandoc ni typst
 ### Pasos del script
 
 1. Recorre `<MÓDULO>/NF<n>/RA<n>`. Orden: NF, RA, tema (por número). El resumen del RA va primero.
-2. Quita las líneas `TODO(tiago):`.
+2. Quita las líneas `TODO:` y las marcas antiguas equivalentes.
 3. Mueve cada bloque `<details>` (respuestas) a una sección `Respuestas` al final de su RA.
 4. Convierte cada bloque `mermaid` en un SVG con `mmdc` (`build/diagrams/`, configuración en `tools/mermaid.json`).
 5. Baja el nivel de los encabezados de los temas, para que cada RA sea un capítulo.
