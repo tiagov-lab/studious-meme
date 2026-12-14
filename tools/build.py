@@ -55,6 +55,19 @@ def shift_headings(text, by):
     return "\n".join(out) + "\n"
 
 
+def render_figures(text, path):
+    """Keep local SVG links valid in the combined Markdown and PDF."""
+    def copy(match):
+        source = path.parent / match[1]
+        name = hashlib.sha1(source.read_bytes()).hexdigest()[:12] + ".svg"
+        target = BUILD / "diagrams" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        return f"![](diagrams/{name})"
+
+    return re.sub(r"^!\[\]\((figuras/[\w-]+\.svg)\)$", copy, text, flags=re.M)
+
+
 def render_mermaid(text, use_mmdc):
     def sub(m):
         code = m.group(1)
@@ -179,6 +192,7 @@ def build_module(mod, use_mmdc, keep_todos=True):
                     text = f"# {ra.stem}\n\n{text}"
                 if not keep_todos:
                     text = TODO.sub("", text)
+                text = render_figures(text, path)
                 text = render_mermaid(text, use_mmdc)
                 text = shift_headings(text, shift)
                 chapter.append(text)

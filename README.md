@@ -111,6 +111,15 @@ Un script genera un PDF por módulo (`BD`, `ED`, `DASP`, `LMSGI`) en `dist/`.
 
 El PDF omite los RA que solo contienen títulos y tareas pendientes. Los índices solo incluyen los RA publicados. Si el módulo aún no tiene apuntes, el PDF muestra un aviso en una página.
 
+### Diagramas de BD
+
+El PDF usa los SVG guardados junto a los apuntes. Solo necesitas draw.io Desktop para editar y exportar los diagramas.
+
+- Abre el archivo `.drawio` del directorio `figuras/` del RA. Usa texto sin formato HTML.
+- Añade `drawio` al `PATH`. En Linux sin pantalla, instala también `xvfb-run`.
+- Desde la raíz, ejecuta `python3 tools/export_drawio.py` para actualizar todos los SVG. Para actualizar uno, añade la ruta del archivo `.drawio` al comando.
+- Guarda el original y el SVG juntos. Usa `![](figuras/nombre.svg)` en el apunte y comprueba el resultado en el PDF.
+
 ### Requisitos
 
 - Python 3 (solo biblioteca estándar).

@@ -1,6 +1,22 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 import unittest
 
-from tools.build import NoteIndex, ROOT, has_notes
+from tools.build import NoteIndex, ROOT, has_notes, render_figures
+
+
+class FigureTests(unittest.TestCase):
+    def test_svg_is_resolved_relative_to_note(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "figuras" / "pedido.svg"
+            source.parent.mkdir()
+            source.write_text("<svg/>", encoding="utf-8")
+            with patch("tools.build.BUILD", root / "build"):
+                result = render_figures("![](figuras/pedido.svg)", root / "2.1.md")
+            self.assertRegex(result, r"^!\[\]\(diagrams/[a-f0-9]{12}\.svg\)$")
+            self.assertEqual((root / "build" / result[4:-1]).read_bytes(), source.read_bytes())
 
 
 class ChapterContent(unittest.TestCase):

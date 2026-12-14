@@ -106,6 +106,10 @@ GROUP BY cliente;
 
 ## Diagramas
 
+- En BD, dibuja los diagramas E/R y los esquemas de tablas con draw.io. Guarda el archivo editable en `figuras/` dentro del RA. Usa nombres cortos sin espacios. Desactiva las etiquetas HTML.
+- Ejecuta `python3 tools/export_drawio.py` desde la raíz después de editar los diagramas. Incluye el archivo `.drawio` y su `.svg` en el mismo commit. Inserta cada figura en una línea independiente con `![](figuras/nombre.svg)`.
+- Sigue la notación de NF1. Coloca cada par (mínimo, máximo) junto a la entidad que se cuenta. Comprueba los dos sentidos de lectura y el subrayado de los identificadores en el PDF.
+
 - En `ED`, usa bloques Mermaid para los diagramas UML de clases, secuencia, casos de uso, actividad y estados.
 - Añade un pie de una línea a cada diagrama.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
