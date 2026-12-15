@@ -19,6 +19,7 @@ Conserva cada elemento que ayude a comprender el tema o a localizar información
 - Antes de redactar, consulta el plan docente y el material del tema. En este equipo están en `~/shared/school/2026-S2/`. Comprueba los términos y el nivel de los ejemplos.
 - Al cambiar el formato, genera una muestra representativa. Revisa el resultado antes de aplicar el cambio a otros módulos. Usa el RA1 de BD como referencia para la prosa.
 - Durante la revisión de un solo RA, genera y entrega solo las páginas de ese RA si el usuario lo pide. Para la entrega del módulo completo, ejecuta `python3 tools/build.py <MÓDULO>`. Revisa los saltos de página y los destinos de los enlaces en el PDF. Comprueba que las tablas y el código caben en la página.
+- Ejecuta solo los bloques de código nuevos o modificados. Si solo cambia el texto o el formato, no vuelvas a ejecutar los bloques.
 - Si cambias el generador, ejecuta `python3 -m unittest discover -s tests` y genera los cuatro PDF. Comprueba también la salida con `--no-todos`.
 
 ### Revisión de PDF anotados
