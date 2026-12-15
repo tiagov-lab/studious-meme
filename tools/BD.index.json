@@ -59,5 +59,6 @@
   "def-alias": "Alias (AS)",
   "def-ordenacion": "Ordenación (ORDER BY)",
   "def-operador": "Operadores y patrones (LIKE)",
-  "def-funcion-resumen": "Funciones de resumen (COUNT, SUM, AVG)"
+  "def-funcion-resumen": "Funciones de resumen (COUNT, SUM, AVG)",
+  "def-agrupacion": "Agrupación (GROUP BY y HAVING)"
 }
