@@ -72,3 +72,12 @@
     )
   )
 }
+
+#let initial-table(title, body) = align(center, block(breakable: false, spacing: 10pt)[
+  #set text(size: 10pt)
+  #set par(spacing: 3pt)
+  #set table(inset: (x: 6pt, y: 4pt))
+  #set block(spacing: 5pt)
+  #strong(title)
+  #body
+])

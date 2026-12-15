@@ -219,6 +219,12 @@ def build_module(mod, use_mmdc, keep_todos=True):
                 text = f"# {ra.stem}\n\n{text}"
             if not keep_todos:
                 text = TODO.sub("", text)
+            if use_mmdc and group == "Caso común":
+                text = re.sub(
+                    r"(?m)^\*\*(\w+)\*\*\n\n((?:\|[^\n]*\|\n)+)",
+                    r"```{=typst}\n#initial-table[\1][\n```\n\n\2\n```{=typst}\n]\n```\n",
+                    text,
+                )
             text = render_figures(text, path)
             text = render_mermaid(text, use_mmdc)
             text = render_captions(text)
