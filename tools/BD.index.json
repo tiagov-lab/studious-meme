@@ -74,5 +74,19 @@
   "def-plan-ejecucion": "Plan de ejecución (EXPLAIN)",
   "def-dml": "Manipulación de datos (DML)",
   "def-concurrencia": "Concurrencia y bloqueos",
-  "def-bloqueo": "Bloqueos de escritura"
+  "def-bloqueo": "Bloqueos de escritura",
+  "def-t-sql": "Transact-SQL (T-SQL)",
+  "def-lote": "Lotes (GO)",
+  "def-variable-local": "Variables locales (DECLARE, SET y SELECT)",
+  "def-funcion-sistema": "Funciones del sistema (@@)",
+  "def-funcion-integrada": "Funciones integradas",
+  "def-control-de-flujo": "Control de flujo (IF, CASE y WHILE)",
+  "def-udf": "Funciones definidas por el usuario (UDF)",
+  "def-funcion-tabla": "Funciones de tabla (CROSS APPLY)",
+  "def-procedimiento-almacenado": "Procedimientos almacenados (EXEC)",
+  "def-parametro": "Parámetros (entrada y OUTPUT)",
+  "def-disparador": "Disparadores (AFTER e INSTEAD OF)",
+  "def-disparador-anidado": "Disparadores anidados",
+  "def-excepcion": "Excepciones (TRY, CATCH y THROW)",
+  "def-cursor": "Cursores"
 }
