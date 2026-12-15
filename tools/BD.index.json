@@ -58,5 +58,6 @@
   "def-proyeccion": "Proyección (SELECT)",
   "def-alias": "Alias (AS)",
   "def-ordenacion": "Ordenación (ORDER BY)",
-  "def-operador": "Operadores y patrones (LIKE)"
+  "def-operador": "Operadores y patrones (LIKE)",
+  "def-funcion-resumen": "Funciones de resumen (COUNT, SUM, AVG)"
 }
