@@ -63,5 +63,6 @@
   "def-agrupacion": "Agrupación (GROUP BY y HAVING)",
   "def-join-interno": "Composición interna (INNER JOIN)",
   "def-join-externo": "Composición externa (LEFT JOIN)",
-  "def-subconsulta": "Subconsultas (NOT EXISTS)"
+  "def-subconsulta": "Subconsultas (NOT EXISTS)",
+  "def-union": "Unión (UNION y UNION ALL)"
 }
