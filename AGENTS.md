@@ -134,7 +134,9 @@ GROUP BY cliente;
 
 - En `ED`, usa bloques Mermaid para los diagramas UML de clases, secuencia, casos de uso, actividad y estados.
 - Si el lector necesita reconocer una notación, muestra un ejemplo gráfico con los símbolos correctos. Explica cómo se interpreta cada símbolo en ese caso. Evita sustituir la figura por instrucciones de dibujo.
-- En BD, usa tablas compactas con líneas finas y cabeceras de fondo gris claro en los diagramas. Presenta los esquemas relacionales escritos en bloques de tipo `text`. Separa las tablas con saltos de línea.
+- En las figuras de tablas de BD, usa `tablas.drawio` del apartado 6.3 y `referencias.drawio` del 2.8 como modelos. Usa Nimbus Sans. Centra el nombre de cada tabla en negrita sobre una cabecera gris claro. Usa líneas finas y separadores interiores de color gris.
+- Ajusta el ancho de cada columna al contenido. Centra el conjunto y deja espacio a ambos lados. Conserva el tamaño de letra de los modelos al reducir el ancho. En el PDF, comprueba que los títulos miden unos 10 pt y las celdas unos 9,5 pt. Evita que las flechas se crucen.
+- Presenta los esquemas relacionales escritos en bloques de tipo `text`. Separa las tablas con saltos de línea.
 - Añade un pie breve a cada diagrama. En el PDF usa la muestra B. Centra el pie bajo la figura en letra con remates de 8 pt. Escribe «Figura n.» en negrita y el resto en redonda. Mantén la figura y su pie en la misma página. Comprueba el tamaño real en el PDF.
 - Tras añadir o mover una figura, revisa la numeración y las referencias en el texto. Comprueba que ninguna etiqueta toque una línea o un borde.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
