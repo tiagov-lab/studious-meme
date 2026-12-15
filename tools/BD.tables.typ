@@ -25,3 +25,12 @@
     ..cells,
   )
 }
+
+// La salida de SQL conserva las columnas y acompaña a la consulta.
+#show raw.where(block: true, lang: "output"): result => {
+  set text(font: ("Noto Sans Mono", "DejaVu Sans Mono"), size: 9.4pt, ligatures: false)
+  set par(leading: 3pt)
+  block(width: 100%, breakable: false, above: 3pt, below: 8pt,
+    inset: (left: 33pt, y: 4pt), stroke: (left: 1pt + luma(165)),
+    text(result.text))
+}
