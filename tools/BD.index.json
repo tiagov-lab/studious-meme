@@ -52,5 +52,10 @@
   "def-restriccion": "Restricciones de validación",
   "def-tipo-de-datos": "Tipos de datos",
   "def-tupla": "Tupla",
-  "def-vista": "Vistas y vistas actualizables"
+  "def-vista": "Vistas y vistas actualizables",
+  "def-consulta": "Consultas (SELECT)",
+  "def-seleccion": "Selección (WHERE)",
+  "def-proyeccion": "Proyección (SELECT)",
+  "def-alias": "Alias (AS)",
+  "def-ordenacion": "Ordenación (ORDER BY)"
 }
