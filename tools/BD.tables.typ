@@ -7,9 +7,10 @@
   let last = cells.len() / n
   let labels = head.children.map(c => c.body)
   let summary = labels == ([Expresión], [Qué calcula], [Resultado])
+  let arithmetic = labels == ([Operación], [Expresión en MySQL], [Resultado])
   set text(size: if n >= 5 { 10pt } else { 10.5pt })
   table(
-    columns: if summary { (178pt, 1fr, 75pt) } else { t.columns },
+    columns: if summary { (178pt, 1fr, 75pt) } else if arithmetic { (1fr, 1.4fr, 0.8fr) } else { t.columns },
     inset: (x: 6pt, y: 4pt),
     align: (x,y) => if y == 0 { center } else {
       let a = t.align.at(x)
