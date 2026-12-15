@@ -65,7 +65,7 @@ def render_figures(text, path):
         shutil.copyfile(source, target)
         return f"![](diagrams/{name})"
 
-    return re.sub(r"^!\[\]\((figuras/[\w-]+\.svg)\)$", copy, text, flags=re.M)
+    return re.sub(r"^!\[\]\(<?((?:RA[0-9]+ - [^/\n]+/)?figuras/[\w-]+\.svg)>?\)$", copy, text, flags=re.M)
 
 
 CAPTION = re.compile(
@@ -104,7 +104,7 @@ def render_mermaid(text, use_mmdc):
 
 def ra_files(entry):
     if entry.is_file():
-        return [(entry, 0)]
+        return [(entry, 0)] if entry.suffix == ".md" else []
     files = sorted(
         (p for p in entry.rglob("*.md")),
         key=lambda p: (-1,) if is_overview(p) else num_key(p.stem),
@@ -215,7 +215,8 @@ def build_module(mod, use_mmdc, keep_todos=True):
                 text = shift_headings(text, shift)
                 chapter.append(text)
             if chapter and (not use_mmdc or has_notes(chapter)):
-                chapter_groups.append(nf.name)
+                is_intro = chapter[0].splitlines()[0:1] == [f"# {nf.name}"]
+                chapter_groups.append((nf.name, is_intro))
                 parts.extend(chapter)
     index.validate()
     BUILD.mkdir(exist_ok=True)
@@ -225,7 +226,10 @@ def build_module(mod, use_mmdc, keep_todos=True):
     (BUILD / f"{mod}.definitions.json").write_text(data + "\n", encoding="utf-8")
     if use_mmdc:
         template = (ROOT / "tools/contents.typ").read_text(encoding="utf-8")
-        groups = ", ".join(json.dumps(name, ensure_ascii=False) for name in chapter_groups)
+        groups = ", ".join(
+            f"({json.dumps(name, ensure_ascii=False)}, {json.dumps(intro)})"
+            for name, intro in chapter_groups
+        )
         if not chapter_groups:
             template = "Este módulo aún no tiene apuntes."
         (BUILD / f"{mod}.contents.typ").write_text(

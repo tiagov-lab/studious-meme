@@ -8,7 +8,7 @@ function RawInline(el)
 end
 
 function Link(el)
-  local anchor = el.target:match("^[^:]+%.md(#def%-[a-z0-9%-]+)$")
+  local anchor = el.target:match("^[^:]+%.md(#[a-z0-9%-]+)$")
   if anchor then
     el.target = anchor
     return el

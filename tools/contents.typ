@@ -11,11 +11,12 @@
     let loc = h.location()
     let is-ra = h.level == 1
     if is-ra {
-      let group = groups.at(chapter)
+      let (group, intro) = groups.at(chapter)
       chapter += 1
       if group != previous {
         block(above: 0.85em, sticky: true, link(loc.position(), strong(group)))
         previous = group
+        if intro { continue }
       }
     }
     let number = counter(page).at(loc).first()
