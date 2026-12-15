@@ -64,7 +64,7 @@
   "def-ordenacion": "Ordenación (ORDER BY)",
   "def-operador": "Operadores y patrones (LIKE)",
   "def-coalesce": "COALESCE",
-  "def-funcion-resumen": "Funciones de resumen (COUNT, SUM, AVG)",
+  "def-funcion-resumen": "Funciones de resumen (COUNT, AVG)",
   "def-agrupacion": "Agrupación (GROUP BY y HAVING)",
   "def-join": "Composición (JOIN)",
   "def-join-interno": "Composición interna (INNER JOIN)",
