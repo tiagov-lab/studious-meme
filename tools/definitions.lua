@@ -14,3 +14,16 @@ function Link(el)
     return el
   end
 end
+
+-- Mantén cada consulta junto a la salida que le sigue en el PDF.
+function Blocks(blocks)
+  for i = 2, #blocks do
+    local code, output = blocks[i - 1], blocks[i]
+    if code.t == "CodeBlock" and code.classes[1] == "sql"
+        and output.t == "CodeBlock" and output.classes[1] == "output" then
+      code.classes[1] = "sql-with-output"
+      blocks[i - 1] = code
+    end
+  end
+  return blocks
+end

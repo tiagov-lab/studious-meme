@@ -26,11 +26,12 @@
   )
 }
 
-// La salida de SQL conserva las columnas y acompaña a la consulta.
+// Muestra D. Cada línea conserva los espacios de la salida de consola.
 #show raw.where(block: true, lang: "output"): result => {
   set text(font: ("Noto Sans Mono", "DejaVu Sans Mono"), size: 9.4pt, ligatures: false)
-  set par(leading: 3pt)
+  set smartquote(enabled: false)
   block(width: 100%, breakable: false, above: 3pt, below: 8pt,
-    inset: (left: 33pt, y: 4pt), stroke: (left: 1pt + luma(165)),
-    text(result.text))
+    inset: (x: 12pt, y: 9pt), stroke: 0.5pt + luma(167),
+    grid(columns: (1fr,), row-gutter: 5pt,
+      ..result.text.split("\n").map(line => box(height: 7pt, text(line)))))
 }

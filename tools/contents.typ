@@ -63,18 +63,19 @@
 ).split(" ")
 #show raw.where(block: true): code => {
   let lines = code.text.split("\n")
+  let has-output = code.lang == "sql-with-output"
   set text(font: ("Noto Sans Mono", "DejaVu Sans Mono"), size: 9.4pt, ligatures: false, hyphenate: false)
   set smartquote(enabled: false)
   set par(justify: false)
   block(
-    width: 100%, spacing: 8pt, breakable: lines.len() > 40,
+    width: 100%, spacing: 8pt, breakable: lines.len() > 40, sticky: has-output,
     inset: (x: 9pt, y: 8pt), fill: rgb("#f9f9f9"), stroke: 0.5pt + luma(130),
     grid(
       columns: (14pt, 1fr), column-gutter: 10pt, row-gutter: 4.7pt,
       ..lines.enumerate(start: 1).map(((n, line)) => (
         align(right, text(size: 8pt, fill: luma(105), str(n))),
         {
-          if code.lang == "sql" {
+          if code.lang == "sql" or has-output {
             show sql-token: token => if token.text in sql-keywords {
               strong(token)
             } else { token }
