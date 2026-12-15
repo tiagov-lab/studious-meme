@@ -192,32 +192,42 @@ def has_notes(chapter):
                for part in chapter for line in TODO.sub("", part).splitlines())
 
 
+def module_entries(root):
+    """The numbered 0.x notes introduce the shared case before the first NF."""
+    groups = sorted((p for p in root.iterdir() if p.is_dir()),
+                    key=lambda p: num_key(p.name.removeprefix("NF")))
+    opening = sorted(root.glob("NF*/0.* - *.md"), key=lambda p: num_key(p.name))
+    for path in opening:
+        yield "Caso común", path
+    for nf in groups:
+        for entry in sorted(nf.iterdir(), key=lambda p: num_key(p.name)):
+            if entry not in opening:
+                yield nf.name, entry
+
+
 def build_module(mod, use_mmdc, keep_todos=True):
     parts = []
     chapter_groups = []
     index = NoteIndex()
-    for nf in sorted((ROOT / mod).iterdir(), key=lambda p: num_key(p.name.replace("NF", ""))):
-        if not nf.is_dir():
-            continue
-        for ra in sorted(nf.iterdir(), key=lambda p: num_key(p.name)):
-            files = ra_files(ra)
-            chapter = []
-            for path, shift in files:
-                text = path.read_text(encoding="utf-8")
-                index.scan(path, text)
-                if ra.is_file() and not text.lstrip().startswith("# "):
-                    text = f"# {ra.stem}\n\n{text}"
-                if not keep_todos:
-                    text = TODO.sub("", text)
-                text = render_figures(text, path)
-                text = render_mermaid(text, use_mmdc)
-                text = render_captions(text)
-                text = shift_headings(text, shift)
-                chapter.append(text)
-            if chapter and (not use_mmdc or has_notes(chapter)):
-                is_intro = chapter[0].splitlines()[0:1] == [f"# {nf.name}"]
-                chapter_groups.append((nf.name, is_intro))
-                parts.extend(chapter)
+    for group, ra in module_entries(ROOT / mod):
+        files = ra_files(ra)
+        chapter = []
+        for path, shift in files:
+            text = path.read_text(encoding="utf-8")
+            index.scan(path, text)
+            if ra.is_file() and not text.lstrip().startswith("# "):
+                text = f"# {ra.stem}\n\n{text}"
+            if not keep_todos:
+                text = TODO.sub("", text)
+            text = render_figures(text, path)
+            text = render_mermaid(text, use_mmdc)
+            text = render_captions(text)
+            text = shift_headings(text, shift)
+            chapter.append(text)
+        if chapter and (not use_mmdc or has_notes(chapter)):
+            is_intro = chapter[0].splitlines()[0:1] == [f"# {group}"]
+            chapter_groups.append((group, is_intro))
+            parts.extend(chapter)
     index.validate()
     BUILD.mkdir(exist_ok=True)
     md = BUILD / f"{mod}.md"
