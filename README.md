@@ -21,7 +21,7 @@ Preparamos los apuntes de los cuatro módulos. Incluimos ejemplos resueltos cuan
 
 ## Base de datos de la tienda
 
-En BD, el NF1 y los dos NF siguientes comparten cinco tablas. El PDF presenta el pedido 101 y los datos iniciales antes del RA1. El apartado 2.11 contiene el código de MySQL.
+En BD, el NF1 y los dos NF siguientes comparten cinco tablas. El PDF presenta el esquema antes del RA1. El apartado 2.11 contiene el código de MySQL y los datos iniciales. Las pruebas comparan las filas de `0.2 - Datos.md` con las de `datos.sql`. La marca `<!-- solo-referencia -->` excluye ese archivo del PDF.
 
 Crea una base vacía llamada `Tienda` en el gestor que corresponda. Selecciónala y ejecuta los dos archivos de la misma fila en orden.
 
