@@ -81,6 +81,8 @@
   "def-funcion-sistema": "Funciones del sistema (@@)",
   "def-funcion-integrada": "Funciones integradas",
   "def-control-de-flujo": "Control de flujo (IF, CASE y WHILE)",
+  "def-desempate": "Desempate (TOP y ORDER BY)",
+  "def-funcion-escalar": "Funciones escalares",
   "def-udf": "Funciones definidas por el usuario (UDF)",
   "def-funcion-tabla": "Funciones de tabla (CROSS APPLY)",
   "def-procedimiento-almacenado": "Procedimientos almacenados (EXEC)",
