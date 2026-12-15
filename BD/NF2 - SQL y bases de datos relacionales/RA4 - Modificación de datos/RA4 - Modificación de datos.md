@@ -8,4 +8,4 @@ La tienda del RA3 registra los pagos de sus clientes en la tabla **Pagos**. Cada
 | 2 | 8 | 2026-03-04 | Cheque | 60 |
 | 3 | 7 | 2026-03-06 | Efectivo | 20 |
 
-Para preparar los ejemplos de MySQL, crea primero la tabla del apartado 4.2. Los apartados 4.1 a 4.3 usan MySQL. Los apartados 4.4 y 4.5 usan la misma tabla en SQL Server con T-SQL.
+Para los apartados 4.1 a 4.3, crea Pagos en MySQL con el bloque del apartado 4.2. Los apartados 4.4 y 4.5 usan una copia reducida en SQL Server con T-SQL.
