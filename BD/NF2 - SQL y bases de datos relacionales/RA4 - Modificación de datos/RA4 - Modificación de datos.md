@@ -1,11 +1,5 @@
 # RA4 - Tratamiento de datos
 
-La tienda del RA3 registra los pagos de sus clientes en la tabla **Pagos**. Cada ejemplo parte de estos datos. Los importes se expresan en euros.
+Cada ejemplo parte de los [datos iniciales de la tienda](<../0.2 - Datos.md#datos-iniciales-de-la-tienda>). El pedido 103 aún no tiene pagos. En el apartado 4.1 se registra el primer pago de ese pedido.
 
-| idPago | idCliente | fecha | forma | importe |
-|---|---|---|---|---:|
-| 1 | 7 | 2026-03-02 | Tarjeta | 40 |
-| 2 | 8 | 2026-03-04 | Cheque | 60 |
-| 3 | 7 | 2026-03-06 | Efectivo | 20 |
-
-Para los apartados 4.1 a 4.3, crea Pagos en MySQL con el bloque del apartado 4.2. Los apartados 4.4 y 4.5 usan una copia reducida en SQL Server con T-SQL.
+Los apartados 4.1 a 4.3 usan la base Tienda de MySQL. Los apartados 4.4 y 4.5 usan una copia de dos columnas de Pagos en SQL Server.
