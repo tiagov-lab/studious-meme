@@ -4,6 +4,8 @@ Los pedidos del RA2 contienen artículos de oficina. Ana y Eva viven en Madrid. 
 
 ![](figuras/modelo.svg)
 
-**Figura 11.** *Cada pedido pertenece a un cliente y contiene uno o más productos.*
+**Figura 11.** *Las líneas unen cada clave foránea con la clave primaria a la que apunta.*
 
-La relación «incluye» se guarda en DetallePedido. Cada fila indica cuántas unidades de un producto contiene el pedido y a qué precio se vendieron. Producto guarda el precio actual. Pagos registra el dinero recibido de cada cliente.
+Las dos barras junto a Clientes indican que cada pedido pertenece a un solo cliente. El círculo y la pata de gallo junto a Pedidos indican que un cliente puede tener cero o más pedidos.
+
+En DetallePedido, idPedido y codigo forman la clave primaria. Cada columna también es una clave foránea. Cada fila guarda la cantidad y el precio unitario de un producto en un pedido. Producto guarda el precio actual. Pagos registra el dinero recibido de cada cliente.
