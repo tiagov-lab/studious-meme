@@ -1,3 +1,3 @@
 # RA1 - Almacenamiento de la información
 
-La tienda guarda las ventas de Norte y Sur. En los [datos iniciales de la tienda](<../../NF2 - SQL y bases de datos relacionales/0.2 - Datos.md#datos-iniciales-de-la-tienda>), Ana figura como cliente 7. Sus pedidos son el 101 y el 103. El pedido 102 pertenece a Luis. La tienda también guarda la ficha de Eva aunque todavía no haya comprado.
+El modo de almacenar los datos determina cómo se localiza un registro y qué operaciones exige cada cambio. Para buscar las ventas de un cliente, un programa puede leer todo el archivo o consultar un índice.
