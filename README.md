@@ -1,76 +1,130 @@
-# studious-meme
+# Apuntes de Desarrollo de Aplicaciones Multiplataforma (DAM)
 
-Apuntes para los exámenes finales del segundo semestre de DAM.
-
-## Fase actual
-
-Preparamos los apuntes de los cuatro módulos. Incluimos ejemplos resueltos cuando ayudan a comprender una regla o una decisión. Dejamos los ejercicios y las tarjetas de Anki para una fase posterior.
+Apuntes para los exámenes finales del segundo semestre.
 
 ## Tareas pendientes
 
-- [ ] TODO: Añadir ejercicios de nivel de examen que usen los datos de cada RA.
-- [ ] TODO: Revisar las soluciones y agruparlas al final de cada RA.
-- [ ] TODO: Crear tarjetas de Anki a partir de las definiciones revisadas. Incluir una referencia al apunte de origen.
+Marca un núcleo formativo (NF) cuando todos sus temas tengan apuntes.
 
-## Módulos
+### Bases de datos (BD)
 
-- `BD`: Bases de datos (MySQL, T-SQL, MongoDB).
-- `ED`: Entornos de desarrollo (Java, Git, UML con Mermaid).
-- `DASP`: Digitalización aplicada a los sectores productivos.
-- `LMSGI`: Lenguajes de marcas y sistemas de gestión de información (XML, XSD, XSLT, XPath, JSON).
+- [x] [NF1. Fundamentos y diseño de BD](<BD/NF1 - Fundamentos y diseño de BD>)
+- [x] [NF2. SQL y bases de datos relacionales](<BD/NF2 - SQL y bases de datos relacionales>)
+- [x] [NF3. Programación en T-SQL](<BD/NF3 - Programación en T-SQL>)
+- [ ] [NF4. Bases de datos NoSQL](<BD/NF4 - Bases de datos NoSQL>) (MongoDB)
+
+### Entornos de desarrollo (ED)
+
+- [ ] [NF1. Desarrollo de software e IDE](<ED/NF1 - Desarrollo de software e IDE>) (Java)
+- [ ] [NF2. Pruebas, optimización y Git](<ED/NF2 - Pruebas, optimización y Git>)
+- [ ] [NF3. Diagramas UML](<ED/NF3 - Diagramas UML>) (Mermaid)
+
+### Digitalización aplicada a los sectores productivos (DASP)
+
+- [ ] [NF1. Transformación digital](<DASP/NF1 - Transformación digital>)
+
+### Lenguajes de marcas y sistemas de gestión de información (LMSGI)
+
+- [ ] [NF1. Lenguajes de marcas y web](<LMSGI/NF1 - Lenguajes de marcas y web>)
+- [ ] [NF2. Transformación y consulta de datos](<LMSGI/NF2 - Transformación y consulta de datos>)
+- [ ] [NF3. Gestión de información empresarial](<LMSGI/NF3 - Gestión de información empresarial>)
+
+## Estructura de los apuntes
+
+Cada NF agrupa uno o más resultados de aprendizaje (RA).
+
+- En BD y ED, cada RA tiene una carpeta con un resumen y un archivo por tema.
+- En DASP y LMSGI, cada RA tiene un archivo con un encabezado de nivel `##` por tema.
+
+En BD y ED, guarda cada tema en esta ruta.
+
+```text
+<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md
+```
+
+El generador coloca los archivos `0.x - *.md` del caso común antes del primer NF.
+
+### Lenguajes y formatos de LMSGI
+
+- XML
+- XSD
+- XSLT
+- XPath
+- JSON
 
 ## Base de datos de la tienda
 
-En BD, el NF1 y los dos NF siguientes comparten cinco tablas. El PDF presenta el esquema antes del RA1. El apartado 2.11 contiene el código de MySQL y los datos iniciales. Las pruebas comparan las filas de `0.2 - Datos.md` con las de `datos.sql`. La marca `<!-- solo-referencia -->` excluye ese archivo del PDF.
+Los tres primeros NF de BD usan las cinco tablas de `Tienda`. El PDF muestra el esquema antes del RA1. El apartado 2.11 incluye el código de MySQL para crear las tablas y cargar los datos.
 
-Crea una base vacía llamada `Tienda` en el gestor que corresponda. Selecciónala y ejecuta los dos archivos de la misma fila en orden.
+Crea una base de datos vacía llamada `Tienda` y selecciónala. Ejecuta primero `schema.sql` y después `datos.sql` de la fila de tu gestor.
 
 | Gestor | Apartados | 1. Crear las tablas | 2. Cargar los datos |
 |---|---|---|---|
 | MySQL 8 | RA2, RA3 y 4.1 a 4.3 | [schema.sql](<BD/NF2 - SQL y bases de datos relacionales/schema.sql>) | [datos.sql](<BD/NF2 - SQL y bases de datos relacionales/datos.sql>) |
 | SQL Server | 4.4, 4.5 y RA5 | [schema.sql](<BD/NF3 - Programación en T-SQL/schema.sql>) | [datos.sql](<BD/NF3 - Programación en T-SQL/datos.sql>) |
 
-El pedido 101 tiene dos líneas y dos pagos. Cada conjunto suma 40 €. La base completa contiene tres pedidos por 120 € y tres pagos por 100 €.
+Comprueba los importes después de cargar los datos.
 
-## Estructura
+- Los tres pedidos suman 120 €.
+- Los tres pagos suman 100 €.
+- El pedido 101 tiene dos líneas que suman 40 €. Sus dos pagos cubren los 40 €.
 
-- `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`: un archivo por tema.
-- Cada carpeta de RA tiene un resumen. El generador sitúa los archivos `0.x - *.md` del caso común antes del primer NF.
-- Cada PDF empieza con la tabla de contenidos organizada por núcleo formativo (NF), resultado de aprendizaje (RA) y tema. El índice temático final ordena los conceptos de consulta por orden alfabético. En BD, `tools/BD.index.json` asocia cada ancla seleccionada con el texto del índice. El registro de definiciones conserva todos los términos.
-- Para localizar una definición en los apuntes de BD, ejecuta `python3 tools/build.py BD --md-only`. Consulta `build/BD.definitions.json`. Cada clave identifica el ancla de la definición. El campo `path` indica el archivo y `line` indica la línea de origen.
-- `DASP` y `LMSGI`: un archivo por RA, con una sección `##` por tema.
+Las pruebas comparan las filas de [0.2 - Datos.md](<BD/NF2 - SQL y bases de datos relacionales/0.2 - Datos.md>) con las de `datos.sql`. La marca `<!-- solo-referencia -->` excluye ese apunte del PDF.
 
-## Formato de cada apunte
+## Redactar los apuntes
 
-- Cada término nuevo se define en negrita la primera vez que aparece.
-- Cada vez que se menciona código, hay un bloque de código de ejemplo.
+- Define cada término nuevo la primera vez que aparezca. Escribe el término en negrita.
+- Si mencionas código, incluye un bloque con un ejemplo.
+- Usa ejemplos resueltos para explicar reglas o decisiones.
+
+### Localizar una definición en BD
+
+Genera el registro de definiciones desde la raíz del repositorio.
+
+```bash
+python3 tools/build.py BD --md-only
+```
+
+Busca el término en el campo `term` de `build/BD.definitions.json`. La clave del registro identifica el ancla de la definición.
+
+- `path` indica el archivo de origen.
+- `line` indica la línea de la definición.
+
+El registro contiene todas las definiciones explícitas. En `tools/BD.index.json`, cada ancla seleccionada tiene un texto para el índice temático.
 
 ## Comprobar los apuntes
 
-Ejecuta estas comprobaciones desde la raíz del repositorio. Solo requieren Python 3.
+Ejecuta ambos comandos desde la raíz del repositorio con Python 3.
 
 ```bash
 python3 tools/build.py --md-only
 python3 -m unittest discover -s tests
 ```
 
-El generador indica el archivo y la línea de cada error detectado. Comprueba los encabezados y los bloques de código. Detecta definiciones duplicadas y enlaces incorrectos a definiciones. Rechaza los apartados de ejercicios durante la fase actual.
+El generador comprueba los encabezados y los bloques de código. Detecta definiciones duplicadas y enlaces incorrectos a definiciones. Indica el archivo y la línea de cada error.
 
-Antes de extender un cambio de formato, revisa una muestra del PDF. Comprueba que cada RA empieza en una página nueva y que los temas fluyen sin saltos forzados. Verifica los enlaces de ambos índices. Revisa la utilidad de cada ejemplo con el material del curso.
+Compara los ejemplos con el material del curso. Antes de aplicar un cambio de formato a otros módulos, revisa una muestra del PDF.
+
+- Comprueba que cada RA empiece en una página nueva.
+- Comprueba que no haya saltos de página forzados entre temas.
+- Verifica los enlaces de la tabla de contenidos y del índice temático.
 
 ## Consultar los apuntes en el navegador
 
-Quartz genera un sitio HTML con los apuntes de `BD`, `ED`, `DASP` y `LMSGI`.
-Admite enlaces Markdown y referencias de Obsidian.
+Quartz genera el sitio HTML de los cuatro módulos. Admite enlaces Markdown y referencias de Obsidian.
 
-- Nota: `[[Nota]]` o `[[carpeta/Nota|Texto del enlace]]`.
-- Sección o bloque: `[[Nota#Encabezado]]` o `[[Nota#^id]]`.
-- Contenido incrustado: `![[Nota#Encabezado]]` o `![[imagen.png]]`.
+| Destino | Sintaxis de Obsidian |
+|---|---|
+| Nota | `[[Nota]]` |
+| Nota con texto de enlace | `[[carpeta/Nota\|Texto del enlace]]` |
+| Sección | `[[Nota#Encabezado]]` |
+| Bloque | `[[Nota#^id]]` |
+| Sección incrustada | `![[Nota#Encabezado]]` |
+| Imagen incrustada | `![[imagen.png]]` |
 
 ### Descargar desde GitHub
 
-GitHub Actions genera el sitio con cada cambio en `main`. Las personas con
-acceso de lectura al repositorio pueden descargar el sitio.
+Si tienes acceso de lectura al repositorio, puedes descargar el sitio desde GitHub Actions.
 
 1. En **Actions**, abre la última ejecución correcta de **Generar los apuntes en HTML**.
 2. Descarga el archivo **apuntes-web** de **Artifacts**.
@@ -80,7 +134,7 @@ acceso de lectura al repositorio pueden descargar el sitio.
 
 ### Publicar el sitio en GitHub Pages
 
-En este repositorio, el sitio de Pages será público. Para usar Pages con un
+Al publicar en GitHub Pages, los apuntes quedan accesibles al público. Para usar Pages con un
 repositorio personal privado, la cuenta necesita GitHub Pro.
 Consulta las [reglas de visibilidad de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
@@ -103,7 +157,7 @@ git clone --depth 1 --branch v5.5.0 https://github.com/jackyzha0/quartz.git buil
 (cd build/quartz && npm ci)
 ```
 
-Para generar o actualizar el sitio, ejecuta lo siguiente desde la raíz.
+Genera o actualiza el sitio desde la raíz del repositorio.
 
 ```bash
 (
@@ -118,11 +172,11 @@ npx --yes serve@14.2.8 --listen tcp://127.0.0.1:8080 build/pages
 
 Abre <http://localhost:8080>.
 
-## Generar los PDFs
+## Generar los PDF
 
-Un script genera un PDF por módulo (`BD`, `ED`, `DASP`, `LMSGI`) en `dist/`.
+`tools/build.py` guarda un PDF por módulo en `dist/`. La tabla de contenidos agrupa los temas por NF y RA. El índice temático al final del PDF ordena los conceptos alfabéticamente.
 
-El PDF omite los RA que solo contienen títulos y tareas pendientes. Los índices solo incluyen los RA publicados. Si el módulo aún no tiene apuntes, el PDF muestra un aviso en una página.
+El generador excluye del PDF y de ambos índices los RA que solo contienen títulos y tareas pendientes. Si el módulo aún no tiene apuntes, genera una página con un aviso.
 
 ### Diagramas de BD
 
@@ -140,7 +194,7 @@ El PDF usa los SVG guardados junto a los apuntes. Solo necesitas draw.io Desktop
 - [`typst`](https://github.com/typst/typst/releases) (probado con 0.15.1).
 - [`pandoc`](https://github.com/jgm/pandoc/releases) 3.1.2 o superior, con el escritor de typst (probado con 3.14).
 - Node.js y [`mmdc`](https://github.com/mermaid-js/mermaid-cli) (mermaid-cli). Solo hace falta para los diagramas Mermaid. `mmdc` descarga su propio Chromium al instalarse.
-- Los tres programas deben estar en el `PATH`.
+- Incluye `typst` y `pandoc` en el `PATH`. Si usas Mermaid, incluye también `mmdc`.
 
 ### Instalación en Linux x86_64 (sin sudo, en `~/.local/bin`)
 
@@ -191,7 +245,7 @@ tools/build.py --md-only    # genera el Markdown sin compilar los PDF
 
 ### Uso en Windows (PowerShell)
 
-En la misma ventana de PowerShell, abre la carpeta del repositorio y ejecuta el comando que necesites.
+Abre la carpeta del repositorio en la misma ventana de PowerShell.
 
 ```powershell
 python .\tools\build.py             # los cuatro módulos
