@@ -57,5 +57,6 @@
   "def-seleccion": "Selección (WHERE)",
   "def-proyeccion": "Proyección (SELECT)",
   "def-alias": "Alias (AS)",
-  "def-ordenacion": "Ordenación (ORDER BY)"
+  "def-ordenacion": "Ordenación (ORDER BY)",
+  "def-operador": "Operadores y patrones (LIKE)"
 }
