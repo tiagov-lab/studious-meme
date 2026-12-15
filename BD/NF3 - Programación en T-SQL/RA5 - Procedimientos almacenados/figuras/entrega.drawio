@@ -1,0 +1,73 @@
+<mxfile host="Electron">
+  <diagram name="Entrega">
+    <mxGraphModel page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" vertex="1" parent="1" value="deleted · Antes" style="html=0;shape=rectangle;fillColor=#EEEEEE;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="0" width="246" height="30" />
+        </mxCell>
+        <mxCell id="3" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=#888888;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="30" width="246" height="1" />
+        </mxCell>
+        <mxCell id="4" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=#B0B0B0;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="106" y="31" width="1" height="57" />
+        </mxCell>
+        <mxCell id="5" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=#B0B0B0;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="59" width="246" height="1" />
+        </mxCell>
+        <mxCell id="6" vertex="1" parent="1" value="idPedido" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="31" width="106" height="28" />
+        </mxCell>
+        <mxCell id="7" vertex="1" parent="1" value="103" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="60" width="106" height="28" />
+        </mxCell>
+        <mxCell id="8" vertex="1" parent="1" value="entrega" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="106" y="31" width="140" height="28" />
+        </mxCell>
+        <mxCell id="9" vertex="1" parent="1" value="NULL" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="106" y="60" width="140" height="28" />
+        </mxCell>
+        <mxCell id="10" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=none;strokeColor=#454545;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="0" width="246" height="88" />
+        </mxCell>
+        <mxCell id="11" vertex="1" parent="1" value="inserted · Después" style="html=0;shape=rectangle;fillColor=#EEEEEE;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="454" y="0" width="246" height="30" />
+        </mxCell>
+        <mxCell id="12" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=#888888;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="454" y="30" width="246" height="1" />
+        </mxCell>
+        <mxCell id="13" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=#B0B0B0;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="560" y="31" width="1" height="57" />
+        </mxCell>
+        <mxCell id="14" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=#B0B0B0;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="454" y="59" width="246" height="1" />
+        </mxCell>
+        <mxCell id="15" vertex="1" parent="1" value="idPedido" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="454" y="31" width="106" height="28" />
+        </mxCell>
+        <mxCell id="16" vertex="1" parent="1" value="103" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="454" y="60" width="106" height="28" />
+        </mxCell>
+        <mxCell id="17" vertex="1" parent="1" value="entrega" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="560" y="31" width="140" height="28" />
+        </mxCell>
+        <mxCell id="18" vertex="1" parent="1" value="2026-03-06" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="560" y="60" width="140" height="28" />
+        </mxCell>
+        <mxCell id="19" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=none;strokeColor=#454545;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="454" y="0" width="246" height="88" />
+        </mxCell>
+        <mxCell id="20" vertex="1" parent="1" value="UPDATE Pedidos" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=1;spacing=0;align=center;verticalAlign=middle;fontFamily=Nimbus Sans;fontSize=15;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="261" y="10" width="178" height="28" />
+        </mxCell>
+        <mxCell id="21" parent="1" edge="1" style="html=0;endArrow=block;endFill=1;strokeWidth=1.4;strokeColor=#333333;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="246" y="44" />
+            <mxPoint as="targetPoint" x="454" y="44" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

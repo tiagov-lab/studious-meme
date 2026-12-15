@@ -88,6 +88,7 @@
   "def-procedimiento-almacenado": "Procedimientos almacenados (EXEC)",
   "def-parametro": "Parámetros (entrada y OUTPUT)",
   "def-disparador": "Disparadores (AFTER e INSTEAD OF)",
+  "def-tablas-logicas": "Tablas lógicas (inserted y deleted)",
   "def-disparador-anidado": "Disparadores anidados",
   "def-excepcion": "Excepciones (TRY, CATCH y THROW)",
   "def-cursor": "Cursores"
