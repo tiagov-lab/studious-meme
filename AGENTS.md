@@ -21,6 +21,18 @@ Conserva cada elemento que ayude a comprender el tema o a localizar información
 - Durante la revisión de un solo RA, genera y entrega solo las páginas de ese RA si el usuario lo pide. Para la entrega del módulo completo, ejecuta `python3 tools/build.py <MÓDULO>`. Revisa los saltos de página y los destinos de los enlaces en el PDF. Comprueba que las tablas y el código caben en la página.
 - Si cambias el generador, ejecuta `python3 -m unittest discover -s tests` y genera los cuatro PDF. Comprueba también la salida con `--no-todos`.
 
+### Revisión de PDF anotados
+
+- Identifica la versión que se anotó y el commit correspondiente. Conserva esa referencia durante la revisión. Si hay cambios posteriores, comprueba qué comentarios ya se han resuelto.
+- Lee cada marca junto con el texto o la figura que señala. El comentario escrito tiene prioridad sobre el color.
+  - Amarillo. Revisa la nota o reformula el texto.
+  - Rojo. Corrige el problema señalado.
+  - Verde. Conserva la idea y mejora la explicación.
+- Si el usuario interrumpió la revisión en una página, localiza el último apartado revisado. Comprueba los efectos de los cambios en el resto del documento. No des por revisadas las páginas que el usuario dejó pendientes.
+- Antes de entregar, comprueba cada marca y aplica la revisión de Claudisms al texto final. Genera un PDF limpio y otro de cambios respecto a la versión anotada. Si la comparación es parcial, indica qué falta.
+- En el PDF de cambios, agrupa las diferencias de Git por apartado. Marca las supresiones en rojo con `−` y las adiciones en verde con `+`. Incluye las figuras anteriores y nuevas. Comprueba que se vean completas.
+- Indica la página de cada apartado en ambas versiones según el contador del visor. Al entregar, señala dónde retomar la lectura en el PDF limpio.
+
 ## Estructura
 
 - Usa los módulos `BD`, `ED`, `DASP` y `LMSGI`.
@@ -71,7 +83,9 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Para una orden de diagnóstico, muestra el formato de salida de la herramienta antes de resumir los campos en una tabla. Incluye una salida real o identifica la salida como ilustrativa. Explica los campos que justifican la interpretación. Distingue las estimaciones de los resultados medidos.
 - Explica las líneas auxiliares con comentarios breves dentro del código. Elimina las que no aporten información. Revisa que el orden de ejecución conserve los datos que necesitan los ejemplos posteriores.
 - Usa una tabla de texto para comparar valores. Reserva los diagramas para mostrar relaciones o transformaciones. Comprueba en el PDF que las etiquetas se leen al mismo tamaño que el texto cercano y que la tipografía es coherente.
-- Al revisar un PDF anotado, sigue primero el comentario escrito. El amarillo pide revisar la redacción. El rojo indica un error. El verde pide mejorar la explicación y conservar la idea.
+- Distingue las opciones obligatorias de las que se pueden omitir. Si el resultado depende del motor o de la configuración, indica qué valor se aplica por defecto y cuándo conviene cambiarlo.
+- Al comparar el rendimiento, indica qué se cuenta y cómo crece el coste con el tamaño de los datos. Distingue el peor caso del ejemplo concreto. Una visita a un nodo puede incluir varias comparaciones de claves.
+- Comprueba que los apuntes permiten resolver cada operación de la práctica de referencia. Usa datos propios en los ejemplos. Si falta una técnica, intégrala en el tema correspondiente.
 
 ## Formato de los apuntes
 
@@ -139,6 +153,8 @@ GROUP BY cliente;
 - En las figuras de tablas de BD, usa `tablas.drawio` del apartado 6.3 y `referencias.drawio` del 2.8 como modelos. Usa Nimbus Sans. Centra el nombre de cada tabla en negrita sobre una cabecera gris claro. Usa líneas finas y separadores interiores de color gris.
 - Ajusta el ancho de cada columna al contenido. Centra el conjunto y deja espacio a ambos lados. Conserva el tamaño de letra de los modelos al reducir el ancho. En el PDF, comprueba que los títulos miden unos 10 pt y las celdas unos 9,5 pt. Evita que las flechas se crucen.
 - Presenta los esquemas relacionales escritos en bloques de tipo `text`. Separa las tablas con saltos de línea.
+- Si una figura aclara una sola regla, intégrala junto al párrafo que la explica. Evita abrir un apartado solo para la figura. Si las flechas ya muestran el recorrido, usa el pie para interpretar el resultado.
+- Comprueba las claves y las cardinalidades del esquema con las restricciones del código. Distingue lo que permite la base de datos de lo que exige la regla de negocio.
 - Añade un pie breve a cada diagrama. En el PDF usa la muestra B. Centra el pie bajo la figura en letra con remates de 8 pt. Escribe «Figura n.» en negrita y el resto en redonda. Mantén la figura y su pie en la misma página. Comprueba el tamaño real en el PDF.
 - Tras añadir o mover una figura, revisa la numeración y las referencias en el texto. Comprueba que ninguna etiqueta toque una línea o un borde.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
