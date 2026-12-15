@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
 
-from tools.build import NoteIndex, ROOT, has_notes, render_figures
+from tools.build import NoteIndex, ROOT, build_module, has_notes, render_figures
 
 
 class FigureTests(unittest.TestCase):
@@ -17,6 +17,17 @@ class FigureTests(unittest.TestCase):
                 result = render_figures("![](figuras/pedido.svg)", root / "2.1.md")
             self.assertRegex(result, r"^!\[\]\(diagrams/[a-f0-9]{12}\.svg\)$")
             self.assertEqual((root / "build" / result[4:-1]).read_bytes(), source.read_bytes())
+
+
+    def test_shared_figure_and_source_only_data(self):
+        with TemporaryDirectory() as temp:
+            with patch("tools.build.BUILD", Path(temp)):
+                md = build_module("BD", False).read_text(encoding="utf-8")
+            self.assertNotIn("# Datos iniciales de la tienda", md)
+            self.assertNotIn("0.2 - Datos.md", md)
+            self.assertNotIn("pedido101.svg", md)
+            self.assertIn("*Figura 2.*", md)
+            self.assertLess(md.index("## 1.2."), md.index("*Figura 2.*"))
 
 
 class ChapterContent(unittest.TestCase):

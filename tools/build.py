@@ -65,7 +65,7 @@ def render_figures(text, path):
         shutil.copyfile(source, target)
         return f"![](diagrams/{name})"
 
-    return re.sub(r"^!\[\]\(<?((?:RA[0-9]+ - [^/\n]+/)?figuras/[\w-]+\.svg)>?\)$", copy, text, flags=re.M)
+    return re.sub(r"^!\[\]\(<?((?:\.\./\.\./NF[0-9]+ - [^/\n]+/)?(?:RA[0-9]+ - [^/\n]+/)?figuras/[\w-]+\.svg)>?\)$", copy, text, flags=re.M)
 
 
 CAPTION = re.compile(
@@ -214,17 +214,13 @@ def build_module(mod, use_mmdc, keep_todos=True):
         chapter = []
         for path, shift in files:
             text = path.read_text(encoding="utf-8")
+            if "<!-- solo-referencia -->" in text:
+                continue
             index.scan(path, text)
             if ra.is_file() and not text.lstrip().startswith("# "):
                 text = f"# {ra.stem}\n\n{text}"
             if not keep_todos:
                 text = TODO.sub("", text)
-            if use_mmdc and group == "Caso común":
-                text = re.sub(
-                    r"(?m)^\*\*(\w+)\*\*\n\n((?:\|[^\n]*\|\n)+)",
-                    r"```{=typst}\n#initial-table[\1][\n```\n\n\2\n```{=typst}\n]\n```\n",
-                    text,
-                )
             text = render_figures(text, path)
             text = render_mermaid(text, use_mmdc)
             text = render_captions(text)
@@ -242,6 +238,9 @@ def build_module(mod, use_mmdc, keep_todos=True):
     (BUILD / f"{mod}.definitions.json").write_text(data + "\n", encoding="utf-8")
     if use_mmdc:
         template = (ROOT / "tools/contents.typ").read_text(encoding="utf-8")
+        table_style = ROOT / "tools" / f"{mod}.tables.typ"
+        if table_style.exists():
+            template += "\n" + table_style.read_text(encoding="utf-8")
         groups = ", ".join(
             f"({json.dumps(name, ensure_ascii=False)}, {json.dumps(intro)})"
             for name, intro in chapter_groups

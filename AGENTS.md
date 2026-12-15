@@ -141,6 +141,12 @@ GROUP BY cliente;
 - En `ED`, usa Java y JUnit para las pruebas. En los apuntes 4.3 y 4.4, pon los comandos de Git en bloques `bash`.
 - En `LMSGI`, usa XML, XSD, XSLT, XPath y JSON. Usa también HTML, CSS y JavaScript cuando el RA los requiera.
 
+## Tablas de texto de BD
+
+- Usa el apartado 3.3 como modelo. Presenta el problema antes de la consulta. Coloca la tabla de resultados debajo del código. Evita repetir los resultados en el texto.
+- Mantén una sola columna de lectura. Centra cada encabezado en su celda. Usa negrita sobre gris claro con separadores finos. Alinea el texto y las expresiones a la izquierda. Alinea las cantidades a la derecha con `---:` en Markdown.
+- Usa el ancho de la columna para comparar expresiones con sus resultados. Conserva el ancho natural de las tablas breves. No rodees las tablas con texto.
+
 ## Diagramas
 
 - En BD, dibuja los diagramas E/R y los esquemas de tablas con draw.io. Guarda el archivo editable en `figuras/` dentro del RA. Usa nombres cortos sin espacios. Desactiva las etiquetas HTML.

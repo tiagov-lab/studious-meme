@@ -42,9 +42,9 @@
 #let sql-token = regex("--.*|'(?:''|[^'])*'|\"[^\"]*\"|`[^`]*`|[A-Za-z_][A-Za-z_0-9]*")
 #let sql-keywords = (
   "ADD ALTER AND AS AUTO_INCREMENT BY CASCADE CAST CHAR CHECK COLUMN CONSTRAINT "
-  + "COUNT CREATE DATABASE DATE DATETIME DECIMAL DEFAULT DELETE DESCRIBE DROP "
+  + "COALESCE COUNT CREATE DATABASE DATE DATETIME DECIMAL DEFAULT DELETE DESCRIBE DIV DROP "
   + "ENGINE ENUM EXPLAIN FOR FOREIGN FROM GRANT GRANTS GROUP HAVING IDENTIFIED "
-  + "IN INDEX INNER INSERT INT INTO IS JOIN KEY LEFT LIMIT MODIFY NOT NULL ON "
+  + "IN INDEX INNER INSERT INT INTO IS JOIN KEY LEFT LIMIT MOD MODIFY NOT NULL ON "
   + "OPTION OR ORDER PRIMARY REFERENCES RESTRICT REVOKE RIGHT SELECT SET SHOW "
   + "TABLE TABLES TO UNIQUE UNSIGNED UPDATE USE USER VALUES VARCHAR VIEW WHERE WITH"
 ).split(" ")
@@ -72,12 +72,3 @@
     )
   )
 }
-
-#let initial-table(title, body) = align(center, block(breakable: false, spacing: 10pt)[
-  #set text(size: 10pt)
-  #set par(spacing: 3pt)
-  #set table(inset: (x: 6pt, y: 4pt))
-  #set block(spacing: 5pt)
-  #strong(title)
-  #body
-])
