@@ -1,8 +1,8 @@
 #heading(outlined: false)[Tabla de contenidos]
+#let groups = (
+  // chapter groups
+)
 #context {
-  let groups = (
-    // chapter groups
-  )
   let chapter = 0
   let previous = none
   set par(spacing: 0.26em)
@@ -32,8 +32,21 @@
 #set text(size: 11.5pt)
 #set par(leading: 0.62em, spacing: 1.05em)
 #show heading.where(level: 2): set text(size: 13pt)
+#let chapter-number = counter("published-chapter")
 #show heading.where(level: 1): it => {
   pagebreak(weak: true)
+  if it.outlined {
+    context {
+      let i = chapter-number.get().first()
+      let (group, intro) = groups.at(i)
+      let first = i == 0 or group != groups.at(i - 1).first()
+      if first and not intro and group.starts-with("NF") {
+        block(sticky: true, below: 10pt,
+          text(size: 20pt, weight: "bold", group.replace(" - ", " · ", count: 1)))
+      }
+    }
+    chapter-number.step()
+  }
   it
 }
 #set raw(theme: none)
