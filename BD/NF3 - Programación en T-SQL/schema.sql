@@ -66,4 +66,40 @@ CREATE TABLE Pagos (
         ON DELETE NO ACTION ON UPDATE CASCADE
 );
 
+CREATE TABLE dbo.Centros (
+    id INT PRIMARY KEY, sede NVARCHAR(5) NOT NULL,
+    activo BIT NOT NULL, capacidad INT NOT NULL CHECK (capacidad > 0),
+    ocupados INT NOT NULL CHECK (ocupados >= 0),
+    tarifa DECIMAL(6,2) NOT NULL,
+    CHECK (ocupados <= capacidad)
+);
+
+CREATE TABLE dbo.Reservas (
+    pedido INT PRIMARY KEY REFERENCES dbo.Pedidos(idPedido),
+    centro INT NOT NULL REFERENCES dbo.Centros(id),
+    inicio DATE NOT NULL, tarifa DECIMAL(6,2) NOT NULL,
+    manual BIT NOT NULL, estado CHAR(1) NOT NULL,
+    nota DECIMAL(4,2) NULL, fin DATE NULL,
+    CHECK (nota BETWEEN 0 AND 10),
+    CHECK ((estado = 'A' AND nota IS NULL AND fin IS NULL)
+        OR (estado = 'C' AND nota IS NOT NULL AND fin IS NOT NULL))
+);
+CREATE TABLE dbo.Espera (
+    turno INT IDENTITY PRIMARY KEY, pedido INT NOT NULL REFERENCES dbo.Pedidos(idPedido),
+    centro INT NOT NULL REFERENCES dbo.Centros(id),
+    alta DATE NOT NULL, posicion INT NOT NULL, atendido BIT NOT NULL
+);
+
+CREATE TABLE dbo.Cuentas (
+    cliente INT PRIMARY KEY REFERENCES dbo.Clientes(idCliente),
+    saldo INT NOT NULL CHECK (saldo BETWEEN 0 AND 20),
+    casos INT NOT NULL DEFAULT 0,
+    coste DECIMAL(10,2) NOT NULL DEFAULT 0
+);
+CREATE TABLE dbo.Incidencias (
+    cliente INT NOT NULL REFERENCES dbo.Cuentas(cliente),
+    descuento INT NOT NULL CHECK (descuento >= 0),
+    coste DECIMAL(8,2) NOT NULL
+);
+
 COMMIT TRANSACTION;
