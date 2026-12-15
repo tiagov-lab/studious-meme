@@ -46,7 +46,7 @@
         <mxCell id="11" vertex="1" parent="1" value="Inicio" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
           <mxGeometry as="geometry" x="112" y="51" width="90" height="23" />
         </mxCell>
-        <mxCell id="12" vertex="1" parent="1" value="Actualiza a 45 €" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+        <mxCell id="12" vertex="1" parent="1" value="Actualiza a 30 €" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
           <mxGeometry as="geometry" x="202" y="51" width="194" height="23" />
         </mxCell>
         <mxCell id="13" vertex="1" parent="1" value="Sin cambios" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
@@ -109,7 +109,7 @@
         <mxCell id="28" vertex="1" parent="1" value="Anula el cambio" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
           <mxGeometry as="geometry" x="202" y="143" width="194" height="23" />
         </mxCell>
-        <mxCell id="29" vertex="1" parent="1" value="Lee 40 €" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+        <mxCell id="29" vertex="1" parent="1" value="Lee 25 €" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
           <mxGeometry as="geometry" x="396" y="143" width="194" height="23" />
         </mxCell>
         <mxCell id="30" vertex="1" parent="1" value="" style="html=0;shape=rectangle;fillColor=none;strokeColor=#888888;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
