@@ -134,6 +134,7 @@ GROUP BY cliente;
 
 - En `ED`, usa bloques Mermaid para los diagramas UML de clases, secuencia, casos de uso, actividad y estados.
 - Si el lector necesita reconocer una notación, muestra un ejemplo gráfico con los símbolos correctos. Explica cómo se interpreta cada símbolo en ese caso. Evita sustituir la figura por instrucciones de dibujo.
+- En BD, para mostrar las tablas que intervienen en una consulta, usa el esquema del RA3 de NF2 como modelo. Muestra las columnas y marca las claves. Une las filas correspondientes con la notación de pata de gallo. Para el modelo conceptual, conserva la notación E/R de NF1.
 - En las figuras de tablas de BD, usa `tablas.drawio` del apartado 6.3 y `referencias.drawio` del 2.8 como modelos. Usa Nimbus Sans. Centra el nombre de cada tabla en negrita sobre una cabecera gris claro. Usa líneas finas y separadores interiores de color gris.
 - Ajusta el ancho de cada columna al contenido. Centra el conjunto y deja espacio a ambos lados. Conserva el tamaño de letra de los modelos al reducir el ancho. En el PDF, comprueba que los títulos miden unos 10 pt y las celdas unos 9,5 pt. Evita que las flechas se crucen.
 - Presenta los esquemas relacionales escritos en bloques de tipo `text`. Separa las tablas con saltos de línea.
