@@ -19,10 +19,23 @@ Preparamos los apuntes de los cuatro módulos. Incluimos ejemplos resueltos cuan
 - `DASP`: Digitalización aplicada a los sectores productivos.
 - `LMSGI`: Lenguajes de marcas y sistemas de gestión de información (XML, XSD, XSLT, XPath, JSON).
 
+## Base de datos de la tienda
+
+En BD, el NF1 y los dos NF siguientes comparten cinco tablas. El PDF presenta el pedido 101 y los datos iniciales antes del RA1. El apartado 2.11 contiene el código de MySQL.
+
+Crea una base vacía llamada `Tienda` en el gestor que corresponda. Selecciónala y ejecuta los dos archivos de la misma fila en orden.
+
+| Gestor | Apartados | 1. Crear las tablas | 2. Cargar los datos |
+|---|---|---|---|
+| MySQL 8 | RA2, RA3 y 4.1 a 4.3 | [schema.sql](<BD/NF2 - SQL y bases de datos relacionales/schema.sql>) | [datos.sql](<BD/NF2 - SQL y bases de datos relacionales/datos.sql>) |
+| SQL Server | 4.4, 4.5 y RA5 | [schema.sql](<BD/NF3 - Programación en T-SQL/schema.sql>) | [datos.sql](<BD/NF3 - Programación en T-SQL/datos.sql>) |
+
+El pedido 101 tiene dos líneas y dos pagos. Cada conjunto suma 40 €. La base completa contiene tres pedidos por 120 € y tres pagos por 100 €.
+
 ## Estructura
 
 - `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`: un archivo por tema.
-- Cada carpeta de RA tiene un resumen con los datos comunes.
+- Cada carpeta de RA tiene un resumen. El generador sitúa los archivos `0.x - *.md` del caso común antes del primer NF.
 - Cada PDF empieza con la tabla de contenidos organizada por núcleo formativo (NF), resultado de aprendizaje (RA) y tema. El índice temático final ordena los conceptos de consulta por orden alfabético. En BD, `tools/BD.index.json` asocia cada ancla seleccionada con el texto del índice. El registro de definiciones conserva todos los términos.
 - Para localizar una definición en los apuntes de BD, ejecuta `python3 tools/build.py BD --md-only`. Consulta `build/BD.definitions.json`. Cada clave identifica el ancla de la definición. El campo `path` indica el archivo y `line` indica la línea de origen.
 - `DASP` y `LMSGI`: un archivo por RA, con una sección `##` por tema.
