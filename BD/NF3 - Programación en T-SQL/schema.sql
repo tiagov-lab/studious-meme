@@ -1,0 +1,69 @@
+-- SQL Server. Selecciona la base Tienda vacía antes de ejecutar este archivo.
+SET XACT_ABORT ON;
+SET ANSI_NULLS ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET NUMERIC_ROUNDABORT OFF;
+SET QUOTED_IDENTIFIER ON;
+BEGIN TRANSACTION;
+
+CREATE TABLE Clientes (
+    idCliente INT IDENTITY(1,1) PRIMARY KEY,
+    nombre NVARCHAR(80) NOT NULL,
+    correo NVARCHAR(120) NULL,
+    ciudad NVARCHAR(60) NOT NULL,
+    pais NVARCHAR(60) NOT NULL
+);
+
+CREATE UNIQUE INDEX uq_correo ON Clientes(correo) WHERE correo IS NOT NULL;
+
+CREATE TABLE Pedidos (
+    idPedido INT IDENTITY(1,1) PRIMARY KEY,
+    idCliente INT NOT NULL,
+    sede NVARCHAR(5) NOT NULL DEFAULT 'Norte',
+    fecha DATE NOT NULL,
+    importe DECIMAL(8,2) NOT NULL,
+    esperada DATE NULL,
+    entrega DATE NULL,
+    CONSTRAINT ck_sede CHECK (sede IN ('Norte', 'Sur')),
+    CONSTRAINT ck_importe CHECK (importe > 0),
+    CONSTRAINT ck_entrega CHECK (entrega >= fecha),
+    CONSTRAINT fk_pedidos_cliente
+        FOREIGN KEY (idCliente) REFERENCES Clientes (idCliente)
+        ON DELETE NO ACTION ON UPDATE CASCADE
+);
+
+CREATE INDEX ix_cliente ON Pedidos(idCliente);
+
+CREATE TABLE Productos (
+    codigo NVARCHAR(10) PRIMARY KEY,
+    nombre NVARCHAR(80) NOT NULL,
+    gama NVARCHAR(40) NOT NULL,
+    precioVenta DECIMAL(8,2) NOT NULL CHECK (precioVenta >= 0)
+);
+
+CREATE TABLE DetallePedido (
+    idPedido INT NOT NULL,
+    codigo NVARCHAR(10) NOT NULL,
+    cantidad INT NOT NULL CHECK (cantidad > 0),
+    precioUnidad DECIMAL(8,2) NOT NULL CHECK (precioUnidad >= 0),
+    PRIMARY KEY (idPedido, codigo),
+    FOREIGN KEY (idPedido) REFERENCES Pedidos (idPedido)
+        ON DELETE NO ACTION ON UPDATE CASCADE,
+    FOREIGN KEY (codigo) REFERENCES Productos (codigo)
+        ON DELETE NO ACTION ON UPDATE CASCADE
+);
+
+CREATE TABLE Pagos (
+    idPago INT PRIMARY KEY CHECK (idPago >= 0),
+    idPedido INT NOT NULL,
+    fecha DATE NOT NULL,
+    forma NVARCHAR(20) NOT NULL,
+    importe DECIMAL(8,2) NOT NULL CHECK (importe > 0),
+    FOREIGN KEY (idPedido) REFERENCES Pedidos (idPedido)
+        ON DELETE NO ACTION ON UPDATE CASCADE
+);
+
+COMMIT TRANSACTION;
