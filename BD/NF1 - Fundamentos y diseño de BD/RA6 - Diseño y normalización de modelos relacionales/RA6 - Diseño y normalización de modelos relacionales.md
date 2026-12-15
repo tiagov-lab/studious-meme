@@ -1,5 +1,5 @@
 # RA6 - Interpretación de Diagramas Entidad/Relación
 
-En los [datos iniciales de la tienda](<../../NF2 - SQL y bases de datos relacionales/0.2 - Datos.md#datos-iniciales-de-la-tienda>), el pedido 101 tiene dos líneas y dos pagos. Cada línea identifica un producto. Cada pago identifica el pedido que se cobra.
+En los [datos iniciales de la tienda](<../../NF2 - SQL y bases de datos relacionales/0.2 - Datos.md#datos-iniciales-de-la-tienda>), el pedido 101 tiene dos pagos y el 103 aún no tiene ninguno. La tienda permite registrar un pedido antes de cobrarlo. Cada pago corresponde a un solo pedido.
 
-Las figuras muestran los datos necesarios para cada regla. Las ampliaciones de diseño permiten estudiar otras relaciones sin añadir tablas a la base de la tienda.
+La figura 2 muestra el esquema completo de Tienda. Los diagramas de este capítulo muestran solo los datos de cada regla. Los bultos y las tarjetas de cliente son ejemplos de ampliaciones.
