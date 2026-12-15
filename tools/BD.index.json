@@ -65,5 +65,6 @@
   "def-join-externo": "Composición externa (LEFT JOIN)",
   "def-subconsulta": "Subconsultas (NOT EXISTS)",
   "def-union": "Unión (UNION y UNION ALL)",
-  "def-plan-ejecucion": "Plan de ejecución (EXPLAIN)"
+  "def-plan-ejecucion": "Plan de ejecución (EXPLAIN)",
+  "def-dml": "Manipulación de datos (DML)"
 }
