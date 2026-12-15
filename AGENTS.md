@@ -61,6 +61,17 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Para explicar una transformación, muestra el estado inicial y el problema concreto. Sigue los mismos datos en cada paso. Indica qué cambia y por qué. Si un paso no requiere cambios, explica qué condición ya se cumple.
 - Cuando una decisión tenga costes, explica sus ventajas y sus límites con consecuencias concretas. Por ejemplo, separar los datos evita corregir el mismo nombre en varias filas y puede exigir reunir varias tablas para una consulta.
 
+### Revisión de explicaciones y ejemplos
+
+- Define el concepto en términos generales. Separa la regla de los nombres y los valores del caso. En una tabla de tipos, distingue el significado de cada tipo del ejemplo de valor.
+- Si el curso usa un término en español para una instrucción, muestra ambos juntos en el título o en la primera frase. Empieza cada explicación de sintaxis por la palabra clave que el lector debe localizar.
+- Introduce una operación cada vez. Indica qué dato se busca. Muestra el ejemplo mínimo y su resultado antes de combinarlo con otra operación. Explica qué condición exige cada alternativa.
+- Muestra cerca del ejemplo los datos necesarios para comprobarlo. Evita repetir el conjunto completo si basta con dos filas o una figura. Usa otro caso breve si el caso común exige preparar datos que distraen de la regla.
+- Para una orden de diagnóstico, incluye una salida real o identifica la salida como ilustrativa. Explica los campos que justifican la interpretación. Distingue las estimaciones de los resultados medidos.
+- Explica las líneas auxiliares con comentarios breves dentro del código. Elimina las que no aporten información. Revisa que el orden de ejecución conserve los datos que necesitan los ejemplos posteriores.
+- Usa una tabla de texto para comparar valores. Reserva los diagramas para mostrar relaciones o transformaciones. Comprueba en el PDF que las etiquetas se leen al mismo tamaño que el texto cercano y que la tipografía es coherente.
+- Al revisar un PDF anotado, sigue primero el comentario escrito. El amarillo pide revisar la redacción. El rojo indica un error. El verde pide mejorar la explicación y conservar la idea.
+
 ## Formato de los apuntes
 
 Cada apunte de tema sirve como guía de estudio.
