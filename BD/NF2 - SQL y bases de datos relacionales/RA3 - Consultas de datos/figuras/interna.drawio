@@ -4,85 +4,85 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" vertex="1" parent="1" value="Clientes" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=1;strokeColor=#555555;fillColor=#eeeeee;">
+        <mxCell id="2" vertex="1" parent="1" value="Clientes" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=1;strokeColor=#555555;fillColor=#eeeeee;">
           <mxGeometry as="geometry" x="0" y="0" width="215" height="32" />
         </mxCell>
-        <mxCell id="3" vertex="1" parent="1" value="id" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="3" vertex="1" parent="1" value="idCliente" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="0" y="32" width="100" height="32" />
         </mxCell>
-        <mxCell id="4" vertex="1" parent="1" value="nombre" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="4" vertex="1" parent="1" value="nombre" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="100" y="32" width="115" height="32" />
         </mxCell>
-        <mxCell id="5" vertex="1" parent="1" value="7" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="5" vertex="1" parent="1" value="7" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="0" y="64" width="100" height="32" />
         </mxCell>
-        <mxCell id="6" vertex="1" parent="1" value="Ana" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="6" vertex="1" parent="1" value="Ana" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="100" y="64" width="115" height="32" />
         </mxCell>
-        <mxCell id="7" vertex="1" parent="1" value="8" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="7" vertex="1" parent="1" value="8" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="0" y="96" width="100" height="32" />
         </mxCell>
-        <mxCell id="8" vertex="1" parent="1" value="Luis" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="8" vertex="1" parent="1" value="Luis" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="100" y="96" width="115" height="32" />
         </mxCell>
-        <mxCell id="9" vertex="1" parent="1" value="9" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="9" vertex="1" parent="1" value="9" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="0" y="128" width="100" height="32" />
         </mxCell>
-        <mxCell id="10" vertex="1" parent="1" value="Eva" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="10" vertex="1" parent="1" value="Eva" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="100" y="128" width="115" height="32" />
         </mxCell>
-        <mxCell id="11" vertex="1" parent="1" value="Pedidos" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=1;strokeColor=#555555;fillColor=#eeeeee;">
+        <mxCell id="11" vertex="1" parent="1" value="Pedidos" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=1;strokeColor=#555555;fillColor=#eeeeee;">
           <mxGeometry as="geometry" x="260" y="0" width="220" height="32" />
         </mxCell>
-        <mxCell id="12" vertex="1" parent="1" value="cliente" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="12" vertex="1" parent="1" value="idCliente" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="260" y="32" width="100" height="32" />
         </mxCell>
-        <mxCell id="13" vertex="1" parent="1" value="pedido" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="13" vertex="1" parent="1" value="idPedido" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="360" y="32" width="120" height="32" />
         </mxCell>
-        <mxCell id="14" vertex="1" parent="1" value="7" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="14" vertex="1" parent="1" value="7" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="260" y="64" width="100" height="32" />
         </mxCell>
-        <mxCell id="15" vertex="1" parent="1" value="101" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="15" vertex="1" parent="1" value="101" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="360" y="64" width="120" height="32" />
         </mxCell>
-        <mxCell id="16" vertex="1" parent="1" value="8" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="16" vertex="1" parent="1" value="8" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="260" y="96" width="100" height="32" />
         </mxCell>
-        <mxCell id="17" vertex="1" parent="1" value="102" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="17" vertex="1" parent="1" value="102" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="360" y="96" width="120" height="32" />
         </mxCell>
-        <mxCell id="18" vertex="1" parent="1" value="7" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="18" vertex="1" parent="1" value="7" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="260" y="128" width="100" height="32" />
         </mxCell>
-        <mxCell id="19" vertex="1" parent="1" value="103" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="19" vertex="1" parent="1" value="103" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="360" y="128" width="120" height="32" />
         </mxCell>
-        <mxCell id="20" vertex="1" parent="1" value="INNER JOIN" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=1;strokeColor=#555555;fillColor=#eeeeee;">
+        <mxCell id="20" vertex="1" parent="1" value="INNER JOIN" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=1;strokeColor=#555555;fillColor=#eeeeee;">
           <mxGeometry as="geometry" x="560" y="0" width="240" height="32" />
         </mxCell>
-        <mxCell id="21" vertex="1" parent="1" value="nombre" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="21" vertex="1" parent="1" value="nombre" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="560" y="32" width="120" height="32" />
         </mxCell>
-        <mxCell id="22" vertex="1" parent="1" value="pedido" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="22" vertex="1" parent="1" value="idPedido" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="680" y="32" width="120" height="32" />
         </mxCell>
-        <mxCell id="23" vertex="1" parent="1" value="Ana" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="23" vertex="1" parent="1" value="Ana" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="560" y="64" width="120" height="32" />
         </mxCell>
-        <mxCell id="24" vertex="1" parent="1" value="101" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="24" vertex="1" parent="1" value="101" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="680" y="64" width="120" height="32" />
         </mxCell>
-        <mxCell id="25" vertex="1" parent="1" value="Ana" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="25" vertex="1" parent="1" value="Ana" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="560" y="96" width="120" height="32" />
         </mxCell>
-        <mxCell id="26" vertex="1" parent="1" value="103" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="26" vertex="1" parent="1" value="103" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="680" y="96" width="120" height="32" />
         </mxCell>
-        <mxCell id="27" vertex="1" parent="1" value="Luis" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="27" vertex="1" parent="1" value="Luis" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="560" y="128" width="120" height="32" />
         </mxCell>
-        <mxCell id="28" vertex="1" parent="1" value="102" style="html=0;shape=rectangle;fontFamily=DejaVu Sans;fontSize=18;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
+        <mxCell id="28" vertex="1" parent="1" value="102" style="html=0;shape=rectangle;fontFamily=DejaVu Serif;fontSize=17;fontStyle=0;strokeColor=#555555;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="680" y="128" width="120" height="32" />
         </mxCell>
         <mxCell id="29" edge="1" parent="1" style="html=0;endArrow=block;strokeWidth=1.5;strokeColor=#333333;">
