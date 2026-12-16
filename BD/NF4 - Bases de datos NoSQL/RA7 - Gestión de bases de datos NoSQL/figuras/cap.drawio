@@ -4,9 +4,9 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="n1" vertex="1" parent="1" value="" style="html=0;spacing=0;shape=ellipse;fillColor=#E4E4E4;strokeColor=#555555;strokeWidth=1;opacity=40;"><mxGeometry as="geometry" x="70" y="10" width="210" height="210" /></mxCell>
-        <mxCell id="n2" vertex="1" parent="1" value="" style="html=0;spacing=0;shape=ellipse;fillColor=#E4E4E4;strokeColor=#555555;strokeWidth=1;opacity=40;"><mxGeometry as="geometry" x="10" y="113" width="210" height="210" /></mxCell>
-        <mxCell id="n3" vertex="1" parent="1" value="" style="html=0;spacing=0;shape=ellipse;fillColor=#E4E4E4;strokeColor=#555555;strokeWidth=1;opacity=40;"><mxGeometry as="geometry" x="130" y="113" width="210" height="210" /></mxCell>
+        <mxCell id="n1" vertex="1" parent="1" value="" style="html=0;spacing=0;shape=ellipse;fillColor=#000000;fillOpacity=10;strokeColor=#202020;strokeWidth=1;"><mxGeometry as="geometry" x="70" y="10" width="210" height="210" /></mxCell>
+        <mxCell id="n2" vertex="1" parent="1" value="" style="html=0;spacing=0;shape=ellipse;fillColor=#000000;fillOpacity=10;strokeColor=#202020;strokeWidth=1;"><mxGeometry as="geometry" x="10" y="113" width="210" height="210" /></mxCell>
+        <mxCell id="n3" vertex="1" parent="1" value="" style="html=0;spacing=0;shape=ellipse;fillColor=#000000;fillOpacity=10;strokeColor=#202020;strokeWidth=1;"><mxGeometry as="geometry" x="130" y="113" width="210" height="210" /></mxCell>
         <mxCell id="n4" vertex="1" parent="1" value="C&#10;Consistencia" style="html=0;spacing=0;fontColor=#202020;fontFamily=Nimbus Sans;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;whiteSpace=nowrap;"><mxGeometry as="geometry" x="115" y="40" width="120" height="36" /></mxCell>
         <mxCell id="n5" vertex="1" parent="1" value="A&#10;Disponibilidad" style="html=0;spacing=0;fontColor=#202020;fontFamily=Nimbus Sans;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;whiteSpace=nowrap;"><mxGeometry as="geometry" x="25" y="230" width="110" height="36" /></mxCell>
         <mxCell id="n6" vertex="1" parent="1" value="P&#10;Tolerancia a&#10;particiones" style="html=0;spacing=0;fontColor=#202020;fontFamily=Nimbus Sans;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;whiteSpace=nowrap;"><mxGeometry as="geometry" x="215" y="230" width="110" height="48" /></mxCell>
