@@ -77,6 +77,9 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 ### Revisión de explicaciones y ejemplos
 
 - Define el concepto en términos generales. Separa la regla de los nombres y los valores del caso. En una tabla de tipos, distingue el significado de cada tipo del ejemplo de valor.
+- Define cada concepto por lo que es. No presentes como parte de la definición una capacidad opcional, como repartir los datos entre muchos servidores.
+- Escribe las definiciones y las explicaciones generales sin los datos del caso. Reserva los registros, los clientes y los valores concretos para los ejemplos. En un tema de teoría, un ejemplo basta para cada regla.
+- Evita las referencias temporales sin término, como «al final». Indica qué hecho marca el momento.
 - Si el curso usa un término en español para una instrucción, muestra ambos juntos en el título o en la primera frase. Empieza cada explicación de sintaxis por la palabra clave que el lector debe localizar.
 - Introduce una operación cada vez. Indica qué dato se busca. Muestra el ejemplo mínimo y su resultado antes de combinarlo con otra operación. Explica qué condición exige cada alternativa.
 - Muestra cerca del ejemplo los datos necesarios para comprobarlo. Evita repetir el conjunto completo si basta con dos filas o una figura. Usa otro caso breve si el caso común exige preparar datos que distraen de la regla.
@@ -87,6 +90,10 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Distingue las opciones obligatorias de las que se pueden omitir. Si el resultado depende del motor o de la configuración, indica qué valor se aplica por defecto y cuándo conviene cambiarlo.
 - Al comparar el rendimiento, indica qué se cuenta y cómo crece el coste con el tamaño de los datos. Distingue el peor caso del ejemplo concreto. Una visita a un nodo puede incluir varias comparaciones de claves.
 - Comprueba que los apuntes permiten resolver cada operación de la práctica de referencia. Usa datos propios en los ejemplos. Si falta una técnica, intégrala en el tema correspondiente.
+- No reproduzcas el planteamiento, los casos ni los encabezados de las prácticas evaluables. Explica la técnica con otro escenario y otra redacción.
+- Limita el código a los lenguajes del temario. Si el curso solo menciona otro lenguaje, como Cypher, describe la operación sin código.
+- Enlaza la web oficial de cada herramienta o gestor en su primera mención.
+- Si una comprobación se puede resolver con documentación accesible, resuélvela antes de entregar. Deja una línea `TODO:` solo para lo que exige una decisión del usuario.
 
 ## Formato de los apuntes
 
@@ -125,7 +132,7 @@ GROUP BY cliente;
 
 - El PDF de cada módulo empieza con una tabla de contenidos agrupada por NF. Dentro de cada NF, muestra cada RA con sus temas. Enlaza el título del NF al primer RA del grupo. Termina con un índice temático alfabético con enlaces y números de página. No añadas índices a los resúmenes de RA.
 - En el índice temático, selecciona los conceptos que el estudiante buscaría por separado. Agrupa las propiedades que se explican juntas, como las cinco V de Big Data. Deja los títulos del temario en la tabla de contenidos. En BD, actualiza `tools/BD.index.json` al revisar cada tema. Conserva todas las definiciones en los apuntes aunque no aparezcan en el índice.
-- Presenta el caso del RA en un párrafo breve. Empieza cada RA en página nueva. Mantén el flujo de texto entre temas. Deja que el generador inserte los saltos de página.
+- Presenta el caso del RA en un párrafo breve. Antes de usar los datos, explica qué base de datos de ejemplo usan los temas y de dónde viene. Empieza cada RA en página nueva. Mantén el flujo de texto entre temas. Deja que el generador inserte los saltos de página.
 - No copies los detalles de los apuntes de cada tema.
 - Presenta aquí el caso común. Si el esquema o el documento XML ya se entiende, inclúyelo en el resumen. Si el tema enseña a construirlo, introduce los datos en el primer ejemplo que los necesite. Usa el mismo conjunto en los demás ejemplos. No enlaces los nombres de las tablas ni los datos del ejemplo al resumen del RA.
 
@@ -146,7 +153,8 @@ GROUP BY cliente;
 
 - Usa el apartado 3.3 como modelo. Presenta el problema antes de la consulta. Coloca la tabla de resultados debajo del código. Evita repetir los resultados en el texto.
 - Mantén una sola columna de lectura. Centra cada encabezado en su celda. Usa negrita sobre gris claro con separadores finos. Alinea el texto y las expresiones a la izquierda. Alinea las cantidades a la derecha con `---:` en Markdown.
-- Usa el ancho de la columna para comparar expresiones con sus resultados. Conserva el ancho natural de las tablas breves. No rodees las tablas con texto.
+- Usa el ancho de la columna para comparar expresiones con sus resultados. Conserva el ancho natural de las tablas breves de datos. No rodees las tablas con texto.
+- En una tabla de referencia de operadores o métodos, añade una columna con un ejemplo de uso por fila. La tabla ocupa el ancho del texto.
 
 ## Diagramas
 
@@ -163,6 +171,10 @@ GROUP BY cliente;
 - Presenta los esquemas relacionales escritos en bloques de tipo `text`. Separa las tablas con saltos de línea.
 - Si una figura aclara una sola regla, intégrala junto al párrafo que la explica. Evita abrir un apartado solo para la figura. Si las flechas ya muestran el recorrido, usa el pie para interpretar el resultado.
 - Comprueba las claves y las cardinalidades del esquema con las restricciones del código. Distingue lo que permite la base de datos de lo que exige la regla de negocio.
+- Usa rellenos grises claros para que la figura se lea impresa. Las zonas superpuestas no deben oscurecer el texto.
+- Usa solo caracteres que existan en la fuente de la figura. Un símbolo ausente cambia la fuente de toda la etiqueta. Por ejemplo, usa `×` en lugar de `✕`.
+- Ajusta el tamaño de cada figura a su contenido. Reduce el espacio vacío entre los nodos.
+- En una figura que reproduce código, conserva la sangría y el aspecto de un bloque de código.
 - Añade un pie breve a cada diagrama. En el PDF usa la muestra B. Centra el pie bajo la figura en letra con remates de 8 pt. Escribe «Figura n.» en negrita y el resto en redonda. Mantén la figura y su pie en la misma página. Comprueba el tamaño real en el PDF.
 - Tras añadir o mover una figura, revisa la numeración y las referencias en el texto. Comprueba que ninguna etiqueta toque una línea o un borde.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
