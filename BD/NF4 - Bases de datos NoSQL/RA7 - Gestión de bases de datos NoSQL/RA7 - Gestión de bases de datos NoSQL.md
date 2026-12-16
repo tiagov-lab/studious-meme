@@ -1,6 +1,10 @@
 # RA7 - Uso de bases de datos no relacionales
 
-La tienda guarda cada pedido en un documento de MongoDB. Un documento reúne los datos que el modelo relacional reparte entre Pedidos, Clientes y DetallePedido. Los ejemplos usan la colección `pedidos` de la base de datos `tienda`. Los pedidos 101 a 103 coinciden con los de MySQL. Los pedidos 104 a 110 añaden casos para los filtros.
+Una base de datos no relacional guarda los datos sin tablas de estructura fija. Este capítulo describe sus características y sus tipos, y explica cómo se gestionan los datos en MongoDB.
+
+Los ejemplos usan la base de datos Tienda de los capítulos anteriores (figura 1), guardada ahora en MongoDB. En MySQL, los datos de un pedido ocupan filas de Pedidos, Clientes y DetallePedido. En MongoDB, cada pedido es un [documento](<7.3 - Elementos de las bases de datos no relacionales.md#def-documento>) que contiene su cliente y sus líneas. Los documentos están en la colección `pedidos` de la base de datos `tienda`. Los pedidos 101 a 103 coinciden con los de MySQL. Los pedidos 104 a 110 añaden casos para los filtros.
+
+El pedido 101 tiene esta forma.
 
 ```javascript
 {
