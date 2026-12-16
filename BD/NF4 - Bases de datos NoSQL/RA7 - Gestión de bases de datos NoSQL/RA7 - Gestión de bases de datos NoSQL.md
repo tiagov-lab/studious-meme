@@ -2,7 +2,7 @@
 
 Una base de datos no relacional guarda los datos sin tablas de estructura fija. Este capítulo describe sus características y sus tipos, y explica cómo se gestionan los datos en MongoDB.
 
-Los ejemplos usan la base de datos Tienda de los capítulos anteriores (figura 1), guardada ahora en MongoDB. En MySQL, los datos de un pedido ocupan filas de Pedidos, Clientes y DetallePedido. En MongoDB, cada pedido es un [documento](<7.3 - Elementos de las bases de datos no relacionales.md#def-documento>) que contiene su cliente y sus líneas. Los documentos están en la colección `pedidos` de la base de datos `tienda`. Los pedidos 101 a 103 coinciden con los de MySQL. Los demás añaden casos para los filtros.
+Los ejemplos usan la base de datos Tienda de los capítulos anteriores (figura 1), guardada ahora en MongoDB. En MySQL, los datos de un pedido ocupan filas de Pedidos, Clientes y DetallePedido. En MongoDB, cada pedido es un [documento](<7.3 - Elementos de las bases de datos no relacionales.md#def-documento>) que contiene su cliente y sus líneas. Los documentos están en la colección `pedidos` de la base de datos `tienda`. Los pedidos 101 a 103 coinciden con los de MySQL. Los demás añaden campos y valores para los filtros.
 
 El pedido 101 tiene esta forma.
 
@@ -26,7 +26,7 @@ El pedido 101 tiene esta forma.
 }
 ```
 
-Cada pedido sigue la misma estructura. `cliente` es un subdocumento, `lineas` tiene un elemento por producto, `extras` lista los servicios del envío y puede estar vacío, y `fecha` es un texto `AAAA-MM-DD`.
+`cliente` es un subdocumento, `lineas` tiene un elemento por producto, `extras` lista los servicios del envío y puede estar vacío, y `fecha` es un texto `AAAA-MM-DD`.
 
 La tabla resume los diez pedidos. Luis no tiene correo. Los pedidos 104 y 109 incluyen un campo `nota` con una indicación para el envío.
 
