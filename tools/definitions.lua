@@ -19,9 +19,10 @@ end
 function Blocks(blocks)
   for i = 2, #blocks do
     local code, output = blocks[i - 1], blocks[i]
-    if code.t == "CodeBlock" and code.classes[1] == "sql"
+    local lang = code.t == "CodeBlock" and code.classes[1]
+    if (lang == "sql" or lang == "javascript")
         and output.t == "CodeBlock" and output.classes[1] == "output" then
-      code.classes[1] = "sql-with-output"
+      code.classes[1] = lang .. "-with-output"
       blocks[i - 1] = code
     end
   end

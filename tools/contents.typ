@@ -63,7 +63,7 @@
 ).split(" ")
 #show raw.where(block: true): code => {
   let lines = code.text.split("\n")
-  let has-output = code.lang == "sql-with-output"
+  let has-output = code.lang in ("sql-with-output", "javascript-with-output")
   set text(font: ("Noto Sans Mono", "DejaVu Sans Mono"), size: 9.4pt, ligatures: false, hyphenate: false)
   set smartquote(enabled: false)
   set par(justify: false)
@@ -75,7 +75,7 @@
       ..lines.enumerate(start: 1).map(((n, line)) => (
         align(right, text(size: 8pt, fill: luma(105), str(n))),
         {
-          if code.lang == "sql" or has-output {
+          if code.lang in ("sql", "sql-with-output") {
             show sql-token: token => if token.text in sql-keywords {
               strong(token)
             } else { token }
