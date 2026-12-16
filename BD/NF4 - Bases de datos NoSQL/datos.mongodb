@@ -1,0 +1,134 @@
+// Colección pedidos de la tienda para los ejemplos del RA7.
+// Ejecuta el archivo completo antes de cada ejemplo que modifica datos.
+// Los pedidos 101 a 103 coinciden con las tablas de MySQL del NF2.
+use("tienda");
+
+db.pedidos.drop();
+
+db.pedidos.insertMany([
+  {
+    _id: 101,
+    cliente: { nombre: "Ana", correo: "ana@example.org", ciudad: "Madrid" },
+    sede: "Norte",
+    fecha: "2026-03-02",
+    estado: "entregado",
+    lineas: [
+      { codigo: "PE1", producto: "Teclado", cantidad: 1, precio: 30 },
+      { codigo: "PA1", producto: "Libreta", cantidad: 2, precio: 5 }
+    ],
+    extras: ["envoltorio"],
+    importe: 40
+  },
+  {
+    _id: 102,
+    cliente: { nombre: "Luis", ciudad: "Miami" },
+    sede: "Sur",
+    fecha: "2026-03-02",
+    estado: "entregado",
+    lineas: [
+      { codigo: "PE1", producto: "Teclado", cantidad: 2, precio: 30 }
+    ],
+    extras: ["urgente", "seguro"],
+    importe: 60
+  },
+  {
+    _id: 103,
+    cliente: { nombre: "Ana", correo: "ana@example.org", ciudad: "Madrid" },
+    sede: "Sur",
+    fecha: "2026-03-03",
+    estado: "enviado",
+    lineas: [
+      { codigo: "PE10", producto: "Ratón", cantidad: 1, precio: 20 }
+    ],
+    extras: [],
+    importe: 20
+  },
+  {
+    _id: 104,
+    cliente: { nombre: "Eva", correo: "eva@example.org", ciudad: "Madrid" },
+    sede: "Norte",
+    fecha: "2026-03-10",
+    estado: "pendiente",
+    lineas: [
+      { codigo: "PA1", producto: "Libreta", cantidad: 10, precio: 5 }
+    ],
+    extras: [],
+    importe: 50,
+    nota: "Entregar por la tarde."
+  },
+  {
+    _id: 105,
+    cliente: { nombre: "Eva", correo: "eva@example.org", ciudad: "Madrid" },
+    sede: "Sur",
+    fecha: "2026-04-05",
+    estado: "cancelado",
+    lineas: [
+      { codigo: "PE10", producto: "Ratón", cantidad: 1, precio: 20 }
+    ],
+    extras: [],
+    importe: 20
+  },
+  {
+    _id: 106,
+    cliente: { nombre: "Hugo", correo: "hugo@example.org", ciudad: "Sevilla" },
+    sede: "Norte",
+    fecha: "2026-04-12",
+    estado: "entregado",
+    lineas: [
+      { codigo: "PE1", producto: "Teclado", cantidad: 3, precio: 35 },
+      { codigo: "PE10", producto: "Ratón", cantidad: 3, precio: 20 }
+    ],
+    extras: ["urgente", "seguro", "envoltorio"],
+    importe: 165
+  },
+  {
+    _id: 107,
+    cliente: { nombre: "Luis", ciudad: "Miami" },
+    sede: "Norte",
+    fecha: "2026-05-20",
+    estado: "cancelado",
+    lineas: [
+      { codigo: "PE1", producto: "Teclado", cantidad: 1, precio: 35 }
+    ],
+    extras: ["seguro"],
+    importe: 35
+  },
+  {
+    _id: 108,
+    cliente: { nombre: "Ana", correo: "ana@example.org", ciudad: "Madrid" },
+    sede: "Norte",
+    fecha: "2026-06-03",
+    estado: "pendiente",
+    lineas: [
+      { codigo: "PE10", producto: "Ratón", cantidad: 2, precio: 20 },
+      { codigo: "PA1", producto: "Libreta", cantidad: 4, precio: 5 }
+    ],
+    extras: ["urgente"],
+    importe: 60
+  },
+  {
+    _id: 109,
+    cliente: { nombre: "Hugo", correo: "hugo@example.org", ciudad: "Sevilla" },
+    sede: "Sur",
+    fecha: "2026-06-18",
+    estado: "enviado",
+    lineas: [
+      { codigo: "PE1", producto: "Teclado", cantidad: 4, precio: 35 }
+    ],
+    extras: ["seguro", "urgente"],
+    importe: 140,
+    nota: "Factura a nombre de la empresa."
+  },
+  {
+    _id: 110,
+    cliente: { nombre: "Eva", correo: "eva@example.org", ciudad: "Madrid" },
+    sede: "Norte",
+    fecha: "2026-07-01",
+    estado: "pendiente",
+    lineas: [
+      { codigo: "PA1", producto: "Libreta", cantidad: 3, precio: 5 }
+    ],
+    extras: ["envoltorio", "seguro", "urgente"],
+    importe: 15
+  }
+]);

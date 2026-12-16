@@ -11,7 +11,7 @@ Marca un núcleo formativo (NF) cuando todos sus temas tengan apuntes.
 - [x] [NF1. Fundamentos y diseño de BD](<BD/NF1 - Fundamentos y diseño de BD>)
 - [x] [NF2. SQL y bases de datos relacionales](<BD/NF2 - SQL y bases de datos relacionales>)
 - [x] [NF3. Programación en T-SQL](<BD/NF3 - Programación en T-SQL>)
-- [ ] [NF4. Bases de datos NoSQL](<BD/NF4 - Bases de datos NoSQL>) (MongoDB)
+- [x] [NF4. Bases de datos NoSQL](<BD/NF4 - Bases de datos NoSQL>) (MongoDB)
 
 ### Entornos de desarrollo (ED)
 
@@ -70,6 +70,20 @@ Comprueba los importes después de cargar los datos.
 - El pedido 101 tiene dos líneas que suman 40 €. Sus dos pagos cubren los 40 €.
 
 Las pruebas comparan las filas de [0.2 - Datos.md](<BD/NF2 - SQL y bases de datos relacionales/0.2 - Datos.md>) con las de `datos.sql`. La marca `<!-- solo-referencia -->` excluye ese apunte del PDF.
+
+### Colección de MongoDB (NF4)
+
+El RA7 guarda los pedidos de la tienda como documentos en la colección `pedidos` de la base de datos `tienda`. Los pedidos 101 a 103 coinciden con los de MySQL. Los pedidos 104 a 110 añaden casos para los filtros.
+
+[datos.mongodb](<BD/NF4 - Bases de datos NoSQL/datos.mongodb>) borra la colección y carga los diez pedidos. Ejecútalo antes de cada ejemplo que modifica datos.
+
+```bash
+mongosh --file "BD/NF4 - Bases de datos NoSQL/datos.mongodb"
+```
+
+En VS Code, abre el archivo con la extensión MongoDB for VS Code y ejecuta el *playground*.
+
+Comprueba la carga con `db.pedidos.countDocuments()`. Devuelve 10.
 
 ## Redactar los apuntes
 
