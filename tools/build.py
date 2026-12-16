@@ -292,11 +292,11 @@ def main(argv):
         index.write_text(subject_index(mod, definitions), encoding="utf-8")
         title = BUILD / f"{mod}.title.typ"
         title.write_text(
-            "#page(numbering: none, align(center + horizon)[\n"
-            f"  #text(size: 30pt, weight: \"bold\")[{MODULES[mod]}]\n"
-            "  #v(0.8em)\n"
-            "  #text(size: 14pt)[Apuntes de repaso · DAM, segundo semestre]\n"
-            "])\n", encoding="utf-8")
+            "#page(numbering: none, margin: (top: 50mm, bottom: 15mm))[\n"
+            "  #align(center)[\n"
+            f"    #text(size: 30pt, tracking: 4pt)[#upper[{MODULES[mod]}]]\n"
+            "  ]\n"
+            "]\n", encoding="utf-8")
         subprocess.run([
             "pandoc", str(md), "-f", "gfm+raw_attribute", "--pdf-engine=typst",
             "--lua-filter", str(ROOT / "tools" / "definitions.lua"),
