@@ -290,14 +290,22 @@ def main(argv):
         index = BUILD / f"{mod}.index.typ"
         definitions = json.loads((BUILD / f"{mod}.definitions.json").read_text(encoding="utf-8"))
         index.write_text(subject_index(mod, definitions), encoding="utf-8")
+        title = BUILD / f"{mod}.title.typ"
+        title.write_text(
+            "#page(numbering: none, align(center + horizon)[\n"
+            f"  #text(size: 30pt, weight: \"bold\")[{MODULES[mod]}]\n"
+            "  #v(0.8em)\n"
+            "  #text(size: 14pt)[Apuntes de repaso · DAM, segundo semestre]\n"
+            "])\n", encoding="utf-8")
         subprocess.run([
             "pandoc", str(md), "-f", "gfm+raw_attribute", "--pdf-engine=typst",
             "--lua-filter", str(ROOT / "tools" / "definitions.lua"),
+            "--include-before-body", str(title),
             "--include-before-body", str(BUILD / f"{mod}.contents.typ"),
             "--include-after-body", str(index),
             "--resource-path", str(BUILD),
             "-V", "lang=es", "-V", "papersize=a4",
-            "-M", f"title={mod}: {MODULES[mod]}",
+            "-M", f"pagetitle={MODULES[mod]}",
             "-o", str(pdf),
         ], check=True)
         print(f"{mod}: {pdf.relative_to(ROOT)}")
