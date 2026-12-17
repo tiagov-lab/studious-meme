@@ -27,6 +27,7 @@ Archivos: el resumen `RA2 - Evaluación de entornos integrados de desarrollo.md`
 ## 2.1 · Funciones de un entorno de desarrollo
 
 - **Términos.** **Entorno integrado de desarrollo (IDE)** `def-ide`. **Algoritmo** `def-algoritmo`. **Pseudocódigo** `def-pseudocodigo`. **Diagrama de flujo** `def-diagrama-de-flujo`. **Traza** `def-traza`. **Acumulador** `def-acumulador`. **Contador** `def-contador`. **Depurador** `def-depurador`. **Punto de interrupción** `def-punto-de-interrupcion`. Enlazar programa y compilador a 1.1 y 1.2.
+- **Fuente del curso.** Algoritmo, pseudocódigo y diagrama de flujo salen de la cápsula UF1_3 («Del pseudocódigo al código máquina»: diagrama de flujo en pp.3–6; pseudocódigo = lenguaje simplificado y cercano al humano) y de `Ejercicios_Algoritmica_Resueltos.pdf`. Citarlas como fuentes. Las funciones del IDE y la búsqueda binaria no salen de ellas.
 - **Secciones.** `## Qué reúne un IDE` · `## Algoritmo, pseudocódigo y diagrama de flujo` · `## Sesiones de reproducción` · `## Cuatro funciones del IDE`.
 - **Ejemplo.** Bloque `text` con el pseudocódigo de la búsqueda de Ana (secuencia, selección, repetición) y de la decisión del 95 %: `posición*100 >= duración*95`. Segundo bloque `text` con las ocho sesiones: leer ocho duraciones; `contador` (<10), `suma` y `maximo` separados; `maximo` empieza con la primera duración y esa lectura se procesa una vez; la división `suma / 8` va tras el bucle; si `media >= 12` imprimir el mensaje de objetivo cumplido, si no el alternativo. Entrada: 8, 12, 20, 5, 15, 10, 18, 8. Resultado: media 12, máximo 20, tres sesiones menores que 10, mensaje de objetivo cumplido. Texto exacto de los dos mensajes: pendiente.
 - **Figura.** draw.io (`figuras/flujo-sesiones.drawio`), formas estándar de diagrama de flujo (terminal, proceso, rombo de decisión, paralelogramo de entrada/salida). Nodos: inicio, entrada de las ocho duraciones, `i = 1`, proceso de acumulación, decisión `i <= 8`, decisión `d < 10`, decisión `media >= 12`, dos salidas de mensaje, fin. Ramas rotuladas «sí» y «no». Retorno al bucle visible. Pie: cada forma indica su función; la comparación `d < 10` es estricta y `media >= 12` es inclusiva.
@@ -41,11 +42,12 @@ Tabla de cuatro funciones, con acción y resultado observable:
 | Localizar una regla entre módulos | Navegar desde `historial.leer(...)` hasta su declaración | Se abre la sobrecarga usada |
 | Detectar incompatibilidades | Compilar y abrir el primer diagnóstico | El editor señala archivo y posición |
 | Investigar una salida incorrecta | Detener el bucle e inspeccionar el estado | Se identifica la primera vuelta que difiere de la traza |
-| Revisar trabajo compartido | Abrir el historial y comparar dos revisiones | Se reconoce el cambio que alteró la regla |
+| Revisar trabajo compartido (Ampliación: no está en el material del curso; ver 4.4) | Abrir el historial y comparar dos revisiones | Se reconoce el cambio que alteró la regla |
 
 ## 2.2 · Instalación de un entorno de desarrollo
 
 - **Términos.** Enlazar JDK (`def-jdk`) a 1.2. **Carpeta de fuentes** `def-carpeta-de-fuentes`. **Paquete** `def-paquete`. **Directorio de salida** `def-directorio-de-salida`. Enlazar JVM y compilador a 1.2.
+- **Fuente del curso.** Entornos: BlueJ y Eclipse, con JDK (plan docente, p.2). Tutorial de BlueJ (versión 2.0.x) y tutorial de Eclipse Mars 4.5. El texto NF1 usa Visual Studio 2010 y C# en sus ejemplos (NF1 PDF p.5). La depuración de BlueJ está en su tutorial, pp.26–29.
 - **Secciones.** `## Instalar y comprobar el JDK` · `## Instalar BlueJ y Eclipse` · `## Fuentes, paquete y salida`.
 - **Ejemplo.** Bloque `bash`: `java -version` y `javac -version`. Las dos versiones deben coincidir. Salida: medir (versión del JDK elegido). Proyecto `Faro` con `Historial.java`, `Reproductor.java` e `Inicial.java`. Segundo bloque `bash` con `ls` de la carpeta de fuentes y del directorio de salida con los `.class`. Medir.
 - **Figura.** draw.io (`figuras/paquete-compilacion.drawio`), diagrama de flujo de izquierda a derecha: carpeta de fuentes → `javac` → directorio de salida → `java`. Pie: el paquete decide la subcarpeta del `.class`. El proyecto del caso usa el paquete por defecto; el apunte lo dice.
@@ -74,7 +76,7 @@ Tabla de cuatro funciones, con acción y resultado observable:
 - **Traza de la búsqueda binaria.** Una fila por vuelta con `inicio`, `fin`, `medio`, `claves[medio]` y decisión.
   - Clave 201: (0, 3, 1, 102, menor → inicio 2), (2, 3, 2, 201, igual → posición 2). Dos vueltas. Siguiente episodio: posición 3, T2E2. Coincide con la variante de 1141 s en T2E1.
   - Clave 301 (ausente): (0, 3, 1, 102, menor → inicio 2), (2, 3, 2, 201, menor → inicio 3), (3, 3, 3, 202, menor → inicio 4). Sale con inicio 4 > fin 3 y devuelve −1. Tres vueltas. La lineal hace cuatro comparaciones.
-  - Reproducir la traza en el depurador de Eclipse con un punto de interrupción en la comparación. Comprobar `inicio`, `fin` y `medio` en cada parada.
+  - Reproducir la traza en el depurador de Eclipse con un punto de interrupción en la comparación (depurador de BlueJ: tutorial de BlueJ, pp.26–29). Comprobar `inicio`, `fin` y `medio` en cada parada.
 - **Gráfico.** Línea en draw.io (`figuras/sesiones-umbral.drawio`), dibujada desde la tabla de datos. Eje x: sesión 1 a 8. Eje y: minutos. Series: duración (8, 12, 20, 5, 15, 10, 18, 8), umbral (10 en las ocho sesiones), media (12 en las ocho). Tabla de datos al lado. Pie: tres puntos de la serie quedan por debajo del umbral (sesiones 1, 4 y 8); la sesión 6 toca el umbral y no cuenta; la media 12 toca la línea de la media y sale el mensaje inclusivo. Datos del caso. Comprobar cada punto contra la tabla.
 - **Comprobación.** (1) Con 9, 11, 10, 30 el lector traza las cuatro filas y obtiene contador 1, media 15. (2) El lector crea una instancia de `Historial` en BlueJ y consulta una pareja sin guardar: 0. (3) El lector explica qué IDE explora objetos y cuál sigue llamadas. (4) Con el catálogo `{101, 102, 201, 202, 301}`, el lector traza la binaria para 150 y obtiene −1 en tres vueltas.
 
@@ -100,7 +102,7 @@ Tabla de cuatro funciones, con acción y resultado observable:
 
 - **Términos.** **JAR** `def-jar`. **Clase principal** `def-clase-principal`. **Dependencia** `def-dependencia`. **Binario nativo** `def-binario-nativo`. Enlazar ejecutable a 1.2, bytecode y JVM a 1.2.
 - **Secciones.** `## Clase, JAR y binario nativo` · `## Crear el JAR en BlueJ y Eclipse` · `## Ejecutar con java -jar` · `## Dependencia ausente`.
-- **Ejemplo.** Bloque `bash` en directorio limpio: `java -jar faro.jar` imprime el resultado de `Inicial`. Con la clase principal sin declarar: «no main manifest attribute» (medir el texto). Con una dependencia retirada: `NoClassDefFoundError` (medir). BlueJ: Project → Create Jar File; Eclipse: Export → Runnable JAR. Comparar los tres productos (`.class`, `.jar`, binario nativo) en una tabla por qué exige cada uno para ejecutarse (JVM, JVM más manifiesto, sistema operativo y arquitectura).
+- **Ejemplo.** Bloque `bash` en directorio limpio: `java -jar faro.jar` imprime el resultado de `Inicial`. Con la clase principal sin declarar: «no main manifest attribute» (medir el texto). Con una dependencia retirada: `NoClassDefFoundError` (medir). BlueJ: Project → Create Jar File (tutorial de BlueJ, p.30). Eclipse: Export → Runnable JAR es ampliación: no está en el material del curso (el tutorial de Eclipse no lo trata); verificar con la versión instalada. Comparar los tres productos (`.class`, `.jar`, binario nativo) en una tabla por qué exige cada uno para ejecutarse (JVM, JVM más manifiesto, sistema operativo y arquitectura).
 - **Figura.** draw.io (`figuras/jar-binario.drawio`), diagrama de flujo de izquierda a derecha: fuente → `javac` → clase → `jar` → JAR → `java -jar` → JVM; rama aparte: fuente → compilador nativo → binario. Pie: el JAR depende de la JVM, el binario del sistema.
 - **Gráfico.** Ninguno. Los tamaños del JAR sirven de dato, pero un gráfico con dos valores no mejora la tabla.
 - **Comprobación.** (1) El lector crea el JAR en ambos IDE y lo ejecuta fuera. (2) El lector provoca y lee los dos diagnósticos. (3) El lector responde la pregunta 2 del examen: qué exige cada destino.
@@ -130,6 +132,8 @@ Sin gráfico: 2.1, 2.2, 2.4, 2.5, 2.6 y 2.7 (motivo en cada apartado).
 | Examen 3 · 5,5 | 2.1 y 2.3 | Procesar ocho entradas exactas. Obtener media real, máximo y recuento bajo un umbral. Emitir un mensaje según otro umbral inclusivo. Explicar las variables y trazar las igualdades. |
 | Examen 4 · 2 | 2.1 a 2.5 | Vincular tres funciones distintas a tres problemas del proyecto. Explicar el trabajo adicional que exigiría un editor sencillo. Justificar la elección del entorno. |
 | Cierre | 2.3 | Diferencias entre Eclipse y BlueJ. |
+
+El curso no tiene actividad ni criterios de evaluación propios para el RA2 (la Actividad 1 es del RA1). Las preguntas de examen del RA2 salen solo del examen de ejemplo.
 
 ## Pendiente
 

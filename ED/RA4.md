@@ -34,7 +34,8 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
 ## 4.1 · Refactorización. Concepto. Limitaciones. Patrones de refactorización más usuales. Refactorización y pruebas. Herramientas de ayuda a la refactorización.
 
 - **Términos.** **refactorización** (`def-refactorizacion`), **código duplicado** (`def-codigo-duplicado`), **mal olor** (`def-mal-olor`), **extracción de método** (`def-extraccion-de-metodo`), **efecto lateral** (`def-efecto-lateral`). Enlazar prueba unitaria (3.5), regresión (3.2) y TDD (3.5).
-- **Secciones.** Qué es y qué no es (preserva el comportamiento; no corrige defectos). Un defecto antes de extraer. Extraer el método en Eclipse. Otras operaciones. Límites y riesgos.
+- **Definición del curso.** Refactorización: «transformación al software preservando su comportamiento, modificando su estructura interna para mejorarlo» (Opdyke, 1992; NF2 PDF p.5). Metáfora de los dos sombreros: añadir función y refactorizar son trabajos distintos que no se mezclan (p.6). Tabulación: sangrado que aclara el código, práctica de apoyo que no modifica código (pp.6 a 8). Malos olores: indicadores de malas prácticas, no son un problema por sí mismos (pp.14 a 15).
+- **Secciones.** Qué es y qué no es (preserva el comportamiento; no corrige defectos). Los dos sombreros, la tabulación y los malos olores. Un defecto antes de extraer. Extraer el método en Eclipse. Otras operaciones. Límites y riesgos.
 - **Ejemplo.** Fuente Java nueva (no existe en el caso). Escribirla y ejecutarla. Cada clase en su archivo; bloques `java`.
   - `ContenidoReproducible`: clase abstracta con `long duracion` y `abstract String ofrecerAlTerminar()`.
   - `Episodio extends ContenidoReproducible`: `boolean completo(long posicion)` con `return posicion * 100 > duracion() * 95;` (el defecto). `ofrecerAlTerminar()` devuelve «T2E1 en 00:00» para T1E2.
@@ -45,7 +46,9 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
   - Orden: (1) prueba en rojo, (2) commit de la corrección `>=`, prueba en verde, (3) extracción. La extracción crea `alcanzaUmbral(long posicion)` en `Episodio`, la sube a `ContenidoReproducible` (Pull Up) y `Pelicula` borra su copia. Resultado: `protected final boolean alcanzaUmbral(long posicion) { return posicion * 100 >= duracion * 95; }`. `completo` de ambos tipos llama a ese método. `ofrecerAlTerminar` no se toca.
   - Ejecutar `UmbralTest` y `PerfilesTest` otra vez: sin fallos (medir).
   - Eclipse (describir con texto, sin captura): seleccionar la expresión, Refactor > Extract Method, nombre y visibilidad, Preview, comprobar las referencias. Revisar parámetros (`posicion`), retorno (`boolean`) y efectos laterales (ninguno: método puro).
-  - Una frase por operación, con el mismo código: renombrar `completo` → `esCompleto`, mover `alcanzaUmbral` a la superclase, insertar en línea un método de una línea, convertir la variable local `limite` en campo (cambia la vida del estado).
+  - Catálogo del curso, según Fowler (NF2 PDF pp.8 a 13): Extraer Método, Separar Variables Temporales, Eliminar Asignaciones a Parámetros, Mover Método, Consolidar Fragmentos Duplicados en Condicionales, Reemplazar Número Mágico con Constante Simbólica, Reemplazar Array con Objeto, Encapsular Atributo, Reemplazar SubClases por Atributos, Extraer SubClase y Extraer Clase. Una frase por operación con el mismo código, al menos: Extraer Método (la extracción del caso), Mover Método (`alcanzaUmbral` a la superclase), Reemplazar Número Mágico (el `95` como constante), Encapsular Atributo (`duracion` privado con acceso).
+  - Herramientas del IDE (NF2 PDF p.17): Renombrar, Extraer método, Encapsular campo, Extraer interfaz, Promocionar variable local a parámetro, Quitar parámetros y Reordenar parámetros. Visual Studio ofrece sus refactorizaciones en pp.16 y 17; ReSharper y CodeRush son extensiones (p.17). En Eclipse: Alt + Shift + R refactoriza la palabra resaltada en todos los archivos (Tutorial Eclipse p.9).
+  - Ampliación: no está en el material del curso. «Insertar en línea» y «convertir variable local en campo» no figuran en el curso: solo como ejemplo mínimo opcional.
   - Límite: el IDE no actualiza referencias externas (reflexión, texto, otros proyectos).
 - **Figura.** draw.io (`figuras/clases-umbral.drawio`), forma de clase UML: `ContenidoReproducible` (abstracta, `alcanzaUmbral`), `Episodio`, `Pelicula`. Pie: antes cada subclase tenía su `completo`; después ambas heredan la regla. Sin atributos de RA5.
 - **Gráfico.** Ninguno. Los tres límites caben en una tabla y la línea de 1137 a 1143 s ya está en RA3, 3.4. Enlazarla en el pie de la tabla.
@@ -53,7 +56,7 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
 
 ## 4.2 · Analizadores de código
 
-- **Términos.** **analizador de código** (`def-analizador-de-codigo`), **análisis estático** (`def-analisis-estatico`), **aviso de análisis** (`def-aviso-de-analisis`).
+- **Términos.** (El curso no nombra ningún analizador; 4.2 es solo un tema del plan. La herramienta del ejemplo es Ampliación: no está en el material del curso.) **analizador de código** (`def-analizador-de-codigo`), **análisis estático** (`def-analisis-estatico`), **aviso de análisis** (`def-aviso-de-analisis`).
 - **Secciones.** Qué analiza y qué no. Anatomía de un aviso. Estilo frente a diseño. Sospecha de coste frente a medición.
 - **Ejemplo.** Código con dos copias de `completo` (antes de 4.1). Aviso modelo en un bloque `bash`: archivo `Episodio.java`, línea de `return posicion * 100 > duracion() * 95;`, regla «lógica duplicada», decisión: aceptar y extraer en 4.1. Texto exacto del aviso: medir con la herramienta elegida. Dos avisos de estilo (nombre, formato) con decisión «cambiar sin pruebas nuevas». Un aviso de coste (multiplicar dos veces) con decisión «no cambiar sin medir»: medir con `System.nanoTime` sobre 10 000 000 llamadas (medir; sin valores inventados).
 - **Figura.** Ninguna.
@@ -62,6 +65,7 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
 
 ## 4.3 · Control de versiones. Estructura de las herramientas de control de versiones.
 
+- **Contenido del curso.** Ver 4.4: repositorio, copia de trabajo, changelog, modo exclusivo y desarrollo colaborativo (NF2 PDF pp.18 a 19). Git, GitHub, ramas, `git init` y las demás órdenes de este apartado: Ampliación, no está en el material del curso.
 - **Términos.** **control de versiones** (`def-control-de-versiones`), **sistema centralizado** (`def-sistema-centralizado`), **sistema distribuido** (`def-sistema-distribuido`), **Git** (`def-git`), **GitHub** (`def-github`), **repositorio** (`def-repositorio`), **árbol de trabajo** (`def-arbol-de-trabajo`), **área de preparación** (`def-area-de-preparacion`), **confirmación** (`def-confirmacion`), **rama** (`def-rama`), **revisión** (`def-revision`). Enlazar la web oficial de Git y de GitHub en la primera mención.
 - **Secciones.** Qué resuelve el control de versiones. Centralizado y distribuido. Las cuatro zonas. Primeras órdenes. Tres ramas desde una revisión.
 - **Ejemplo.** Carpeta `seguirviendo` con `Inicial.java`, `Historial.java`, `Episodio.java`, `Pelicula.java` y `UmbralTest.java`. Un bloque `bash`: `git init`, `git status`, `git add .`, `git commit -m "versión inicial (C1)"`, `git log --oneline`, edición de una línea, `git diff`. Hashes y salidas: medir. Tabla de zonas: árbol de trabajo → `git add` → área de preparación → `git commit` → historial local → `git push` → remoto.
@@ -74,7 +78,8 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
 
 ## 4.4 · Repositorio. Herramientas de control de versiones. Uso integrado en el entorno de desarrollo:
 
-- **Términos.** **EGit** (`def-egit`) con la web oficial. Enlazar rama y confirmación (4.3).
+- **Términos.** **EGit** (`def-egit`) con la web oficial: Ampliación, no está en el material del curso. El curso solo dice que Eclipse trae un complemento básico de Git (Tutorial Eclipse p.6). Enlazar rama y confirmación (4.3).
+- **Contenido del curso (NF2 PDF pp.18 a 19).** **Repositorio**: «un servidor de archivos típico» que «recuerda todos los cambios». **Copia de trabajo**: la que está en el disco local. **Changelog** de versiones en el propio repositorio. **Modo exclusivo**: marcar el elemento antes de editarlo, para que nadie más lo cambie. **Desarrollo colaborativo**: trabajo asíncrono y simultáneo sobre el repositorio. Herramientas nombradas: Subversion con el cliente AnkhSVN en Visual Studio, y Team Foundation Server (exclusivo de Microsoft). Git es Ampliación: no está en el material del curso.
 - **Secciones.** IDE y consola. Tabla de equivalencias. Qué enseña cada vista.
 - **Ejemplo.** Tabla de nueve filas: acción de Eclipse → orden Bash: clonar → `git clone`; estado → `git status`; diferencias → `git diff`; preparar → `git add`; confirmar → `git commit`; cambiar de rama → `git switch`; actualizar → `git pull`; publicar → `git push`; fusionar → `git merge`. Nombres de menú de EGit: medir en Eclipse. Una frase indica que los comandos de Git no entran en el examen y son el puente con el IDE.
 - **Figura.** Ninguna.
@@ -100,6 +105,7 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
 
 ## 4.4.2 · Documentación. Uso de comentarios. Alternativas.
 
+- **Fuentes.** Tutorial BlueJ p.35 y el vídeo «Generar documentación JAVADOC» (Prepárate para las Videoconferencias, «NF2 - Generar documentacion JAVADOC.mp4»). Las etiquetas `@author`, `@since`, `@version`: Ampliación, no está en el material del curso.
 - **Términos.** **comentario** (`def-comentario`), **Javadoc** (`def-javadoc`), **contrato** (`def-contrato`).
 - **Secciones.** Tres formas de comentar. Etiquetas de clase y de método. Generar el HTML. Un cierre ausente.
 - **Ejemplo.** Método `alcanzaUmbral(long posicion)` de `ContenidoReproducible`. Mostrar `// …`, `/* … */` y `/** … */` sobre el mismo método. Clase con `@author`, `@since 1.1` y `@version 1.1`. Método con `@param posicion segundos guardados, de 0 a duración` y `@return true si posicion * 100 >= duracion * 95`. Bloque `bash`: `javadoc -d docs -protected ContenidoReproducible.java` (medir; la clase debe ser `public`). Comprobar que la página muestra el contrato y el límite: 1140 s es `true`. Bloque `java` con `/**` sin `*/`: `javac` falla; mensaje esperado `unterminated comment` (medir).
@@ -109,6 +115,7 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
 
 ## 4.4.3 · Integración continua. Herramientas.
 
+- **Fuentes.** El curso solo tiene el tema del plan (p.9). Todo el apartado: Ampliación: no está en el material del curso.
 - **Términos.** **integración continua** (`def-integracion-continua`), **registro de ejecución** (`def-registro-de-ejecucion`). Enlazar compilación limpia (2.6) y regresión (3.2).
 - **Secciones.** Qué dispara la ejecución. Qué ejecuta. Leer el registro. Decidir la revisión.
 - **Ejemplo.** Un `push` de `extraer-umbral` activa tres pasos en `bash`: `javac -d out *.java`, ejecución de JUnit (comando según RA3, 3.5), código de salida. Caso: la ejecución con `>` falla en `UmbralTest`; localizar el primer error en el registro; tras E2 la ejecución pasa; integrar esa revisión. Registros y duraciones: medir. No mostrar YAML (solo Java y Bash): describir el disparador en una frase.
@@ -124,6 +131,8 @@ Redactar ocho archivos: resumen, 4.1, 4.2, 4.3, 4.4 y 4.4.1 a 4.4.3. Conservar l
 
 ## Evaluación
 
+El curso no tiene actividad ni criterios de evaluación para el RA4. Las preguntas de examen salen solo del examen de muestra.
+
 | Origen | Apartados | El lector debe poder producir |
 |---|---|---|
 | Pregunta 6 (2 puntos) | 4.1 y 4.2 | Identificar la extracción de método. Explicar el beneficio, el riesgo de cambiar una condición y la comprobación de todas las llamadas. |
@@ -133,8 +142,9 @@ La Actividad 2 no cubre el RA4. El RA4 reutiliza 3.5 para las pruebas.
 
 ## Pendiente
 
-- Confirmar con el material que el curso usa EGit y los nombres exactos de los menús de Eclipse.
-- Elegir la herramienta de análisis (4.2) y de integración continua (4.4.3) con la fuente del curso y la web oficial.
+- EGit: cerrado. El curso no lo usa. Eclipse solo trae un complemento básico de Git (Tutorial Eclipse p.6). EGit y los nombres de menú quedan como Ampliación (medir en Eclipse).
+- Analizador (4.2): cerrado. El curso no nombra ninguno; la herramienta del ejemplo es Ampliación.
+- Integración continua (4.4.3): cerrado. El curso solo tiene el tema del plan; todo el apartado es Ampliación.
 - Medir todas las salidas marcadas: JUnit, `javac`, `javadoc`, `git`.
 - Confirmar con RA3 las claves `def-prueba-unitaria`, `def-prueba-de-regresion` y `def-tdd` tras `python3 tools/build.py ED --md-only`.
 - Decidir si 4.1 conserva la película de 6000 s (dato derivado).

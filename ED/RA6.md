@@ -32,7 +32,9 @@ Operaciones del «Modelo fijo» de RA5 que usan los mensajes de RA6. Los nombres
 - Datos del caso: episodio de 1200 s, pausa en 480 s (08:00), umbral en 1140 s (19:00).
 
 ## 6.1 · Tipo. Campo de aplicación.
+- **Fuente del curso.** Los diagramas de comportamiento muestran la estructura dinámica; los de clases, la estructura estática (cápsulas VC5 p.3, VC6 p.3, UF3_1 p.4). Representan procesos y formas de uso, no estructura: «No son diagramas estructurales, son diagramas conceptuales de manejo, de flujo y de la secuencia de un programa» (NF3 PDF p.15). Un diagrama de comportamiento puede no nombrar ninguna clase del diagrama de clases. Se usan de modo jerárquico: primero uno sencillo con pocas etapas.
 - **Términos.** **Diagrama de comportamiento** (`def-diagrama-de-comportamiento`); **vista** (`def-vista-uml`). Enlazar «diagrama de clases» y «diagrama de flujo» a RA5 y RA2.
+- **Ampliación: no está en el material del curso.** Las «cinco vistas» (casos de uso, secuencia, comunicación, actividad, estados) son la organización de esta especificación. El curso reparte los diagramas en estático y dinámico (arriba) y el plan docente lista los diagramas en 6.2 a 6.5 (actividad y estados comparten 6.5).
 - **Secciones.** Qué describe un diagrama de comportamiento · Cinco vistas, una petición · Qué se pierde en cada paso · Cuándo usar cada vista.
 - **Ejemplo.** Tabla con la reanudación de Faro en las cinco vistas: casos de uso (objetivo «Seguir viendo»), secuencia (orden de las llamadas), comunicación (quién habla con quién), actividad (decisión del 95 %), estados (reproducción en pausa). Columna «se pierde»: casos de uso pierde el orden; secuencia pierde la vista de enlaces; comunicación pierde el tiempo visual; actividad pierde los objetos; estados pierde otros participantes. Sin bloque de código.
 - **Figura.** Ninguna. La tabla basta.
@@ -41,6 +43,8 @@ Operaciones del «Modelo fijo» de RA5 que usan los mensajes de RA6. Los nombres
 
 ## 6.2 · Diagrama de casos de uso. Actores, escenario, relación de comunicación.
 - **Términos.** **Caso de uso** (`def-caso-de-uso`); **actor** (`def-actor`); **límite del sistema** (`def-limite-del-sistema`); **escenario** (`def-escenario`); **relación de comunicación** (`def-relacion-de-comunicacion`); **«include»** (`def-include`); **«extend»** (`def-extend`); **punto de extensión** (`def-punto-de-extension`); **precondición** (`def-precondicion`).
+- **Relaciones del curso (NF3 PDF p.17).** Comunicación, extensión, inclusión, generalización y límite del sistema. La extensión y la inclusión solo se dan entre casos de uso. El curso escribe `<<extends>>`; en la figura se usa `«extend»` (ver «Alcance y fuentes» de NF3).
+- **Ampliación: no está en el material del curso.** «Escenario» (`def-escenario`, plan docente 6.2) no está definido en el texto del curso.
 - **Secciones.** Actores y objetivos · Tabla de permisos · «Mi lista» · Control parental · Escenario de un caso.
 - **Ejemplo 1, «Mi lista».** Actor `Titular de perfil`. Casos: Añadir título, Quitar título, Recuperar título. Todos incluyen «Identificarse» (`«include»`, discontinua, desde el caso base). Quitar conserva el historial. Recuperar restaura la pertenencia. Recuperar requiere un título quitado antes (precondición).
 - **Ejemplo 2, control parental.** Actores `Perfil infantil` (solicita acceso) y `Persona responsable`. Casos: Solicitar acceso, Resolver solicitud, Verificar perfil, Verificar clasificación, Verificar plan, Añadir observación, Autorizar, Denegar. Resolver solicitud incluye las tres verificaciones. Añadir observación es `«extend»` de Resolver solicitud, con punto de extensión «revisión» y condición «la persona responsable decide comentar». Autorizar y Denegar son alternativas excluyentes (nota, sin `«extend»`).
@@ -51,6 +55,8 @@ Operaciones del «Modelo fijo» de RA5 que usan los mensajes de RA6. Los nombres
 
 ## 6.3 · Diagrama de secuencia.
 - **Términos.** **Diagrama de secuencia** (`def-diagrama-de-secuencia`); **línea de vida** (`def-linea-de-vida`); **activación** (`def-activacion`); **mensaje** (`def-mensaje`); **retorno** (`def-retorno`); **fragmento alternativo** (`def-fragmento-alternativo`).
+- **Notación del curso (NF3 PDF p.18).** Mensajes síncronos: llamada a un método; el emisor queda bloqueado hasta que termina; flecha con cabeza llena. Mensajes asíncronos: terminan al instante y crean un hilo nuevo; flecha con cabeza abierta. La respuesta se dibuja con flecha discontinua. Cada participante tiene su línea de vida; la activación (hilo de ejecución) es un rectángulo sombreado sobre la línea de vida. Ingeniería inversa: Visual Studio genera el diagrama de secuencia de un método (NF3 PDF 7.1, pp.18–20).
+- **Ampliación: no está en el material del curso.** El fragmento `alt`.
 - **Secciones.** Participantes y justificación · Recorrido correcto · Perfil nuevo y serie sin datos · Cómo leer el diagrama.
 - **Ejemplo.** Mensajes en orden (flujo fijado en «De la pantalla al historial»):
   1. `Ana → Pantalla`: pulsar «Seguir viendo».
@@ -67,6 +73,8 @@ Operaciones del «Modelo fijo» de RA5 que usan los mensajes de RA6. Los nombres
 
 ## 6.4 · Diagrama de comunicación. Objetos, mensajes.
 - **Términos.** **Diagrama de comunicación** (`def-diagrama-de-comunicacion`); **numeración jerárquica** (`def-numeracion-jerarquica`). Enlazar mensaje y línea de vida a 6.3.
+- **Fuente del curso.** Solo la cápsula VC6 p.18: «Indica quién habla con quién y en qué orden».
+- **Ampliación: no está en el material del curso.** La numeración jerárquica (1, 1.1, 1.1.1) y la figura con enlaces.
 - **Secciones.** Mismos participantes, otra vista · Mensajes numerados · Reconstruir el orden · Qué se gana y qué se pierde.
 - **Ejemplo.** Mismos participantes y mensajes que la segunda figura de 6.3 (1140 s): `1: reanudar(perfil, serie)` a `Servicio`, `1.1: ultima(perfil, serie)` a `RepositorioProgreso`, `1.2: estaCompleta()` y `1.3: contenido()` a `Reproduccion`, `1.4: ofrecerAlTerminar()` a `T1E2`, `1.4.1: siguienteDe(T1E2)` y `1.4.2: serie()` a `T1`, `1.4.3: temporadaSiguiente(T1)` a `Faro`, `1.4.4: primerEpisodio()` a `T2`, `1.5: «create»` a la nueva `Reproduccion`. El lector reconstruye el orden desde los números.
 - **Figura.** draw.io (`figuras/comunicacion-reanudacion.drawio`): objetos como rectángulos `nombre : Tipo`, enlaces continuos entre ellos, mensajes numerados (1, 1.1, 1.1.1) con el nombre de la operación y una flecha pequeña de sentido a lo largo del enlace. Revisar los números legibles en el PDF.
@@ -75,10 +83,12 @@ Operaciones del «Modelo fijo» de RA5 que usan los mensajes de RA6. Los nombres
 
 ## 6.5 · Diagrama de actividad. Diagrama de estados.
 - **Términos.** **Diagrama de actividad** (`def-diagrama-de-actividad`); **decisión** (`def-decision`); **guarda** (`def-guarda`); **bifurcación y sincronización** (`def-bifurcacion`); **diagrama de estados** (`def-diagrama-de-estados`); **estado** de un diagrama de estados (`def-estado-uml`; distinto del estado de un objeto, `def-estado`, RA5 · 5.2); **transición** (`def-transicion`); **evento** (`def-evento`).
+- **Términos del curso (NF3 PDF p.16).** Nodo inicial (punto), nodo final (punto con circunferencia), transición (flecha entre estados), nodo de decisión (rombo), barras de sincronización (línea gruesa negra) y nodo de fusión (Merge Node, recibe varias transiciones y emite una). Las barras separan y unen el flujo; en inglés, fork y join. Siempre hay un único estado inicial y un único estado final.
+- **Ampliación: no está en el material del curso.** El diagrama de estados: solo lo nombran el plan docente 6.5 y el artículo UML p.3 (lista de diagramas).
 - **Secciones.** Actividad: autorización · Elección frente a paralelismo · Estados de una reproducción · Comprobar pausa y 95 %.
-- **Ejemplo actividad.** Control parental: inicio → Recibir solicitud → fork (Verificar perfil, Verificar clasificación, Verificar plan) → join → decisión `[las tres correctas]` → Autorizar / `[alguna falla]` → Denegar → fusión → Notificar → fin. Añadir observación opcional dentro de la revisión.
+- **Ejemplo actividad.** Control parental: nodo inicial → Recibir solicitud → barra de sincronización que separa (fork) en Verificar perfil, Verificar clasificación, Verificar plan → barra que une (join) → nodo de decisión `[las tres correctas]` → Autorizar / `[alguna falla]` → Denegar → nodo de fusión → Notificar → nodo final. Añadir observación opcional dentro de la revisión.
 - **Ejemplo estados.** Una reproducción de Ana en T1E2: `[*] → EnCurso` (iniciar); `EnCurso → EnPausa` (pausar, `guardarPosicion(480)`); `EnPausa → EnCurso` (reanudar en 480 s); `EnCurso → Completa` (guardar con `estaCompleta()` verdadero, 1140 s); `EnPausa → Completa` (guardar con 1140 s); `Completa → [*]`. Rechazo de 1201 s: sin transición, estado intacto (nota).
-- **Figura.** Dos en draw.io: diagrama de actividad (`figuras/actividad-autorizacion.drawio`; rombo para decisión, barras finas rotuladas `fork` y `join`, guardas en las aristas) y diagrama de estados (`figuras/estados-reproduccion.drawio`) con evento `[condición]` en cada transición. Pie: indicar que 1139 s deja `EnPausa` y 1140 s da `Completa`.
+- **Figura.** Dos en draw.io: diagrama de actividad (`figuras/actividad-autorizacion.drawio`; rombo para decisión, barras de sincronización (línea gruesa) rotuladas `fork` y `join`, guardas en las aristas) y diagrama de estados (`figuras/estados-reproduccion.drawio`) con evento `[condición]` en cada transición. Pie: indicar que 1139 s deja `EnPausa` y 1140 s da `Completa`.
 - **Gráfico.** Ninguno: ambos diagramas son de proceso, sin serie de datos.
 - **Comprobación.** Con la posición 1139 s y luego 1140 s el lector recorre el diagrama de estados y da el estado final. Con tres comprobaciones y una fallida marca la decisión.
 
