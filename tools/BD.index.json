@@ -63,7 +63,7 @@
   "def-agrupacion": "Agrupación (GROUP BY y HAVING)",
   "def-join": "Composición (JOIN)",
   "def-join-interno": "Composición interna (INNER JOIN)",
-  "def-join-externo": "Composición externa (LEFT JOIN)",
+  "def-join-externo": "Composición externa (LEFT JOIN y RIGHT JOIN)",
   "def-subconsulta": "Subconsultas (NOT EXISTS y sumas)",
   "def-union": "Unión (UNION y UNION ALL)",
   "def-plan-ejecucion": "Plan de ejecución (EXPLAIN)",
