@@ -248,6 +248,17 @@ npm.cmd install --global @mermaid-js/mermaid-cli
 $env:Path += ";$(npm.cmd config get prefix)"
 ```
 
+### Portada y versión del PDF
+
+La portada 01 muestra el título del módulo en mayúsculas. Al pie aparecen la versión y la fecha del último cambio. La portada no lleva firma ni número de página.
+
+Antes de publicar una versión, actualiza las dos líneas de `VERSION`.
+
+- En la primera línea escribe el número sin la letra `v`. Por ejemplo, `0.1.3` corresponde a la etiqueta `v0.1.3`.
+- En la segunda línea escribe la fecha de publicación en formato `AAAA-MM-DD`.
+
+El generador usa la fecha del último commit que modificó el módulo, el directorio `tools/` o el archivo `VERSION`. Si no puede consultar Git, usa la fecha de la segunda línea. Los cambios sin commit no actualizan la fecha.
+
 ### Uso en Linux
 
 ```bash

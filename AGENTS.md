@@ -193,6 +193,12 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
   - Enlaces y negrita.
 - Las herramientas necesarias son `typst`, `pandoc` y `mmdc`. En el equipo `thinky`, las tres están en `~/.local/bin`.
 
+### Portada del PDF (muestra 01)
+
+- Centra el título en mayúsculas a 50 mm del borde superior. Usa letra con remates de 30 pt con un espaciado de 4 pt. Conserva las palabras completas.
+- Centra la versión a 249 mm del borde superior y la fecha a 259 mm. Usa letra de 15 pt en ambas líneas. Escribe el mes en español.
+- Omite la firma y el número de página. Consulta «Portada y versión del PDF» en `README.md` antes de publicar.
+
 ### Bloques de código del PDF (muestra I)
 
 - Aplica el formato de `tools/contents.typ` a los bloques de código. Conserva el formato del código en línea.

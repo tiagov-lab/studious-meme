@@ -8,6 +8,7 @@ PDFs skip placeholder chapters. Other TODO lines stay in the PDF. --no-todos rem
 Pipeline: notes -> preprocess (this file) -> pandoc (typst writer) -> typst.
 Output: dist/<MODULE>.pdf. Intermediate files: build/.
 """
+from datetime import date
 import hashlib
 import json
 import re
@@ -269,6 +270,23 @@ def subject_index(mod, definitions):
     return template.replace("// definitions", "\n".join(entries))
 
 
+def cover_metadata(mod):
+    version, stamp = (ROOT / "VERSION").read_text(encoding="utf-8").splitlines()
+    if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
+        raise ValueError("Número de versión incorrecto en VERSION")
+    if (ROOT / ".git").exists() and shutil.which("git"):
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", mod, "tools", "VERSION"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            stamp = result.stdout.strip()
+    changed = date.fromisoformat(stamp)
+    months = ("enero febrero marzo abril mayo junio julio agosto septiembre "
+              "octubre noviembre diciembre").split()
+    return version, f"{changed.day} de {months[changed.month - 1]} de {changed.year}"
+
+
 def main(argv):
     md_only = "--md-only" in argv
     mods = [a for a in argv if not a.startswith("--")] or list(MODULES)
@@ -291,11 +309,17 @@ def main(argv):
         definitions = json.loads((BUILD / f"{mod}.definitions.json").read_text(encoding="utf-8"))
         index.write_text(subject_index(mod, definitions), encoding="utf-8")
         title = BUILD / f"{mod}.title.typ"
+        version, changed = cover_metadata(mod)
         title.write_text(
             "#page(numbering: none, margin: (top: 50mm, bottom: 15mm))[\n"
+            "  #set par(justify: false)\n"
+            "  #set text(hyphenate: false)\n"
             "  #align(center)[\n"
             f"    #text(size: 30pt, tracking: 4pt)[#upper[{MODULES[mod]}]]\n"
             "  ]\n"
+            "  #place(top + center, dy: 199mm, text(size: 15pt)[Versión "
+            f"{version}])\n"
+            f"  #place(top + center, dy: 209mm, text(size: 15pt)[{changed}])\n"
             "]\n", encoding="utf-8")
         subprocess.run([
             "pandoc", str(md), "-f", "gfm+raw_attribute", "--pdf-engine=typst",
