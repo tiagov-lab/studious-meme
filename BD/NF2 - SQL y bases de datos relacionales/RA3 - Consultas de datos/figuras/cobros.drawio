@@ -1,0 +1,151 @@
+<mxfile host="Electron">
+  <diagram name="cobros">
+    <mxGraphModel page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" value="" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="0" width="702" height="1" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" value="Pedido 101   ·   Enlace de las líneas con los pagos por idPedido" style="html=0;shape=rectangle;fillColor=#EEEEEE;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="5" y="0" width="692" height="30" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" value="Línea PE1" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="92" y="44" width="160" height="32" />
+        </mxCell>
+        <mxCell id="5" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="137" y="76" />
+            <mxPoint as="targetPoint" x="88" y="108" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6" parent="1" vertex="1" value="Pago 1   ·   25 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="14" y="108" width="148" height="32" />
+        </mxCell>
+        <mxCell id="7" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="88" y="140" />
+            <mxPoint as="targetPoint" x="88" y="158" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="207" y="76" />
+            <mxPoint as="targetPoint" x="256" y="108" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" parent="1" vertex="1" value="Pago 3   ·   15 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="182" y="108" width="148" height="32" />
+        </mxCell>
+        <mxCell id="10" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="256" y="140" />
+            <mxPoint as="targetPoint" x="256" y="158" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" parent="1" vertex="1" value="Línea PA1" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="450" y="44" width="160" height="32" />
+        </mxCell>
+        <mxCell id="12" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="495" y="76" />
+            <mxPoint as="targetPoint" x="446" y="108" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" parent="1" vertex="1" value="Pago 1   ·   25 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="372" y="108" width="148" height="32" />
+        </mxCell>
+        <mxCell id="14" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="446" y="140" />
+            <mxPoint as="targetPoint" x="446" y="158" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="565" y="76" />
+            <mxPoint as="targetPoint" x="614" y="108" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" parent="1" vertex="1" value="Pago 3   ·   15 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="540" y="108" width="148" height="32" />
+        </mxCell>
+        <mxCell id="17" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="614" y="140" />
+            <mxPoint as="targetPoint" x="614" y="158" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="88" y="158" />
+            <mxPoint as="targetPoint" x="614" y="158" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="351" y="158" />
+            <mxPoint as="targetPoint" x="351" y="181" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" vertex="1" value="Cobros duplicados   ·   25 + 15 + 25 + 15 = 80 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="180" y="181" width="342" height="32" />
+        </mxCell>
+        <mxCell id="21" parent="1" vertex="1" value="Pedido 101   ·   Sumas por separado" style="html=0;shape=rectangle;fillColor=#EEEEEE;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="5" y="237" width="692" height="30" />
+        </mxCell>
+        <mxCell id="22" parent="1" vertex="1" value="Líneas   ·   1 × 30 € y 2 × 5 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="14" y="281" width="316" height="32" />
+        </mxCell>
+        <mxCell id="23" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="172" y="313" />
+            <mxPoint as="targetPoint" x="172" y="338" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" parent="1" vertex="1" value="Venta   ·   30 + 10 = 40 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="14" y="338" width="316" height="32" />
+        </mxCell>
+        <mxCell id="25" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="172" y="370" />
+            <mxPoint as="targetPoint" x="172" y="389" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" parent="1" vertex="1" value="Pagos   ·   25 € y 15 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="372" y="281" width="316" height="32" />
+        </mxCell>
+        <mxCell id="27" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="530" y="313" />
+            <mxPoint as="targetPoint" x="530" y="338" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" parent="1" vertex="1" value="Cobrado   ·   25 + 15 = 40 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="372" y="338" width="316" height="32" />
+        </mxCell>
+        <mxCell id="29" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="530" y="370" />
+            <mxPoint as="targetPoint" x="530" y="389" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="172" y="389" />
+            <mxPoint as="targetPoint" x="530" y="389" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="351" y="389" />
+            <mxPoint as="targetPoint" x="351" y="412" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" parent="1" vertex="1" value="Pendiente   ·   40 − 40 = 0 €" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="180" y="412" width="342" height="32" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
