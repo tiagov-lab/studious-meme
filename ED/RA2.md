@@ -48,10 +48,10 @@ Tabla de cuatro funciones, con acción y resultado observable:
 - **Términos.** Enlazar JDK (`def-jdk`) a 1.2. **Carpeta de fuentes** `def-carpeta-de-fuentes`. **Paquete** `def-paquete`. **Directorio de salida** `def-directorio-de-salida`. Enlazar JVM y compilador a 1.2.
 - **Fuente del curso.** Entornos: BlueJ y Eclipse, con JDK (plan docente, p.2). Tutorial de BlueJ (versión 2.0.x) y tutorial de Eclipse Mars 4.5. El texto NF1 usa Visual Studio 2010 y C# en sus ejemplos (NF1 PDF p.5). La depuración de BlueJ está en su tutorial, pp.26–29.
 - **Secciones.** `## Instalar y comprobar el JDK` · `## Instalar BlueJ y Eclipse` · `## Fuentes, paquete y salida`.
-- **Ejemplo.** Bloque `bash`: `java -version` y `javac -version`. Las dos versiones deben coincidir. Salida: medir (versión del JDK elegido). Proyecto `video` con `Historial.java`, `Reproductor.java` e `Inicial.java`. Segundo bloque `bash` con `ls` de la carpeta de fuentes y del directorio de salida con los `.class`. Medir.
+- **Ejemplo.** Bloque `bash`: `java -version` y `javac -version`. Usar el JDK 21 con `--release 17` y `--release 21` en carpetas distintas. Proyecto `video` con `Historial.java`, `Reproductor.java` e `Inicial.java`. Segundo bloque `bash` con `ls` de la carpeta de fuentes y del directorio de salida con los `.class`. Medir.
 - **Figura.** draw.io (`figuras/paquete-compilacion.drawio`), diagrama de flujo de izquierda a derecha: carpeta de fuentes → `javac` → directorio de salida → `java`. Pie: el paquete decide la subcarpeta del `.class`. El proyecto del caso usa el paquete por defecto; el apunte lo dice.
 - **Gráfico.** Ninguno. No hay datos numéricos.
-- **Comprobación.** (1) El lector verifica que `javac -version` y `java -version` coinciden. (2) El lector dice dónde queda `Reproductor.class` con y sin paquete. (3) El lector nombra la versión que el proyecto selecciona en cada IDE.
+- **Comprobación.** (1) El lector comprueba si la JVM admite el formato de clase y si el entorno proporciona las API y las dependencias. (2) El lector dice dónde queda `Reproductor.class` con y sin paquete. (3) El lector nombra la versión que el proyecto selecciona en cada IDE.
 
 ## 2.3 · Uso básico de un entorno de desarrollo
 
