@@ -4,84 +4,31 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" parent="1" value="Reproductor" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">
-          <mxGeometry as="geometry" x="0" y="0" width="184" height="28" />
-        </mxCell>
-        <mxCell id="3" parent="1" value="+ reanudar(…): int" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;">
-          <mxGeometry as="geometry" x="0" y="28" width="184" height="24" />
-        </mxCell>
-        <mxCell id="4" parent="1" value="«interface» RepositorioProgreso" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">
-          <mxGeometry as="geometry" x="294" y="0" width="294" height="28" />
-        </mxCell>
-        <mxCell id="5" parent="1" value="+ guardar(String, String, int): void" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;">
-          <mxGeometry as="geometry" x="294" y="28" width="294" height="24" />
-        </mxCell>
-        <mxCell id="6" parent="1" value="+ leer(String, String): int" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;">
-          <mxGeometry as="geometry" x="294" y="52" width="294" height="24" />
-        </mxCell>
-        <mxCell id="7" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="184" y="28" />
-            <mxPoint as="targetPoint" x="294" y="28" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="8" parent="1" value="HistorialArchivo" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">
-          <mxGeometry as="geometry" x="0" y="150" width="138" height="30" />
-        </mxCell>
-        <mxCell id="9" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="69" y="150" />
-            <mxPoint as="targetPoint" x="313" y="76" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="10" parent="1" value="Historial" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">
-          <mxGeometry as="geometry" x="150" y="150" width="138" height="30" />
-        </mxCell>
-        <mxCell id="11" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="219" y="150" />
-            <mxPoint as="targetPoint" x="395" y="76" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="12" parent="1" value="StubRepositorio" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">
-          <mxGeometry as="geometry" x="300" y="150" width="138" height="30" />
-        </mxCell>
-        <mxCell id="13" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="369" y="150" />
-            <mxPoint as="targetPoint" x="477" y="76" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="14" parent="1" value="EspiaRepositorio" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">
-          <mxGeometry as="geometry" x="450" y="150" width="138" height="30" />
-        </mxCell>
-        <mxCell id="15" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="519" y="150" />
-            <mxPoint as="targetPoint" x="559" y="76" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="16" parent="1" value="" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=13;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=#aaaaaa;">
-          <mxGeometry as="geometry" x="54" y="198" width="480" height="30" />
-        </mxCell>
-        <mxCell id="17" parent="1" value="depende de" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;">
-          <mxGeometry as="geometry" x="150" y="203" width="125" height="20" />
-        </mxCell>
-        <mxCell id="18" parent="1" value="implementa" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;">
-          <mxGeometry as="geometry" x="372" y="203" width="125" height="20" />
-        </mxCell>
-        <mxCell id="19" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="97" y="213" />
-            <mxPoint as="targetPoint" x="147" y="213" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="20" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="317" y="213" />
-            <mxPoint as="targetPoint" x="367" y="213" />
-          </mxGeometry>
-        </mxCell>
+<mxCell id="3" parent="1" value="Reproductor" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="0" y="0" width="200" height="28" /></mxCell>
+<mxCell id="4" parent="1" value="+ reanudar(…): int" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;"><mxGeometry as="geometry" x="0" y="28" width="200" height="24" /></mxCell>
+<mxCell id="5" parent="1" value="«interface» RepositorioProgreso" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="300" y="0" width="320" height="28" /></mxCell>
+<mxCell id="6" parent="1" value="+ guardar(String, String, int): void" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;"><mxGeometry as="geometry" x="300" y="28" width="320" height="24" /></mxCell>
+<mxCell id="7" parent="1" value="+ leer(String, String): int" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;"><mxGeometry as="geometry" x="300" y="52" width="320" height="24" /></mxCell>
+<mxCell id="8" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="200" y="40" /><mxPoint as="targetPoint" x="300" y="40" /></mxGeometry></mxCell>
+<mxCell id="9" parent="1" value="HistorialArchivo" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="0" y="140" width="150" height="28" /></mxCell>
+<mxCell id="10" parent="1" value="Historial" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="165" y="140" width="110" height="28" /></mxCell>
+<mxCell id="11" parent="1" value="Dummy" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="420" y="140" width="120" height="28" /></mxCell>
+<mxCell id="12" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="75" y="140" /><mxPoint as="targetPoint" x="400" y="80" /></mxGeometry></mxCell>
+<mxCell id="13" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="220" y="140" /><mxPoint as="targetPoint" x="440" y="80" /></mxGeometry></mxCell>
+<mxCell id="14" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="480" y="140" /><mxPoint as="targetPoint" x="500" y="80" /></mxGeometry></mxCell>
+<mxCell id="15" parent="1" value="StubRepositorio" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="250" y="230" width="150" height="28" /></mxCell>
+<mxCell id="16" parent="1" value="EspiaRepositorio" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="410" y="230" width="150" height="28" /></mxCell>
+<mxCell id="17" parent="1" value="Mock" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;"><mxGeometry as="geometry" x="570" y="230" width="60" height="28" /></mxCell>
+<mxCell id="18" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="325" y="230" /><mxPoint as="targetPoint" x="455" y="168" /></mxGeometry></mxCell>
+<mxCell id="19" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="485" y="230" /><mxPoint as="targetPoint" x="480" y="168" /></mxGeometry></mxCell>
+<mxCell id="20" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="600" y="230" /><mxPoint as="targetPoint" x="505" y="168" /></mxGeometry></mxCell>
+<mxCell id="21" parent="1" value="" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=#aaaaaa;"><mxGeometry as="geometry" x="40" y="290" width="560" height="30" /></mxCell>
+<mxCell id="22" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="60" y="305" /><mxPoint as="targetPoint" x="110" y="305" /></mxGeometry></mxCell>
+<mxCell id="23" parent="1" value="depende de" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;align=left;"><mxGeometry as="geometry" x="116" y="295" width="100" height="20" /></mxCell>
+<mxCell id="24" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;dashed=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="230" y="305" /><mxPoint as="targetPoint" x="280" y="305" /></mxGeometry></mxCell>
+<mxCell id="25" parent="1" value="implementa" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;align=left;"><mxGeometry as="geometry" x="286" y="295" width="100" height="20" /></mxCell>
+<mxCell id="26" parent="1" edge="1" style="html=0;endArrow=block;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="410" y="305" /><mxPoint as="targetPoint" x="460" y="305" /></mxGeometry></mxCell>
+<mxCell id="27" parent="1" value="hereda de" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;align=left;"><mxGeometry as="geometry" x="466" y="295" width="100" height="20" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
