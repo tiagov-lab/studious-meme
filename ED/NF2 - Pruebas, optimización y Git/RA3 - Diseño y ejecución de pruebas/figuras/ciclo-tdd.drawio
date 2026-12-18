@@ -1,0 +1,16 @@
+<mxfile host="Electron">
+  <diagram name="ED">
+    <mxGraphModel page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+<mxCell id="3" parent="1" value="Rojo: escribir una&#10;prueba que falla" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#cccccc;"><mxGeometry as="geometry" x="150" y="0" width="260" height="44" /></mxCell>
+<mxCell id="4" parent="1" value="Verde: cambio mínimo&#10;para que pase" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;"><mxGeometry as="geometry" x="330" y="110" width="230" height="44" /></mxCell>
+<mxCell id="5" parent="1" value="Refactorizar con todas&#10;las pruebas en verde" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;"><mxGeometry as="geometry" x="0" y="110" width="250" height="44" /></mxCell>
+<mxCell id="6" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="380" y="44" /><mxPoint as="targetPoint" x="445" y="110" /></mxGeometry></mxCell>
+<mxCell id="7" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="330" y="132" /><mxPoint as="targetPoint" x="250" y="132" /></mxGeometry></mxCell>
+<mxCell id="8" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="125" y="110" /><mxPoint as="targetPoint" x="190" y="44" /></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
