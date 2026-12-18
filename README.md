@@ -207,8 +207,7 @@ El PDF usa los SVG guardados junto a los apuntes. Solo necesitas draw.io Desktop
 - Noto Sans Mono en los estilos normal y negrita para los bloques de código. Si falta esta fuente, Typst usa DejaVu Sans Mono.
 - [`typst`](https://github.com/typst/typst/releases) (probado con 0.15.1).
 - [`pandoc`](https://github.com/jgm/pandoc/releases) 3.1.2 o superior, con el escritor de typst (probado con 3.14).
-- Node.js y [`mmdc`](https://github.com/mermaid-js/mermaid-cli) (mermaid-cli). Solo hace falta para los diagramas Mermaid. `mmdc` descarga su propio Chromium al instalarse.
-- Incluye `typst` y `pandoc` en el `PATH`. Si usas Mermaid, incluye también `mmdc`.
+- Incluye `typst` y `pandoc` en el `PATH`.
 
 ### Instalación en Linux x86_64 (sin sudo, en `~/.local/bin`)
 
@@ -218,9 +217,6 @@ mkdir -p ~/.local/bin
 # pandoc
 curl -sL -o pandoc.tgz https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
 tar xzf pandoc.tgz && cp pandoc-3.14/bin/pandoc ~/.local/bin/
-
-# mmdc (mermaid-cli)
-npm install -g --prefix ~/.local @mermaid-js/mermaid-cli
 
 # typst
 (
@@ -241,12 +237,7 @@ winget install --exact --id JohnMacFarlane.Pandoc
 winget install --exact --id OpenJS.NodeJS.LTS
 ```
 
-Cierra PowerShell y vuelve a abrirlo para cargar el `PATH` actualizado. Instala Mermaid CLI en la nueva ventana.
-
-```powershell
-npm.cmd install --global @mermaid-js/mermaid-cli
-$env:Path += ";$(npm.cmd config get prefix)"
-```
+Cierra PowerShell y vuelve a abrirlo para cargar el `PATH` actualizado.
 
 ### Portada y versión del PDF
 
