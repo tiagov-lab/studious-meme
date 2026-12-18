@@ -10,6 +10,6 @@ El móvil debe reanudar T1E2 en 08:00 para el [perfil](<../../NF1 - Desarrollo d
 
 ![](figuras/nucleo.svg)
 
-**Figura 22.** *Cada reproducción enlaza un perfil con un contenido. Dos perfiles pueden compartir el episodio y conservar posiciones distintas.*
+**Figura 23.** *Cada reproducción enlaza un perfil con un contenido. Dos perfiles pueden compartir el episodio y conservar posiciones distintas.*
 
 El modelo amplía el de la [figura 11](<../../NF2 - Pruebas, optimización y Git/RA3 - Diseño y ejecución de pruebas/RA3 - Diseño y ejecución de pruebas.md#def-clase-abstracta>). El repositorio devuelve la última reproducción de una serie para un perfil. Así, el móvil obtiene el episodio y la posición en una sola consulta.
