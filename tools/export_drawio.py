@@ -21,5 +21,5 @@ def export(source):
 
 
 if __name__ == "__main__":
-    for path in sys.argv[1:] or sorted(Path.cwd().glob("*/NF*/RA*/figuras/*.drawio")):
+    for path in sys.argv[1:] or sorted(Path.cwd().glob("*/NF*/RA*/**/figuras/*.drawio")):
         export(Path(path))
