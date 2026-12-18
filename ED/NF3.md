@@ -1,5 +1,7 @@
 # Especificación de NF3. Diagramas UML
 
+En esta especificación, «Ampliación» indica que el material del curso no trata el tema. Los apuntes no muestran esa marca, no citan el curso y no usan personajes: los perfiles son `P1` y `P2` (AGENTS.md).
+
 ## Alcance y fuentes
 
 Redactar RA5 y RA6 en los once archivos existentes. Conservar los títulos del plan docente de MP0487. Usar el castellano técnico de NF1 y NF2. Excluir ejercicios, soluciones y tarjetas. Usar Java solo para código y draw.io para todas las figuras (`figuras/<nombre>.drawio` exportado a SVG con `python3 tools/export_drawio.py`).
@@ -17,7 +19,7 @@ Redactar RA5 y RA6 en los once archivos existentes. Conservar los títulos del p
 
 ## Caso y conocimientos previos
 
-El caso es «Seguir viendo». Ana pausa Faro en el ordenador. Al día siguiente reanuda en el móvil. El modelo fija ocho tipos.
+El caso es «Seguir viendo». P1 pausa la serie en el ordenador. Al día siguiente reanuda en el móvil. El modelo fija ocho tipos.
 
 | Tipo | Papel en el modelo |
 |---|---|
@@ -28,7 +30,7 @@ El caso es «Seguir viendo». Ana pausa Faro en el ordenador. Al día siguiente 
 | `Serie`, `Temporada` | Serie contiene una o más temporadas. Temporada contiene uno o más episodios. Cada parte depende de su todo. |
 | `RepositorioProgreso` | Interfaz. Una implementación en memoria sirve de doble de prueba. |
 
-Los datos de Ana son: episodio de 1200 s, pausa en el segundo 480, reanudación en 08:00, siguiente episodio al 95 %.
+Los datos de P1 son: episodio de 1200 s, pausa en el segundo 480, reanudación en 08:00, siguiente episodio al 95 %.
 
 | Origen | Qué se da por aprendido | Uso en NF3 |
 |---|---|---|
@@ -48,11 +50,11 @@ Antes de redactar, generar el registro de definiciones de ED. Enlazar la primera
 - **5.4.** Fijar la notación: multiplicidad, roles, navegabilidad (Ampliación), estereotipos, notas. Modelar «Mi lista» como muchos a muchos entre `Perfil` y título. Modelar el pase compartido (dos perfiles distintos, anfitrión e invitado). El lector debe modelar cinco tipos con vínculos y multiplicidades en ambos sentidos (pregunta 8).
 - **5.5.** Comparar herramientas de modelado por edición, exportación y generación de código. El material de NF3 usa el modelador de Visual Studio y UMLPad. El plan docente (p.2) recomienda Draw de LibreOffice, Lucidchart y ArgoUML. Los enunciados de la Actividad 3 citan Lucidchart. Los apuntes usan draw.io. El modelador de Visual Studio genera código desde el diagrama de clases y hace ingeniería inversa (NF3 PDF 3.1.1 y 3.1.2, pp.11–13). Exportar la figura de clases a SVG y comprobarla en el PDF.
 - **5.6.** Inventariar las declaraciones de cuatro archivos Java antes de dibujar: modificadores, constructores sobrecargados, accesores, firmas. Comprobar referencias nulas y roles recíprocos. Separar lo inferido de lo supuesto. Generar el esqueleto inverso. Identificar qué reglas y cuerpos faltan. Comprobar la autorreferencia, los dos roles entre clases y las dependencias de un método de entrada (Actividad 3).
-- **6.1.** Partir del reparto del curso: estructura estática (clases) y dinámica (comportamiento); los diagramas de comportamiento «no son estructurales» (NF3 PDF p.15). Las «cinco vistas» son Ampliación: no están en el material del curso. Comparar cinco vistas con la reanudación de Faro: casos de uso, secuencia, comunicación, actividad, estados. Indicar qué información se pierde en cada paso. Reservar la estructura estable para RA5.
+- **6.1.** Partir del reparto del curso: estructura estática (clases) y dinámica (comportamiento); los diagramas de comportamiento «no son estructurales» (NF3 PDF p.15). Las «cinco vistas» son Ampliación: no están en el material del curso. Comparar cinco vistas con la reanudación de la serie: casos de uso, secuencia, comunicación, actividad, estados. Indicar qué información se pierde en cada paso. Reservar la estructura estable para RA5.
 - **6.2.** Construir la tabla de permisos con dos actores. Dibujar los actores fuera del límite del sistema y los objetivos en elipses. Mostrar `«include»` con flecha discontinua desde el caso base. Mostrar `«extend»` desde la extensión al caso base, con punto de extensión y condición. Relaciones del curso: comunicación, extensión, inclusión, generalización y límite del sistema (NF3 PDF p.17). «Escenario» es Ampliación: el curso no lo define. Aplicar a «Mi lista» (añadir, quitar, recuperar) y al control parental (tres comprobaciones, observación opcional, autorizar o denegar excluyentes). Usar alternativas si ambas salidas son obligatorias. Vincular cada restricción con su caso.
 - **6.3.** Dibujar la secuencia pantalla, servicio, repositorio, contenido con un diagrama de secuencia de draw.io (`figuras/secuencia-reanudacion.drawio`). Justificar cada participante. Ordenar las llamadas de arriba abajo. Distinguir petición y retorno. Usar mensajes síncronos (cabeza llena, el emisor queda bloqueado), asíncronos (cabeza abierta) y respuesta discontinua; la activación es un rectángulo sombreado (NF3 PDF p.18). El fragmento `alt` es Ampliación. Ingeniería inversa de secuencias: NF3 PDF 7.1. Mostrar parámetros, líneas de vida y barras de activación. Separar el recorrido correcto del perfil nuevo y de la serie sin datos. Cada llamada al dominio es una operación de RA5 (pregunta 10).
 - **6.4.** El curso solo dice «Indica quién habla con quién y en qué orden» (VC6 p.18). Reutilizar los participantes y mensajes de 6.3. La numeración es Ampliación. Numerar las llamadas anidadas (1, 1.1, 1.1.1). Reconstruir el orden desde los números. Dibujarlo en draw.io (`figuras/comunicacion-reanudacion.drawio`): objetos como rectángulos unidos por enlaces, mensajes numerados con una flecha pequeña de sentido a lo largo del enlace. Revisar la figura en el PDF.
-- **6.5.** Dibujar el flujo de autorización con formas de actividad de draw.io (`figuras/actividad-autorizacion.drawio`) con los términos del curso: nodo inicial, nodo final, transición, nodo de decisión (rombo), barras de sincronización (línea gruesa) y nodo de fusión (NF3 PDF p.16). Distinguir elección de bifurcación y sincronización. El diagrama de estados es Ampliación: no está en el material del curso. Dibujar los estados de una reproducción de Ana con formas de estado de draw.io (`figuras/estados-reproduccion.drawio`). Indicar evento y condición de cada transición. Comprobar la pausa y el 95 %.
+- **6.5.** Dibujar el flujo de autorización con formas de actividad de draw.io (`figuras/actividad-autorizacion.drawio`) con los términos del curso: nodo inicial, nodo final, transición, nodo de decisión (rombo), barras de sincronización (línea gruesa) y nodo de fusión (NF3 PDF p.16). Distinguir elección de bifurcación y sincronización. El diagrama de estados es Ampliación: no está en el material del curso. Dibujar los estados de una reproducción de P1 con formas de estado de draw.io (`figuras/estados-reproduccion.drawio`). Indicar evento y condición de cada transición. Comprobar la pausa y el 95 %.
 
 ## Figuras de casos de uso
 

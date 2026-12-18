@@ -27,7 +27,7 @@ Reglas: `guardarPosicion` rechaza `segundo < 0` o `segundo > duracion` y devuelv
 
 | Dirección | Apartado | Qué |
 |---|---|---|
-| Entra de | 1.4 | Clase, instancia y herencia con Ana y Bruno. Enlazar, no repetir. |
+| Entra de | 1.4 | Clase, instancia y herencia con P1 y P2. Enlazar, no repetir. |
 | Entra de | 3.1 a 3.5 | Figura mínima (abstracta, interfaz, enumerado, subclases). 5.1 la amplía con el enlace a la figura. |
 | Entra de | 3.7 | Doble de prueba de `RepositorioProgreso`. 5.3 lo dibuja como `RepositorioEnMemoria` (realización). |
 | Entra de | 4.1 y 4.2 | Versión con el método común del 95 %. 5.5 y 5.6 reconstruyen sus clases. |
@@ -37,7 +37,7 @@ Reglas: `guardarPosicion` rechaza `segundo < 0` o `segundo > duracion` y devuelv
 
 ## Resumen del RA
 
-- Presentar UML y el caso: Ana pausa Faro T1E2 en 480 s y reanuda en 08:00.
+- Presentar UML y el caso: P1 pausa la serie T1E2 en 480 s y reanuda en 08:00.
 - Distinguir la estructura estable (clases) de los objetos de una ejecución.
 - Anunciar los dos sentidos: de requisitos a diagrama (5.1 a 5.4) y de Java a diagrama (5.5 y 5.6).
 - Mostrar la figura 1 con las ocho clases del núcleo y remitir a cada apartado.
@@ -58,7 +58,7 @@ Reglas: `guardarPosicion` rechaza `segundo < 0` o `segundo > duracion` y devuelv
 - **Secciones.** Clase, objeto e instancia. Abstracta, interfaz y concreta. Estado propio y dato compartido. Encapsulación y ocultación. Proteger el estado.
 - **Ejemplo.**
   - Operación común «qué ofrecer al terminar»: abstracta en `ContenidoReproducible`, concreta en `Episodio` (devuelve T2E1 tras T1E2 al 95 %) y en `Pelicula` (devuelve las recomendaciones). Solo se instancian las concretas. `new ContenidoReproducible()` no compila.
-  - Dos objetos `Reproduccion`: Ana (T1E2, `posicion` 480) y Bruno (T1E2, `posicion` 900). Mismo `Episodio` (`duracion` 1200) y mismo `UMBRAL` 95. Estado propio: `posicion`. Dato compartido: `duracion` y `UMBRAL`.
+  - Dos objetos `Reproduccion`: P1 (T1E2, `posicion` 480) y P2 (T1E2, `posicion` 900). Mismo `Episodio` (`duracion` 1200) y mismo `UMBRAL` 95. Estado propio: `posicion`. Dato compartido: `duracion` y `UMBRAL`.
   - Diferencia: encapsulación agrupa dato y operaciones; ocultación impide el acceso directo (`-posicion`).
   - Bloque `java` de `guardarPosicion`. Casos con duración 1200 y posición 480: `guardarPosicion(600)` → `true`, 600. `guardarPosicion(1200)` → `true`, 1200. `guardarPosicion(1201)` → `false`, sigue en 600. `guardarPosicion(-1)` → `false`, sigue en 600. Con `public int posicion` un `r.posicion = 1201` anula la regla.
   - Créditos de alquiler: clase `CreditosAlquiler` (`-disponibles: int`, `+CreditosAlquiler(inicial: int)`, `+disponibles(): int`, `+descontar(importe: int): boolean`). Con 5 créditos: `descontar(5)` → `true`, 0. `descontar(6)` → `false`, 5. `descontar(0)` y `descontar(-1)` → `false`, 5. Medir la salida de un `main` de comprobación.
@@ -86,11 +86,11 @@ Reglas: `guardarPosicion` rechaza `segundo < 0` o `segundo > duracion` y devuelv
 - **Ejemplo.**
   - Tabla de multiplicidades: `1`, `0..1`, `0..*`, `1..*`, `2`. Lectura en ambos sentidos para cada vínculo del núcleo.
   - Mi lista: `Perfil "*" -- "*" Titulo` con rol `lista`. `Titulo` es una interfaz nueva (`+titulo(): String`) que realizan `Serie` y `Pelicula`. Quitar un título de la lista conserva sus `Reproduccion`. Recuperarlo restaura la pertenencia. Nota UML (rectángulo con esquina doblada) unida a `Perfil`.
-  - Pase compartido: clase `PaseCompartido` con `anfitrion` e `invitado`. `Perfil` (1, rol `anfitrion`) — (0..*) `PaseCompartido` y `Perfil` (1, rol `invitado`) — (0..*) `PaseCompartido`. Restricción `{anfitrion != invitado}` en nota. Dos instancias distintas: Ana (anfitrión) y Bruno (invitado).
+  - Pase compartido: clase `PaseCompartido` con `anfitrion` e `invitado`. `Perfil` (1, rol `anfitrion`) — (0..*) `PaseCompartido` y `Perfil` (1, rol `invitado`) — (0..*) `PaseCompartido`. Restricción `{anfitrion != invitado}` en nota. Dos instancias distintas: P1 (anfitrión) y P2 (invitado).
   - Ejercicio guía de cinco tipos: `Perfil`, `Reproduccion`, `ContenidoReproducible`, `Episodio`, `Pelicula`, con atributos y multiplicidades en ambos sentidos (pregunta 8).
 - **Figura.** draw.io (`figuras/mi-lista.drawio`), clases UML, de Mi lista y pase compartido. Pie: lee cada extremo en ambos sentidos y señala los dos roles.
 - **Gráfico.** Ninguno: las multiplicidades no son datos numéricos.
-- **Comprobación.** Modelar «un perfil ve muchas series y una serie la ven muchos perfiles» con rol y multiplicidad. Dibujar un pase entre Ana y Bruno y explicar por qué no admite el mismo perfil dos veces. Escribir las dos frases de cada vínculo.
+- **Comprobación.** Modelar «un perfil ve muchas series y una serie la ven muchos perfiles» con rol y multiplicidad. Dibujar un pase entre P1 y P2 y explicar por qué no admite el mismo perfil dos veces. Escribir las dos frases de cada vínculo.
 
 ## 5.5 · Herramientas.
 

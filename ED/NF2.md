@@ -1,5 +1,7 @@
 # Especificación de NF2. Pruebas, optimización y Git
 
+En esta especificación, «Ampliación» indica que el material del curso no trata el tema. Los apuntes no muestran esa marca, no citan el curso y no usan personajes: los perfiles son `P1` y `P2` (AGENTS.md).
+
 ## Alcance y fuentes
 
 Redactar el RA3 en ocho archivos (resumen y 3.1 a 3.7) y el RA4 en ocho (resumen, 4.1 a 4.3, 4.4 y 4.4.1 a 4.4.3). Conservar los títulos del plan docente de MP0487. Usar el castellano técnico de NF1. Limitar el código a Java y JUnit. Usar Bash para Git en 4.3 y 4.4. Excluir ejercicios, soluciones y tarjetas.
@@ -9,7 +11,7 @@ Redactar el RA3 en ocho archivos (resumen y 3.1 a 3.7) y el RA4 en ocho (resumen
 - Fuentes del RA3: la cápsula UF2_1 (caja blanca, caja negra y tipos de prueba), la Actividad 2 (RA3) y la lista de temas del plan. Cobertura, clases de equivalencia, valores límite, dobles, JUnit, Git, analizador e integración continua son Ampliación: no está en el material del curso.
 - Títulos del plan: NF «Optimización de software»; bloque 3 «Diseño y realización de pruebas»; bloque 4 «Optimización y documentación»; 4.4 «Repositorio. Herramientas de control de versiones. Uso integrado en el entorno de desarrollo»; 4.4.2 «Documentación. Uso de comentarios. Alternativas.» (Plan p.9).
 - La especificación del módulo fija los criterios de las preguntas 5 a 7 y de la Actividad 2.
-- El caso común «Seguir viendo» aporta los datos: Ana, Bruno, la serie Faro, episodios de 1200 s y la regla del 95 %.
+- El caso común «Seguir viendo» aporta los datos: P1, P2, la serie, episodios de 1200 s y la regla del 95 %.
 
 Conflictos de fuentes y decisión:
 
@@ -23,15 +25,15 @@ Conflictos de fuentes y decisión:
 
 ## Caso y conocimientos previos
 
-Ana pausa T1E2 en el ordenador a 480 s. Abre el móvil y el vídeo empieza en 00:00. El historial del servidor conserva 480 s. En RA3 se localiza el fallo. En RA4 se unifica el código de películas y episodios.
+P1 pausa T1E2 en el ordenador a 480 s. Abre el móvil y el vídeo empieza en 00:00. El historial del servidor conserva 480 s. En RA3 se localiza el fallo. En RA4 se unifica el código de películas y episodios.
 
 | Orden | Perfil | Episodio | Dispositivo | Posición |
 |---:|---|---|---|---:|
-| 1 | Ana | T1E1 | Ordenador | 1200 s · 20:00 |
-| 2 | Ana | T1E2 | Ordenador | 480 s · 08:00 |
-| 3 | Bruno | T1E2 | Televisor | 900 s · 15:00 |
+| 1 | P1 | T1E1 | Ordenador | 1200 s · 20:00 |
+| 2 | P1 | T1E2 | Ordenador | 480 s · 08:00 |
+| 3 | P2 | T1E2 | Televisor | 900 s · 15:00 |
 
-Ana debe reanudar T1E2 en 08:00. Bruno debe reanudar T1E2 en 15:00. Un perfil nuevo no ve Faro en la fila.
+P1 debe reanudar T1E2 en 08:00. P2 debe reanudar T1E2 en 15:00. Un perfil nuevo no ve la serie en la fila.
 
 Origen del defecto: `Inicial.java` llama a `historial.leer(dispositivo, episodio)`. Debe llamar a `historial.leer(perfil, episodio)`. `Historial` devuelve 0 si la pareja no existe. `Reproductor.java` contiene la corrección. `ReproductorTest.java` falla con `expected: <480> but was: <0>`. `PerfilesTest.java` comprueba los tres perfiles de la tabla.
 
@@ -47,13 +49,13 @@ Antes de redactar, generar el registro con `python3 tools/build.py ED --md-only`
 
 ## Contenido por tema
 
-El resumen de RA3 recupera la consulta de Ana. Antes de compilar varias clases, mostrar una figura mínima con una clase abstracta, una interfaz, un enumerado y dos subclases. Leer visibilidad, firmas, miembros estáticos y la llamada al constructor superior. Aplazar el diseño de la figura al RA5. Dibujarla en draw.io (`figuras/clases-progreso.drawio`, forma de clase UML) y añadir un pie que la interprete.
+El resumen de RA3 recupera la consulta de P1. Antes de compilar varias clases, mostrar una figura mínima con una clase abstracta, una interfaz, un enumerado y dos subclases. Leer visibilidad, firmas, miembros estáticos y la llamada al constructor superior. Aplazar el diseño de la figura al RA5. Dibujarla en draw.io (`figuras/clases-progreso.drawio`, forma de clase UML) y añadir un pie que la interprete.
 
-- **3.1.** Definir plan de pruebas y banco de pruebas. Vincular cada requisito a un riesgo. Registrar responsable, entorno, estado inicial, entrada, pasos, resultado esperado, resultado observado y criterio de aceptación. Derivar el esperado de la regla antes de ejecutar. Usar la fila de Ana: 480 s esperados.
+- **3.1.** Definir plan de pruebas y banco de pruebas. Vincular cada requisito a un riesgo. Registrar responsable, entorno, estado inicial, entrada, pasos, resultado esperado, resultado observado y criterio de aceptación. Derivar el esperado de la regla antes de ejecutar. Usar la fila de P1: 480 s esperados.
 - **3.2.** Clasificar un mismo caso por nivel, objetivo y acceso al código. Seguir el orden de UF2_1: unitarias, funcionales, integración, carga, aceptación (alfa y beta), sistema y regresión. Definir caja negra y caja blanca por el acceso al código y dejar «rutas frente a salidas» como consecuencia. La seguridad es una prueba de sistema, no un tipo aparte (p.12). Incluir la figura del modelo en V (UF2_1 p.4, UF1_6 p.6).
 - **3.3.** Definir caso de prueba y procedimiento. Reproducir el fallo que aparece al unir componentes: el cálculo de `Historial` es correcto y la integración falla. Aislar el cálculo. Comprobar el intercambio de datos. Recorrer el flujo completo del ordenador al móvil. Repetir el caso fallido y ejecutar la regresión. Justificar cada paso por la causa que descarta.
 - **3.4.** Derivar clases de equivalencia válidas e inválidas con la duración de 1200 s. Elegir valores en 1139, 1140, 1141 y 1201 s. Calcular por separado el porcentaje de sentencias y de ramas. Mostrar una ruta ausente y una aserción débil con cobertura alta. Usar `Medidas.maximo` con `{-4, -2, -3}`: un máximo inicial de 0 devuelve 0 y la prueba falla con `expected: <-2> but was: <0>`. Relacionar el máximo inicial con la regla de 2.1: inicializar con el primer dato. Derivar las clases de la búsqueda binaria del catálogo: vacío, primera, última, intermedia y tres ausentes (menor, mayor, entre dos). Mostrar el defecto del límite `fin` que solo detectan los extremos.
-- **3.5.** Definir prueba unitaria y aserción. Comparar la salida de un banco en `main` con `ReproductorTest`. Mostrar preparación, llamada, aserción y diagnóstico. Ejecutar la prueba con el fallo y con la corrección. Probar a Ana y a Bruno con `PerfilesTest`. En el desarrollo dirigido por pruebas (TDD: «se elaboran las pruebas funcionales antes de generar el código fuente», Actividad 2 p.4) documentar el fallo inicial, el cambio mínimo y la refactorización. Añadir `javac` y la ejecución de JUnit a la secuencia de 2.6 y 2.7. JUnit 5 es Ampliación: el curso solo cita NUnit (NF2 PDF p.17). Pendiente: verificar la versión de JUnit y el lanzador de `junit.jar`.
+- **3.5.** Definir prueba unitaria y aserción. Comparar la salida de un banco en `main` con `ReproductorTest`. Mostrar preparación, llamada, aserción y diagnóstico. Ejecutar la prueba con el fallo y con la corrección. Probar a P1 y a P2 con `PerfilesTest`. En el desarrollo dirigido por pruebas (TDD: «se elaboran las pruebas funcionales antes de generar el código fuente», Actividad 2 p.4) documentar el fallo inicial, el cambio mínimo y la refactorización. Añadir `javac` y la ejecución de JUnit a la secuencia de 2.6 y 2.7. JUnit 5 es Ampliación: el curso solo cita NUnit (NF2 PDF p.17). Pendiente: verificar la versión de JUnit y el lanzador de `junit.jar`.
 - **3.6.** Registrar archivo, línea original, causa, corrección y evidencia posterior por incidencia. Conservar la salida completa. Mostrar cuatro categorías del enunciado: conversión, símbolo, sintaxis y lógica. Compilar todo, corregir el primer error y recompilar para separar los derivados. Revisar cierre de comentarios, símbolos del enumerado, orden y tipos de argumentos, acceso heredado y literales decimales. Para un fallo lógico, colocar un punto de interrupción antes de `leer` en `Inicial.java`. Mostrar entrar, avanzar y salir de un método. Consultar pila y variables. Enlazar a RA2 para el uso del depurador. Seguir un contador compartido desde su inicio por todas las rutas de construcción. Verificar cada subtotal y el total. Usar los datos propios del caso. No reproducir la solución de `Empresa.java`.
 - **3.7.** Comparar dummy, stub, fake, spy y mock por su función. Sustituir el servidor por un `Historial` en memoria. Usar un repositorio de progreso para distinguir verificar un valor de verificar una llamada. Repetir la integración con la dependencia real. El curso no trata los dobles: Ampliación, con clases escritas a mano.
 - **4.1.** Definir refactorización: «transformación al software preservando su comportamiento, modificando su estructura interna» (Opdyke 1992, NF2 PDF p.5). Añadir los dos sombreros (p.6), la tabulación (pp.6 a 8) y los malos olores (pp.14 a 15). Nombrar el catálogo de Fowler (pp.8 a 13): Extraer Método, Separar Variables Temporales, Eliminar Asignaciones a Parámetros, Mover Método, Consolidar Fragmentos Duplicados, Reemplazar Número Mágico, Reemplazar Array con Objeto, Encapsular Atributo, Reemplazar SubClases por Atributos, Extraer SubClase y Extraer Clase. Herramientas: refactorizaciones de Visual Studio (pp.16 y 17), ReSharper y CodeRush (p.17), Eclipse Alt + Shift + R (Tutorial Eclipse p.9). Definir los límites. Mostrar el código duplicado de película y episodio con una comparación del 95 % distinta. Corregir el defecto antes de extraer el método. Calcular con enteros de 64 bits: `posicion * 100 >= duracion * 95`. Probar los límites 1139, 1140 y 1141 s. Extraer un método en Eclipse: selección, menú, vista previa, referencias. Revisar parámetros, retorno y efectos laterales. Conservar la acción propia de cada tipo al terminar. Dar un ejemplo mínimo de renombrar, mover, número mágico y encapsular atributo (de la lista del curso; «insertar en línea» y «convertir variable local en campo» son Ampliación). Pendiente: no hay fuente Java de películas y episodios en el caso. Escribirla y ejecutarla.
