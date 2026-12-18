@@ -51,6 +51,8 @@
 #set page(margin: (x: 25mm, y: 24mm))
 #set text(size: 11.5pt)
 #set par(leading: 0.62em, spacing: 1.05em)
+// External links are underlined so that the reader can see them without colour.
+#show link: it => if type(it.dest) == str { underline(stroke: 0.4pt, offset: 1.8pt, it) } else { it }
 #show heading.where(level: 2): set text(size: 13pt)
 #let chapter-number = counter("published-chapter")
 #show heading.where(level: 1): it => {
