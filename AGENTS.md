@@ -79,13 +79,17 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Define el concepto en términos generales. Separa la regla de los nombres y los valores del caso. En una tabla de tipos, distingue el significado de cada tipo del ejemplo de valor.
 - Define cada concepto por lo que es. No presentes como parte de la definición una capacidad opcional, como repartir los datos entre muchos servidores.
 - Escribe las definiciones y las explicaciones generales sin los datos del caso. Reserva los registros, los clientes y los valores concretos para los ejemplos. En un tema de teoría, un ejemplo basta para cada regla.
-- No uses personajes que actúan en una historia, como «Ana pausa un episodio». El sujeto de cada ejemplo es el sistema, la organización o un rol: «la tienda», «el usuario». Un nombre propio solo aparece como valor de los datos de ejemplo ya presentados, como el cliente Ana de la tabla Clientes en BD. En ED, los perfiles se identifican con `P1` y `P2`.
+- No uses personajes que actúan en una historia, como «Ana pausa un episodio». El sujeto de cada ejemplo es el sistema, la organización o un rol: «la tienda», «el usuario».
+- Un nombre propio solo aparece como valor de un conjunto de datos de ejemplo cuando el tema es la estructura de los datos: las tablas de BD o los documentos XML de LMSGI. En ED y DASP, el texto trata de clientes y usuarios. Usa el rol («el cliente», «el usuario») y un código para distinguirlos, como `P1` y `P2`.
 - Titula cada apartado con el concepto o la operación que explica. No uses el nombre del caso ni de sus datos en los títulos.
 - Antes de cada ejemplo de código, indica qué dato busca o calcula y con qué entrada.
 - Muestra cada algoritmo de ejemplo en un solo tema. En los demás temas, enlázalo o usa el ejemplo más sencillo que muestre la regla. Prefiere los ejemplos del material del curso, como «el mayor de dos valores» para un diagrama de flujo.
 - Si una frase indica un cambio en un código o en un script, muestra la línea nueva en un bloque.
 - Evita las referencias temporales sin término, como «al final». Indica qué hecho marca el momento.
 - Si el curso usa un término en español para una instrucción, muestra ambos juntos en el título o en la primera frase. Empieza cada explicación de sintaxis por la palabra clave que el lector debe localizar.
+- Sigue el orden de los apartados de BD NF2 (3.3 como referencia). El título nombra la operación y su palabra clave, como «Filtrar los grupos con HAVING». Una frase dice qué hace la palabra clave. Otra plantea una necesidad concreta. Después van el código, la salida si el texto la interpreta y una o dos frases que explican el resultado con los datos que lo causan.
+- Muestra la salida de un programa solo si el lector la necesita para comprobar la regla, como un mensaje de error o un resultado que el texto explica. Si una frase basta, no añadas el bloque.
+- Para marcar el límite de una regla, cierra con una variante: «Si Luis tuviera una cadena vacía, ambos recuentos darían 3».
 - Introduce una operación cada vez. Indica qué dato se busca. Muestra el ejemplo mínimo y su resultado antes de combinarlo con otra operación. Explica qué condición exige cada alternativa.
 - Muestra cerca del ejemplo los datos necesarios para comprobarlo. Evita repetir el conjunto completo si basta con dos filas o una figura. Usa otro caso breve si el caso común exige preparar datos que distraen de la regla.
 - Si una definición remite a otro apunte, conserva el enlace y destaca el término en negrita. Para comparar reglas, explica el efecto general de cada una y aplica todas al mismo caso.
@@ -183,7 +187,7 @@ GROUP BY cliente;
 - En una figura que reproduce código, conserva la sangría y el aspecto de un bloque de código.
 - Añade un pie breve a cada diagrama. En el PDF usa la muestra B. Centra el pie bajo la figura en letra con remates de 8 pt. Escribe «Figura n.» en negrita y el resto en redonda. Mantén la figura y su pie en la misma página. Comprueba el tamaño real en el PDF.
 - Tras añadir o mover una figura, revisa la numeración y las referencias en el texto. Comprueba que ninguna etiqueta toque una línea o un borde.
-- Si la figura usa formas distintas, como cuadros, cilindros o rombos, explica en el pie qué representa cada forma.
+- Si la figura usa formas distintas, como cuadros, cilindros o rombos, explica en el pie qué representa cada forma la primera vez que aparece la notación. Después, usa el pie para interpretar el resultado: «El cliente 9 no tiene pedidos y queda fuera del resultado».
 - No añadas a una figura etiquetas que repiten el texto cercano, como el número de fases de un proceso.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
 
