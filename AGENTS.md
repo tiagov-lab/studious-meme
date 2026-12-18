@@ -112,7 +112,6 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Al explicar las estructuras de un algoritmo, marca en el pseudocódigo cuál es cada una con un comentario: secuencia, selección o repetición.
 - Elimina las frases y los pies que recorren un resultado evidente, como «con a = 8 y b = 12 escribe 12», y los datos laterales que la regla no necesita.
 - Divide una serie de órdenes en un bloque por paso. Explica cada paso antes de su bloque. Mantén cada línea dentro del ancho del bloque.
-- Comprueba los menús, los mensajes y las versiones de BlueJ y Eclipse en el equipo `duni01` (Windows, `ssh duni01`). Las etiquetas de BlueJ están en `lib/english/labels`. Las de Eclipse están en el `plugin.properties` de cada complemento de `~/.p2/pool/plugins`.
 - Si una comprobación se puede resolver con documentación accesible, resuélvela antes de entregar. Deja una línea `TODO:` solo para lo que exige una decisión del usuario.
 
 ## Formato de los apuntes
