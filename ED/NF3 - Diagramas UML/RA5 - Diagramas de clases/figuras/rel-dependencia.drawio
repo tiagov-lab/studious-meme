@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UML">
+    <mxGraphModel grid="0" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="RepositorioProgreso" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;rounded=0;fillColor=#FFFFFF;fontSize=13;fillColor=#eeeeee;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="0" y="0" width="166" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="ServicioReanudacion" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;rounded=0;fillColor=#FFFFFF;fontSize=13;fillColor=#eeeeee;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="223" y="0" width="165" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Reproduccion" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;rounded=0;fillColor=#FFFFFF;fontSize=13;fillColor=#eeeeee;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="451" y="0" width="133" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;endArrow=none;startArrow=none;endSize=9;startSize=9;endArrow=open;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="223" y="15" as="sourcePoint" />
+            <mxPoint x="166" y="15" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6" value="" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;endArrow=none;startArrow=none;endSize=9;startSize=9;endArrow=open;dashed=1;dashPattern=5 4;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="388" y="15" as="sourcePoint" />
+            <mxPoint x="451" y="15" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" value="" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;rounded=0;fillColor=#FFFFFF;fontSize=13;strokeColor=#999999;fillColor=#fafafa;" parent="1" vertex="1">
+          <mxGeometry x="0" y="43" width="584" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;endArrow=none;startArrow=none;endSize=9;startSize=9;endArrow=open;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="53" y="57" as="sourcePoint" />
+            <mxPoint x="81" y="57" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" value="Asociación navegable" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;rounded=0;fillColor=#FFFFFF;fontSize=12;text;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;align=left;" parent="1" vertex="1">
+          <mxGeometry x="86.0" y="48.0" width="98" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;endArrow=none;startArrow=none;endSize=9;startSize=9;endArrow=open;dashed=1;dashPattern=5 4;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="352" y="57" as="sourcePoint" />
+            <mxPoint x="380" y="57" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="Dependencia" style="html=0;rounded=0;strokeColor=#222222;fontColor=#111111;fontFamily=Nimbus Sans;rounded=0;fillColor=#FFFFFF;fontSize=12;text;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;align=left;" parent="1" vertex="1">
+          <mxGeometry x="385.0" y="48.0" width="98" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
