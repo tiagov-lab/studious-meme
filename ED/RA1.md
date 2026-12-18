@@ -42,19 +42,19 @@ Redactar el resumen y los apartados 1.1 a 1.7 en `ED/NF1 - Desarrollo de softwar
 - **Fuente del curso.** Tres formas de ejecución, con los nombres del curso: lenguajes **compilados**, **interpretados** y **virtuales** (bytecode) (NF1 PDF p.10). La compilación son dos programas: el compilador y el enlazador (NF1 PDF p.11). Fases del compilador: análisis lexicográfico, análisis sintáctico-semántico, generación de código intermedio, optimización de código, generación de código; después el enlazador de librerías (NF1 PDF pp.11–12). La ruta nativa no tiene etapa de ensamblador. `def-ensamblador` queda para el lenguaje ensamblador de 1.3.
 - **Ampliación.** JIT (compilación en tiempo de ejecución) y máquina virtual de sistema. Ampliación: no está en el material del curso.
 - **Secciones.** Tres tipos de código · Ruta compilada · Ruta interpretada · Ruta virtual (Java) · JVM y máquina virtual de sistema · Qué se distribuye.
-- **Ejemplo.** Una misma función (la búsqueda de 1.6) por tres rutas. Ruta de lenguajes compilados: fuente → compilador (cinco fases) → objeto → enlazador (+ bibliotecas) → ejecutable → carga. Ruta de lenguajes interpretados: fuente → intérprete → ejecución línea a línea. Ruta de lenguajes virtuales (Java): `.java` → `javac` → `.class` (bytecode) → JVM (interpreta; la compilación de los fragmentos calientes es ampliación). Tabla de distribución: nativo (ejecutable por sistema y arquitectura), Java (`.class` o JAR + JVM instalada). Bloque Bash corto: `javac BusquedaCompleta.java` y `ls` que muestra el `.class` nuevo. Salida: nombre del archivo, sin tamaño (se mide en 1.6).
+- **Ejemplo.** Una misma función (la búsqueda de 1.6) por tres rutas. Ruta de lenguajes compilados: fuente → compilador (cinco fases) → objeto → enlazador (+ bibliotecas) → ejecutable → carga. Ruta de lenguajes interpretados: fuente → intérprete → ejecución línea a línea. Ruta de lenguajes virtuales (Java): `.java` → `javac` → `.class` (bytecode) → JVM (interpreta; la compilación de los fragmentos calientes es ampliación). Tabla de distribución: nativo (ejecutable por sistema y arquitectura), Java (`.class` o JAR + JVM instalada). Bloque Bash corto: `javac Suma.java` y `java Suma`. Salida: nombre del archivo, sin tamaño (se mide en 1.6).
 - **Figura.** draw.io (`figuras/compilacion-carriles.drawio`), diagrama de flujo de arriba abajo con tres carriles (compilada, interpretada, virtual con Java). Nodos: archivo en rectángulo, herramienta en rombo o rotulado, destino en cilindro. Pie: quién transforma cada entrada y quién ejecuta el resultado.
 - **Gráfico.** Ninguno. No hay datos medibles: el tema describe rutas.
 - **Comprobación.** Responder la pregunta 2 del examen (rol de la JVM, por qué no basta con copiar el fuente, comparación con el ejecutable nativo) con otra aplicación. Decir qué necesita cada destino para ejecutar.
 
 ## 1.3 · Tipo de lenguajes de programación. Paradigmas
 
-- **Términos.** **nivel de abstracción** `def-nivel-abstraccion`, **lenguaje máquina** `def-lenguaje-maquina`, **lenguaje ensamblador** `def-lenguaje-ensamblador`, **lenguaje de alto nivel** `def-lenguaje-alto-nivel`, **paradigma** `def-paradigma`, **programación imperativa** `def-programacion-imperativa`, **programación orientada a objetos** `def-programacion-oo`, **programación declarativa** `def-programacion-declarativa`. Enlazar `def-compilador` e `def-interprete` (1.2).
+- **Términos.** **nivel de abstracción** `def-nivel-abstraccion`, **lenguaje máquina** `def-lenguaje-maquina`, **lenguaje ensamblador** `def-lenguaje-ensamblador`, **lenguaje de alto nivel** `def-lenguaje-alto-nivel`, **paradigma** `def-paradigma`, **programación imperativa** `def-programacion-imperativa`, **programación procedimental** `def-programacion-procedimental`, **programación orientada a objetos** `def-programacion-oo`, **programación funcional** `def-programacion-funcional`, **programación declarativa** `def-programacion-declarativa`, **programación lógica** `def-programacion-logica`, **lenguaje de cuarta generación** `def-lenguaje-4g`. Enlazar `def-compilador` e `def-interprete` (1.2).
 - **Fuente del curso.** Niveles: lenguajes de bajo, medio y alto nivel (NF1 PDF p.9) y cinco generaciones (NF1 PDF p.9): 1.ª código máquina; 2.ª ensamblador; 3.ª la gran mayoría de los lenguajes de alto nivel actuales; 4.ª lenguajes de propósito específico; 5.ª lenguajes naturales. Forma de ejecución: compilados, interpretados, virtuales (NF1 PDF p.10). Paradigmas: imperativo, declarativo, procedimental, orientado a objetos, funcional y lógico (NF1 PDF p.10). Agrupación de la cápsula UF1_4 (pp.2 y 4–10): declarativa = funcional + lógica; imperativa = estructurada + orientada a objetos + orientada a eventos + orientada a aspectos. Un lenguaje puede usar varios paradigmas (cápsula UF1_4, p.3).
 - **Secciones.** Tres ejes · Niveles de abstracción · Paradigmas · Forma de ejecución.
-- **Ejemplo.** La misma decisión de P1 en tres paradigmas. Imperativo: pasos sobre el historial. Orientado a objetos: `Perfil` y `Reproduccion` con responsabilidades. Declarativo: «la última reproducción del perfil P1». Bloque Java de 3–5 líneas solo para la versión imperativa. La versión declarativa va en prosa. Tabla de niveles: esfuerzo, control, portabilidad. Resultado: el tema reconoce que paradigma y ejecución son ejes distintos.
-- **Figura.** Ninguna. La tabla de tres ejes basta.
-- **Gráfico.** Ninguno. No hay datos del ejemplo que varíen con una entrada.
+- **Ejemplo.** Generaciones: la suma `c = a + b` en código máquina x86, ensamblador, Java y SQL (cuarta generación), en una figura draw.io de 2 × 2 bloques de código (`figuras/generaciones.drawio`). Paradigmas: un bloque por paradigma del curso con el mismo problema: sumar los minutos de las sesiones de 10 o más (8, 12, 20, 5, 15, 10, 18, 8 → 75). Imperativo, procedimental, orientado a objetos y funcional en Java; declarativo en SQL; lógico en Prolog. Ejecutar cada bloque.
+- **Figura.** `figuras/generaciones.drawio`.
+- **Gráfico.** Ninguno.
 - **Comprobación.** Clasificar un lenguaje y una herramienta (p. ej. Python y SQL) por los tres ejes y justificar sin deducir velocidad.
 
 ## 1.4 · Características de los lenguajes más difundidos
@@ -78,32 +78,16 @@ Redactar el resumen y los apartados 1.1 a 1.7 en `ED/NF1 - Desarrollo de softwar
 
 ## 1.6 · Proceso de obtención de código ejecutable a partir del código fuente; herramientas implicadas
 
-- **Términos.** **archivo `.class`** `def-archivo-class`, **código de operación** `def-codigo-operacion`, **desensamblado** `def-desensamblado`, **calentamiento** `def-calentamiento`, **tamaño de entrada** `def-tamano-entrada`. Enlazar `def-jdk`, `def-bytecode`, `def-jvm`, `def-compilador` (1.2).
-- **Secciones.** Dos programas, una salida · Compilación · Tamaño y líneas · Instrucciones · Tiempo · Conclusión.
-- **Ejemplo.** Especificar dos clases para escribirlas. Sin paquete, un archivo cada una.
-  - `BusquedaCompleta.java`: `static String ultima(String[] perfiles, String[] episodios, int[] posiciones, String perfil)`. Recorre los `n` registros de 0 a n−1. Guarda el índice de cada coincidencia con `perfil`. Al terminar el bucle devuelve la última coincidencia. Si no hay coincidencia devuelve `"sin registros"`.
-  - `BusquedaFinal.java`: misma firma. Recorre de n−1 a 0 y devuelve en la primera coincidencia. Mismo valor de ausencia.
-  - Formato del resultado: `episodio + " " + String.format("%02d:%02d", posicion / 60, posicion % 60)`.
-  - Entrada fija en `main` de ambas: `perfiles = {"P1","P1","P2"}`, `episodios = {"T1E1","T1E2","T1E2"}`, `posiciones = {1200,480,900}`, `perfil = "P1"`.
-  - Salida de `main`: línea 1 `T1E2 08:00` (exacta); línea 2 `ns: <valor>` con `System.nanoTime()` solo alrededor de la llamada a `ultima` (medir).
-  - Variantes de salida a comprobar antes del tiempo: P2 → `T1E2 15:00`; perfil nuevo → `sin registros`. En el perfil ausente ambas recorren los tres registros.
-  - Procedimiento de las cuatro evidencias, por versión y con la misma entrada:
-    - Compilación. Mostrar el directorio (`pwd`, `ls`), `javac BusquedaCompleta.java` y `javac BusquedaFinal.java`, `ls` con los dos `.class` nuevos, `java BusquedaCompleta` y `java BusquedaFinal`. Registrar `javac -version`.
-    - Tamaño y líneas. `wc -c BusquedaCompleta.class BusquedaFinal.class` (bytes de contenido, no `du`, que da espacio asignado). `grep -c -v '^[[:space:]]*$' BusquedaCompleta.java` (líneas no vacías; los comentarios cuentan, declararlo; las dos versiones llevan el mismo número de comentarios).
-    - Instrucciones. `javap -c -p BusquedaCompleta` y `javap -c -p BusquedaFinal`. Delimitar solo el método `ultima`. Contar por código de operación con `awk` sobre las líneas `N: opcode`, excluir firmas y etiquetas. Usar el desplazamiento (columna 1) solo para ubicar, nunca como número de orden. Tabla de recuento por opcode y total.
-    - Tiempo. Diez ejecuciones con `for i in $(seq 10); do java BusquedaCompleta; done`, y lo mismo con la otra. Tomar la línea `ns:`. Sumar y dividir por 10. Mismo tramo medido en ambas. Cada ejecución arranca una JVM nueva: el arranque queda fuera del tramo.
-  - Resultados: todos *medir* (bytes, líneas, opcodes, nanosegundos). No inventar ninguno.
-- **Búsqueda lineal y búsqueda binaria.** Añadir una sección «Lineal frente a binaria» tras «Tiempo». Definir **búsqueda lineal** `def-busqueda-lineal` (compara los elementos uno a uno) y **búsqueda binaria** `def-busqueda-binaria` (compara con el elemento central de un intervalo ordenado y descarta la mitad en cada vuelta). Las dos búsquedas del historial son lineales. El historial está ordenado por orden de guardado, no por perfil, y por eso no admite búsqueda binaria por perfil.
-  - Caso. El catálogo de la serie sí está ordenado. Clave entera `temporada × 100 + episodio`: `{101, 102, 201, 202}`. Al alcanzar el 95 % el programa localiza el episodio actual y ofrece el de la posición siguiente: T1E2 (102, posición 1) → posición 2 → T2E1 (201) en 00:00. Coincide con la variante de 1140 s.
-  - Clases. `CatalogoLineal.java` y `CatalogoBinario.java`, sin paquete, con `static int posicion(int[] claves, int clave)`: devuelve la posición o −1. La binaria usa `inicio`, `fin` y `medio = (inicio + fin) >>> 1`. Cada clase cuenta las comparaciones en un campo estático `comparaciones`.
-  - Resultados exactos con la serie: clave 201 → posición 2, lineal 3 comparaciones, binaria 2. Clave 101 → posición 0, lineal 1, binaria 2: la lineal gana al principio. Clave ausente 301 → −1, lineal 4, binaria 3.
-  - Crecimiento. Ejecutar ambas con catálogos ordenados de n = 4, 8, 16, 32, 64, 128, 256, 512 y 1024 claves y una clave ausente mayor que todas (peor caso). Esperado: lineal n comparaciones, binaria ⌊log₂ n⌋ + 1 (3, 4, 5, 6, 7, 8, 9, 10, 11). Mostrar la tabla medida y compararla con la fórmula.
-  - Coste del orden. Ordenar cuesta más que una búsqueda lineal. La binaria compensa cuando se busca muchas veces en los mismos datos ordenados, como el catálogo.
-- **Figura.** draw.io (`figuras/javac-javap.drawio`), diagrama de flujo de izquierda a derecha: `.java` → `javac` → `.class` → `javap -c` (instrucciones) y `.class` → `java` (tiempo). Pie: de cada archivo salen tres magnitudes.
-- **Gráfico.** Dos gráficos de líneas.
-  - Tiempo: series `BusquedaCompleta` y `BusquedaFinal`, eje x ejecución 1 a 10, eje y nanosegundos. Tabla de datos y fila de media al lado. Todos los valores *medir*. Cada ejecución arranca una JVM nueva, así que no hay calentamiento acumulado entre ejecuciones. El pie describe la dispersión medida. Con tres registros la diferencia puede quedar dentro del ruido; el pie lo dice según lo medido.
-  - Comparaciones: series `CatalogoLineal` y `CatalogoBinario`, eje x n (4 a 1024), eje y comparaciones en el peor caso. Datos contados por el programa (*medir*) y comprobados con la fórmula. Pie: la lineal crece con n; la binaria suma una comparación cada vez que n se duplica.
-- **Comprobación.** Con el catálogo `{101, 102, 201, 202, 301}`, el lector traza la binaria para 202 y para 150 y cuenta las comparaciones de ambas búsquedas. Con un historial de cinco registros, repetir las cuatro evidencias y decir qué magnitud cambia. Explicar por qué más líneas no implica más tiempo y por qué instrucciones presentes no son ejecutadas.
+- **Términos.** **archivo `.class`** `def-archivo-class`, **código de operación** `def-codigo-operacion`, **desensamblado** `def-desensamblado`, **calentamiento** `def-calentamiento`, **tamaño de entrada** `def-tamano-entrada`. Enlazar `def-jdk`, `def-bytecode` (1.2).
+- **Secciones.** Comprobar que dos programas dan la misma salida · Medir el tamaño con wc, grep y javap · Medir el tiempo con System.nanoTime · Crecimiento del coste con el tamaño de entrada.
+- **Ejemplo.** La aplicación descarga el historial de un perfil como texto, una línea `episodio;posición` por registro. El dato que se guarda y se consulta no exige búsqueda: no usar recorridos inventados.
+  - `ExportarConcatenacion.java`: `static String exportar(String[] episodios, int[] posiciones)` une cada línea con `+`.
+  - `ExportarBuilder.java`: misma firma con `StringBuilder.append` y `toString`.
+  - `main` igual en las dos: genera n registros (5000 por defecto, o el argumento), mide `exportar` con `System.nanoTime()` e imprime `caracteres:` y `ns:`.
+  - Medido con OpenJDK 21.0.13.1 en un Intel Core i5-9500T: 1622 y 1767 bytes; 24 y 25 líneas no vacías; 21 y 29 instrucciones en `exportar`; medias de diez ejecuciones 62 919 966,8 y 1 806 362,8 ns. Con 3 registros, unos 10 millones de ns frente a 30 000 (calentamiento de `invokedynamic`).
+  - Fuentes y medidas en el directorio de trabajo de la sesión (`java/exportar`); el script de la figura es `figs/escala.py`.
+- **Figura.** Gráfico de líneas en draw.io (`figuras/escala-exportar.drawio`): x registros (1000 a 32 000), y millones de ns, mediana de cinco ejecuciones por tamaño. Pie: al duplicar de 16 000 a 32 000, 3,2 veces frente a 1,6 veces.
+- **Comprobación.** Explicar por qué más líneas e instrucciones no implican más tiempo. Predecir el tiempo de `ExportarConcatenacion` con 64 000 registros.
 
 ## 1.7 · Metodologías ágiles. Técnicas. Características
 
@@ -119,8 +103,7 @@ Redactar el resumen y los apartados 1.1 a 1.7 en `ED/NF1 - Desarrollo de softwar
 ## Gráficos
 
 - 1.1 · línea de tiempo (draw.io, `figuras/concurrencia-nucleos.drawio`) · carriles «descarga» y «audio», un núcleo frente a dos núcleos · duraciones ilustrativas (2 s por tramo).
-- 1.6 · línea (draw.io, `figuras/tiempos-busqueda.drawio`) · x: ejecución 1 a 10; y: nanosegundos · series `BusquedaCompleta` y `BusquedaFinal` · datos medidos.
-- 1.6 · línea (draw.io, `figuras/comparaciones-busqueda.drawio`) · x: n (4 a 1024); y: comparaciones en el peor caso · series `CatalogoLineal` y `CatalogoBinario` · contadas por el programa y comprobadas con n y ⌊log₂ n⌋ + 1.
+- 1.6 · línea (draw.io, `figuras/escala-exportar.drawio`) · x: registros (1000 a 32 000); y: millones de ns · series `ExportarConcatenacion` y `ExportarBuilder` · mediana medida.
 - 1.2, 1.3, 1.4, 1.5, 1.7: ninguno, razones en cada apartado. (El gráfico de las ocho sesiones es de 2.3.)
 
 ## Evaluación
@@ -130,7 +113,7 @@ Redactar el resumen y los apartados 1.1 a 1.7 en `ED/NF1 - Desarrollo de softwar
 | Examen 1 · 2,5 | 1.5 y 1.7 | Clasifica lo que se decide antes de programar. Relaciona necesidades con requisitos verificables y decisiones técnicas con modelos. Identifica quién valida cada resultado. |
 | Examen 2 · 2 | 1.2 | Reconstruye ambas rutas de distribución. Explica qué falta para ejecutar un fuente y qué compatibilidad exige cada destino. |
 | Actividad 1 · «Se compila adecuadamente el código fuente de una aplicación y se verifica el resultado» | 1.6 | Dos compilaciones y la comprobación de la misma salida. |
-| Actividad 1 · «Se analiza el código fuente de la aplicación y se reconoce la estructura del mismo» | 1.6 (y 1.2) | Identifica en el código de cada versión la clase, el método, el bucle y la condición. Relaciona esa estructura con el recorrido real de cada búsqueda. Fuente: enunciado de la Actividad 1 (RA1), p.3. |
+| Actividad 1 · «Se analiza el código fuente de la aplicación y se reconoce la estructura del mismo» | 1.6 (y 1.2) | Identifica en el código de cada versión la clase, el método, el bucle y la condición. Relaciona esa estructura con el trabajo de cada versión. Fuente: enunciado de la Actividad 1 (RA1), p.3. |
 | Actividad 1 a y b | 1.6 | Dos compilaciones, tamaños en bytes y recuentos de líneas no vacías. |
 | Actividad 1 c y d | 1.6 | Dos desensamblados y veinte mediciones. Dos medias y la unidad antes de ordenar. |
 | Actividad 1 e | 1.6 | Relaciona las cuatro mediciones con los recorridos reales. Limita la conclusión a los datos. |
@@ -138,7 +121,4 @@ Redactar el resumen y los apartados 1.1 a 1.7 en `ED/NF1 - Desarrollo de softwar
 
 ## Pendiente
 
-- Escribir `BusquedaCompleta.java` y `BusquedaFinal.java` según 1.6 y ejecutarlas. Medir bytes, líneas, opcodes y nanosegundos. Registrar el JDK (21.0.13.1 en esta máquina).
-- Decidir con la medición si tres registros bastan o si 1.6 añade una entrada mayor. La Actividad 1 pide los dos programas con la misma salida, no el tamaño.
-- Medir el efecto del arranque: cada `java` abre una JVM nueva, el calentamiento no se acumula entre ejecuciones. Confirmar qué pie lleva el gráfico.
 - Generar `build/ED.definitions.json` y comprobar que las anclas de este RA no chocan con las de RA2 a RA6.
