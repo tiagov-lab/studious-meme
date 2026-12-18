@@ -1,5 +1,5 @@
 class Medidas {
-    static int segundoDeInicio(int posicion, int duracion) {
+    static int segundoDeInicio(int posicion, int duracion) { // segundos
         if (posicion < 0 || posicion > duracion) {
             throw new IllegalArgumentException();
         }
