@@ -83,6 +83,8 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Un nombre propio solo aparece como valor de un conjunto de datos de ejemplo cuando el tema es la estructura de los datos: las tablas de BD o los documentos XML de LMSGI. En ED y DASP, el texto trata de clientes y usuarios. Usa el rol («el cliente», «el usuario») y un código para distinguirlos, como `P1` y `P2`.
 - Titula cada apartado con el concepto o la operación que explica. No uses el nombre del caso ni de sus datos en los títulos.
 - Antes de cada ejemplo de código, indica qué dato busca o calcula y con qué entrada.
+- Elige ejemplos que el sistema del caso haría de verdad. No inventes un recorrido o una búsqueda para un dato que el sistema guarda y consulta directamente.
+- Para comparar paradigmas o generaciones de lenguajes, resuelve el mismo problema en cada uno y muestra un bloque por alternativa.
 - Muestra cada algoritmo de ejemplo en un solo tema. En los demás temas, enlázalo o usa el ejemplo más sencillo que muestre la regla. Prefiere los ejemplos del material del curso, como «el mayor de dos valores» para un diagrama de flujo.
 - Si una frase indica un cambio en un código o en un script, muestra la línea nueva en un bloque.
 - Evita las referencias temporales sin término, como «al final». Indica qué hecho marca el momento.
@@ -187,7 +189,7 @@ GROUP BY cliente;
 - En una figura que reproduce código, conserva la sangría y el aspecto de un bloque de código.
 - Añade un pie breve a cada diagrama. En el PDF usa la muestra B. Centra el pie bajo la figura en letra con remates de 8 pt. Escribe «Figura n.» en negrita y el resto en redonda. Mantén la figura y su pie en la misma página. Comprueba el tamaño real en el PDF.
 - Tras añadir o mover una figura, revisa la numeración y las referencias en el texto. Comprueba que ninguna etiqueta toque una línea o un borde.
-- Si la figura usa formas distintas, como cuadros, cilindros o rombos, explica en el pie qué representa cada forma la primera vez que aparece la notación. Después, usa el pie para interpretar el resultado: «El cliente 9 no tiene pedidos y queda fuera del resultado».
+- Si la figura usa formas o signos distintos, como cuadros, cilindros, rombos o los signos de visibilidad de UML, añade una clave visual dentro de la figura: cada símbolo junto a su significado, en un recuadro gris fino. No describas las formas en el pie. Usa el pie para interpretar el resultado: «El cliente 9 no tiene pedidos y queda fuera del resultado».
 - No añadas a una figura etiquetas que repiten el texto cercano, como el número de fases de un proceso.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
 
