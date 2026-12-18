@@ -41,6 +41,7 @@ Conserva cada elemento que ayude a comprender el tema o a localizar información
 - Cada carpeta de RA tiene un archivo de resumen con el nombre `RA<n> - <nombre>.md`.
 - En `DASP` y `LMSGI` hay un solo archivo por RA. No crees archivos por tema.
 - No cambies el nombre ni la ubicación de los archivos. Usa nombres nuevos cortos para respetar el límite de longitud de las rutas en Windows.
+- Guarda el código completo de los ejemplos en `<MÓDULO>/codigo/RA<n>/`. Cada clase debe compilar y dar la salida que citan los apuntes. La nota `0.1` del NF enlaza la carpeta en GitHub.
 
 ## Idioma
 
@@ -104,6 +105,14 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - No reproduzcas el planteamiento, los casos ni los encabezados de las prácticas evaluables. Explica la técnica con otro escenario y otra redacción.
 - Limita el código a los lenguajes del temario. Si el curso solo menciona otro lenguaje, como Cypher, describe la operación sin código.
 - Enlaza la web oficial de cada herramienta o gestor en su primera mención.
+- No remitas a otro apartado con un número entre paréntesis, como «(1.4)» o «(RA3)». Enlaza el término a su definición. Si el apartado aún no existe, elimina la referencia.
+- Usa en los ejemplos las reglas que el caso ya define, como el 95 % de episodio terminado. Calcula un dato que el sistema muestra al usuario. No inventes criterios sin uso real, como sumar las sesiones de más de 10 minutos.
+- Llama a cada límite por lo que mide («1140 s, el 95 % de la duración»). No uses términos vagos como «umbral» sin definirlos.
+- Modela cada clase con los atributos que tendría en el sistema real, como el título de un contenido. Indica la unidad de cada cantidad en el nombre o en un comentario: `duracionSegundos`.
+- Al explicar las estructuras de un algoritmo, marca en el pseudocódigo cuál es cada una con un comentario: secuencia, selección o repetición.
+- Elimina las frases y los pies que recorren un resultado evidente, como «con a = 8 y b = 12 escribe 12», y los datos laterales que la regla no necesita.
+- Divide una serie de órdenes en un bloque por paso. Explica cada paso antes de su bloque. Mantén cada línea dentro del ancho del bloque.
+- Comprueba los menús, los mensajes y las versiones de BlueJ y Eclipse en el equipo `duni01` (Windows, `ssh duni01`). Las etiquetas de BlueJ están en `lib/english/labels`. Las de Eclipse están en el `plugin.properties` de cada complemento de `~/.p2/pool/plugins`.
 - Si una comprobación se puede resolver con documentación accesible, resuélvela antes de entregar. Deja una línea `TODO:` solo para lo que exige una decisión del usuario.
 
 ## Formato de los apuntes
@@ -175,6 +184,8 @@ GROUP BY cliente;
 
 - En `ED`, dibuja todas las figuras con draw.io, también los diagramas UML. Sigue las reglas de archivos y exportación de BD.
 - Para comparar códigos de varios lenguajes, colócalos en columnas dentro de una figura de draw.io con el aspecto de un bloque de código.
+- Coloca todas las columnas en una sola fila. No partas la comparación en una cuadrícula.
+- Dibuja como árbol una clasificación con varios niveles, como las familias de paradigmas. Dibuja como diagrama un ciclo o un proceso que el texto escribe con flechas («lista → iteración → incremento»).
 - Si el lector necesita reconocer una notación, muestra un ejemplo gráfico con los símbolos correctos. Explica cómo se interpreta cada símbolo en ese caso. Evita sustituir la figura por instrucciones de dibujo.
 - En BD, para mostrar las tablas que intervienen en una consulta, usa el esquema del RA3 de NF2 como modelo. Muestra las columnas y marca las claves. Une las filas correspondientes con la notación de pata de gallo. Para el modelo conceptual, conserva la notación E/R de NF1.
 - En los diagramas E/R de BD, usa la opción B de la figura 11. Usa Nimbus Sans de unos 9 pt. Centra el nombre de cada entidad en negrita sobre fondo gris claro (`#EEEEEE`). Traza líneas de 0,6 pt. Alinea cada identificador con el centro de su entidad. Para una relación binaria sencilla, centra el diagrama y usa cerca del 56 % del ancho del texto.
@@ -199,6 +210,7 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
 
 - Consulta los requisitos y los comandos de instalación y uso en el apartado «Generar los PDFs» de `README.md`.
 - El punto de entrada es `tools/build.py [MODULE ...]`.
+- El PDF subraya los enlaces externos para que se vean sin color. Los enlaces internos a definiciones no se subrayan.
 - Git ignora `build/` y `dist/`.
 - Usa un estilo académico sencillo. Aplica el estilo predeterminado de Typst con texto en tipografía con remates y sin color.
 - Escribe los apuntes en Markdown sencillo. Usa solo elementos que Pandoc pueda convertir.
