@@ -2,29 +2,49 @@
 #let groups = (
   // chapter groups
 )
+#let entries = (
+  // contents entries
+)
 #context {
+  let heads = query(heading).filter(h => h.outlined and h.level <= 2)
+  let ras = range(heads.len()).filter(i => heads.at(i).level == 1)
   let chapter = 0
   let previous = none
   set par(spacing: 0.26em)
-  for h in query(heading) {
-    if not h.outlined or h.level > 2 { continue }
-    let loc = h.location()
-    let is-ra = h.level == 1
-    if is-ra {
-      let (group, intro) = groups.at(chapter)
+  let row(body, indent, sticky, number, loc: none) = block(
+    inset: (left: indent), spacing: 6.5pt, width: 100%, breakable: false, sticky: sticky,
+    if loc == none { text(fill: luma(110), [#body #box(width: 1fr, repeat[.]) #number]) }
+    else { link(loc.position(), [#body #box(width: 1fr, repeat[.]) #number]) })
+  for (group, intro, pending) in entries {
+    if pending == none {
+      let first = ras.at(chapter)
+      let last = if chapter + 1 < ras.len() { ras.at(chapter + 1) } else { heads.len() }
       chapter += 1
+      let skip = false
       if group != previous {
-        block(above: 0.85em, sticky: true, link(loc.position(), strong(group)))
+        block(above: 0.85em, sticky: true, link(heads.at(first).location().position(), strong(group)))
         previous = group
-        if intro { continue }
+        skip = intro
+      }
+      for (k, h) in heads.slice(first, last).enumerate() {
+        if k == 0 and skip { continue }
+        let loc = h.location()
+        row(h.body, if h.level == 1 { 1em } else { 2.2em }, h.level == 1,
+          counter(page).at(loc).first(), loc: loc)
+      }
+    } else {
+      let (title, topics) = pending
+      if group != previous {
+        block(above: 0.85em, sticky: true, text(fill: luma(110), strong(group)))
+        previous = group
+      }
+      row(title, 1em, true, [pendiente])
+      for t in topics {
+        block(inset: (left: 2.2em), spacing: 4.5pt, text(size: 0.92em, fill: luma(110), t))
       }
     }
-    let number = counter(page).at(loc).first()
-    block(inset: (left: if is-ra { 1em } else { 2.2em }), spacing: 6.5pt,
-      width: 100%, breakable: false, sticky: is-ra,
-      link(loc.position(), [#h.body #box(width: 1fr, repeat[.]) #number])
-    )
   }
+  assert.eq(chapter, ras.len())
   assert.eq(chapter, groups.len())
 }
 #pagebreak(weak: true)
@@ -53,6 +73,14 @@
 
 // Muestra I. Mantener el código en línea con el formato de la prosa.
 #let sql-token = regex("--.*|'(?:''|[^'])*'|\"[^\"]*\"|`[^`]*`|[A-Za-z_][A-Za-z_0-9]*")
+// Java: palabras reservadas y tipos primitivos en negrita; comentarios y literales sin cambios.
+#let java-token = regex("//.*|/\\*.*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[A-Za-z_][A-Za-z_0-9]*")
+#let java-keywords = (
+  "abstract boolean break byte case catch char class continue default do double else enum "
+  + "extends final finally float for if implements import instanceof int interface long new "
+  + "package private protected public record return short static super switch this throw "
+  + "throws try var void while true false null"
+).split(" ")
 #let sql-keywords = (
   "ADD ALTER AND AS AUTO_INCREMENT BY CASCADE CAST CHAR CHECK COLUMN CONSTRAINT "
   + "COALESCE COUNT CREATE DATABASE DATE DATETIME DECIMAL DEFAULT DELETE DESCRIBE DIV DROP "
@@ -77,6 +105,11 @@
         {
           if code.lang in ("sql", "sql-with-output") {
             show sql-token: token => if token.text in sql-keywords {
+              strong(token)
+            } else { token }
+            text(line)
+          } else if code.lang == "java" {
+            show java-token: token => if token.text in java-keywords {
               strong(token)
             } else { token }
             text(line)

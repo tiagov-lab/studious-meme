@@ -17,7 +17,7 @@ Marca un núcleo formativo (NF) cuando todos sus temas tengan apuntes.
 
 - [ ] [NF1. Desarrollo de software e IDE](<ED/NF1 - Desarrollo de software e IDE>) (Java)
 - [ ] [NF2. Pruebas, optimización y Git](<ED/NF2 - Pruebas, optimización y Git>)
-- [ ] [NF3. Diagramas UML](<ED/NF3 - Diagramas UML>) (Mermaid)
+- [ ] [NF3. Diagramas UML](<ED/NF3 - Diagramas UML>) (draw.io)
 
 ### Digitalización aplicada a los sectores productivos (DASP)
 
@@ -207,8 +207,7 @@ El PDF usa los SVG guardados junto a los apuntes. Solo necesitas draw.io Desktop
 - Noto Sans Mono en los estilos normal y negrita para los bloques de código. Si falta esta fuente, Typst usa DejaVu Sans Mono.
 - [`typst`](https://github.com/typst/typst/releases) (probado con 0.15.1).
 - [`pandoc`](https://github.com/jgm/pandoc/releases) 3.1.2 o superior, con el escritor de typst (probado con 3.14).
-- Node.js y [`mmdc`](https://github.com/mermaid-js/mermaid-cli) (mermaid-cli). Solo hace falta para los diagramas Mermaid. `mmdc` descarga su propio Chromium al instalarse.
-- Incluye `typst` y `pandoc` en el `PATH`. Si usas Mermaid, incluye también `mmdc`.
+- Incluye `typst` y `pandoc` en el `PATH`.
 
 ### Instalación en Linux x86_64 (sin sudo, en `~/.local/bin`)
 
@@ -218,9 +217,6 @@ mkdir -p ~/.local/bin
 # pandoc
 curl -sL -o pandoc.tgz https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
 tar xzf pandoc.tgz && cp pandoc-3.14/bin/pandoc ~/.local/bin/
-
-# mmdc (mermaid-cli)
-npm install -g --prefix ~/.local @mermaid-js/mermaid-cli
 
 # typst
 (
@@ -241,23 +237,32 @@ winget install --exact --id JohnMacFarlane.Pandoc
 winget install --exact --id OpenJS.NodeJS.LTS
 ```
 
-Cierra PowerShell y vuelve a abrirlo para cargar el `PATH` actualizado. Instala Mermaid CLI en la nueva ventana.
-
-```powershell
-npm.cmd install --global @mermaid-js/mermaid-cli
-$env:Path += ";$(npm.cmd config get prefix)"
-```
+Cierra PowerShell y vuelve a abrirlo para cargar el `PATH` actualizado.
 
 ### Portada y versión del PDF
 
 La portada 01 muestra el título del módulo en mayúsculas. Al pie aparecen la versión y la fecha del último cambio. La portada no lleva firma ni número de página.
 
-Antes de publicar una versión, actualiza las dos líneas de `VERSION`.
+Cada módulo empieza en `0.0.0`. La versión tiene tres números.
 
-- En la primera línea escribe el número sin la letra `v`. Por ejemplo, `0.1.3` corresponde a la etiqueta `v0.1.3`.
-- En la segunda línea escribe la fecha de publicación en formato `AAAA-MM-DD`.
+- El primero pasa a `1` solo cuando el responsable confirma que el módulo está completo. La versión pasa a `1.0.0`.
+- El segundo aumenta en uno con cada publicación oficial del módulo. El tercero vuelve a cero. Las versiones preliminares no cuentan como publicaciones oficiales.
+- El tercero cuenta los commits desde la última publicación o desde la confirmación de que el módulo está completo. Si aún no hay ninguna de las dos, cuenta desde el primer commit del módulo.
 
-El generador usa la fecha del último commit que modificó el módulo, el directorio `tools/` o el archivo `VERSION`. Si no puede consultar Git, usa la fecha de la segunda línea. Los cambios sin commit no actualizan la fecha.
+Cada commit cuenta una vez si cambia la carpeta del módulo o un archivo propio en `tools/`, como `tools/BD.index.json`. Los cambios del generador común no afectan a la versión. El generador usa `git rev-list --count` para contar los commits. La portada muestra la fecha que Git guardó para el último commit contado (`%cs`). La hora del equipo y las etiquetas de Git no cambian el resultado.
+
+Con el mismo historial completo y el mismo archivo `VERSION`, cada compilación produce el mismo número y la misma fecha. Si el tercer número es cero, muestra la fecha del evento registrado. Los cambios locales añaden «borrador» sin aumentar el contador.
+
+El archivo `VERSION` registra los eventos en orden cronológico. Para registrar una publicación, guarda primero los cambios del módulo en Git. Obtén el identificador completo con `git rev-parse HEAD`. Añade una línea a `VERSION` con estos campos separados por espacios.
+
+- Código del módulo.
+- `release` para una publicación oficial o `complete` para la primera publicación completa. Usa un solo evento por publicación.
+- Identificador del commit que contiene los apuntes.
+- Fecha de publicación en formato `AAAA-MM-DD`.
+
+Guarda el cambio de `VERSION` en un commit separado y genera el PDF. La primera publicación oficial de BD corresponde a la etiqueta histórica `v0.1.3` y cuenta como `0.1.0` en este sistema.
+
+Sin Git o con un clon superficial, la portada muestra la última versión registrada con la marca «sin historial». Si el módulo aún no tiene publicaciones, muestra `0.0.0` y «Fecha desconocida». Usa el historial completo para publicar.
 
 ### Uso en Linux
 

@@ -1,0 +1,79 @@
+<mxfile host="Electron">
+  <diagram name="filtro">
+    <mxGraphModel page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" value="" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="0" y="0" width="702" height="1" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" value="Filtro en ON" style="html=0;shape=rectangle;fillColor=#EEEEEE;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="8" y="0" width="686" height="30" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" value="Cliente" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="8" y="33" width="161" height="29" />
+        </mxCell>
+        <mxCell id="5" parent="1" vertex="1" value="Tras el LEFT JOIN" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="224" y="33" width="246" height="29" />
+        </mxCell>
+        <mxCell id="6" parent="1" vertex="1" value="Tras el recuento" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="525" y="33" width="169" height="29" />
+        </mxCell>
+        <mxCell id="7" parent="1" vertex="1" value="Eva" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="8" y="65" width="161" height="42" />
+        </mxCell>
+        <mxCell id="8" parent="1" vertex="1" value="idPedido y entrega nulos" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="224" y="65" width="246" height="42" />
+        </mxCell>
+        <mxCell id="9" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="169" y="86" />
+            <mxPoint as="targetPoint" x="224" y="86" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="470" y="86" />
+            <mxPoint as="targetPoint" x="525" y="86" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" parent="1" vertex="1" value="Eva   ·   0 entregas" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="525" y="65" width="169" height="42" />
+        </mxCell>
+        <mxCell id="12" parent="1" vertex="1" value="Filtro en WHERE" style="html=0;shape=rectangle;fillColor=#EEEEEE;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="8" y="128" width="686" height="30" />
+        </mxCell>
+        <mxCell id="13" parent="1" vertex="1" value="Cliente" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="8" y="161" width="161" height="29" />
+        </mxCell>
+        <mxCell id="14" parent="1" vertex="1" value="Tras el LEFT JOIN" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="224" y="161" width="246" height="29" />
+        </mxCell>
+        <mxCell id="15" parent="1" vertex="1" value="Tras el filtro" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=16;fontStyle=1;fontColor=#202020;">
+          <mxGeometry as="geometry" x="525" y="161" width="169" height="29" />
+        </mxCell>
+        <mxCell id="16" parent="1" vertex="1" value="Eva" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="8" y="193" width="161" height="42" />
+        </mxCell>
+        <mxCell id="17" parent="1" vertex="1" value="idPedido y entrega nulos" style="html=0;shape=rectangle;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="224" y="193" width="246" height="42" />
+        </mxCell>
+        <mxCell id="18" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="169" y="214" />
+            <mxPoint as="targetPoint" x="224" y="214" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" edge="1" style="html=0;strokeColor=#444444;strokeWidth=1.1;endArrow=block;endSize=7;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="470" y="214" />
+            <mxPoint as="targetPoint" x="525" y="214" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" vertex="1" value="Se elimina la fila" style="html=0;shape=rectangle;fillColor=none;strokeColor=none;strokeWidth=0.9;align=center;verticalAlign=middle;spacing=0;fontFamily=Nimbus Sans;fontSize=15;fontStyle=0;fontColor=#202020;">
+          <mxGeometry as="geometry" x="525" y="193" width="169" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

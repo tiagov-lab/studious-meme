@@ -193,6 +193,16 @@ def has_notes(chapter):
                for part in chapter for line in TODO.sub("", part).splitlines())
 
 
+def pending_titles(chapter):
+    """RA title and topic titles of a placeholder chapter, for the contents."""
+    titles = [(len(m.group(1)), m.group(2).strip()) for part in chapter
+              for m in map(HEADING.match, part.splitlines()) if m]
+    ra = next((t for level, t in titles if level == 1), "")
+    # A topic kept in a folder (4.4 with 4.4.1...) sits one level deeper.
+    return ra, [t for level, t in titles
+                if level == 2 or (level == 3 and re.match(r"\d+\.\d+\.? ", t))]
+
+
 def module_entries(root):
     """The numbered 0.x notes introduce the shared case before the first NF."""
     groups = sorted((p for p in root.iterdir() if p.is_dir()),
@@ -209,6 +219,7 @@ def module_entries(root):
 def build_module(mod, use_mmdc, keep_todos=True):
     parts = []
     chapter_groups = []
+    entries = []
     index = NoteIndex()
     for group, ra in module_entries(ROOT / mod):
         files = ra_files(ra)
@@ -230,7 +241,10 @@ def build_module(mod, use_mmdc, keep_todos=True):
         if chapter and (not use_mmdc or has_notes(chapter)):
             is_intro = chapter[0].splitlines()[0:1] == [f"# {group}"]
             chapter_groups.append((group, is_intro))
+            entries.append((group, is_intro, None))
             parts.extend(chapter)
+        elif chapter:
+            entries.append((group, False, pending_titles(chapter)))
     index.validate()
     BUILD.mkdir(exist_ok=True)
     md = BUILD / f"{mod}.md"
@@ -246,6 +260,15 @@ def build_module(mod, use_mmdc, keep_todos=True):
             f"({json.dumps(name, ensure_ascii=False)}, {json.dumps(intro)})"
             for name, intro in chapter_groups
         )
+        listed = ", ".join(
+            "(" + ", ".join([json.dumps(name, ensure_ascii=False), json.dumps(intro),
+                             "none" if pending is None else
+                             "(" + json.dumps(pending[0], ensure_ascii=False) + ", ("
+                             + "".join(json.dumps(t, ensure_ascii=False) + ", " for t in pending[1])
+                             + "))"]) + ")"
+            for name, intro, pending in entries
+        )
+        template = template.replace("// contents entries", listed + ",")
         if not chapter_groups:
             template = "Este módulo aún no tiene apuntes."
         (BUILD / f"{mod}.contents.typ").write_text(
@@ -271,17 +294,48 @@ def subject_index(mod, definitions):
 
 
 def cover_metadata(mod):
-    version, stamp = (ROOT / "VERSION").read_text(encoding="utf-8").splitlines()
-    if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
-        raise ValueError("Número de versión incorrecto en VERSION")
-    if (ROOT / ".git").exists() and shutil.which("git"):
-        result = subprocess.run(
-            ["git", "log", "-1", "--format=%cs", "--", mod, "tools", "VERSION"],
-            cwd=ROOT, capture_output=True, text=True,
-        )
-        if result.returncode == 0 and result.stdout.strip():
-            stamp = result.stdout.strip()
-    changed = date.fromisoformat(stamp)
+    """Count module commits since its last release or completion."""
+    major = minor = patch = 0
+    base = changed = None
+    for line in (ROOT / "VERSION").read_text(encoding="utf-8").splitlines():
+        module, event, commit, stamp = line.split()
+        if module not in MODULES or not re.fullmatch(r"[a-f0-9]{40}", commit):
+            raise ValueError(f"Registro incorrecto en VERSION: {line}")
+        if module != mod:
+            continue
+        if event == "release":
+            minor += 1
+        elif event == "complete" and not major:
+            major, minor = 1, 0
+        else:
+            raise ValueError(f"Evento incorrecto en VERSION: {line}")
+        base = commit
+        changed = date.fromisoformat(stamp)
+
+    def git(*args):
+        try:
+            return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f"No se puede comprobar el historial de {mod}") from error
+
+    suffix = " (sin historial)"
+    if ((ROOT / ".git").exists() and shutil.which("git")
+            and git("rev-parse", "--is-shallow-repository") == "false"):
+        if base and git("merge-base", base, "HEAD") != base:
+            raise ValueError(f"El commit de VERSION no pertenece al historial de {mod}")
+        paths = ["--", mod, f"tools/{mod}.*"]
+        revision = f"{base}..HEAD" if base else "HEAD"
+        patch = int(git("rev-list", "--count", revision, *paths))
+        if patch:
+            stamp = git("log", "-1", "--no-show-signature", "--no-notes", "--no-color",
+                        "--format=%cs", revision, *paths)
+            changed = date.fromisoformat(stamp)
+        dirty = git("status", "--porcelain", "--untracked-files=normal", *paths)
+        suffix = " (borrador)" if dirty else ""
+
+    version = f"{major}.{minor}.{patch}{suffix}"
+    if changed is None:
+        return version, "Fecha desconocida"
     months = ("enero febrero marzo abril mayo junio julio agosto septiembre "
               "octubre noviembre diciembre").split()
     return version, f"{changed.day} de {months[changed.month - 1]} de {changed.year}"
