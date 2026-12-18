@@ -7,7 +7,7 @@
         <mxCell id="2" parent="1" value="«abstract» ContenidoReproducible" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">
           <mxGeometry as="geometry" x="122" y="0" width="336" height="28" />
         </mxCell>
-        <mxCell id="3" parent="1" value="# alcanzaUmbral(long): boolean" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;">
+        <mxCell id="3" parent="1" value="# alcanza95(long): boolean" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;align=left;spacingLeft=7;">
           <mxGeometry as="geometry" x="122" y="28" width="336" height="24" />
         </mxCell>
         <mxCell id="4" parent="1" value="Episodio" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;fontStyle=1;">

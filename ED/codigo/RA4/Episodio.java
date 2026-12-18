@@ -7,7 +7,7 @@ public class Episodio extends ContenidoReproducible {
     }
 
     public boolean completo(long posicion) {
-        return alcanzaUmbral(posicion);
+        return alcanza95(posicion);
     }
 
     public String ofrecerAlTerminar() {

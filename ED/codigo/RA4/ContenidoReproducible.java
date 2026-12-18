@@ -7,7 +7,7 @@
 public abstract class ContenidoReproducible {
     private static int total;
     private final String titulo;
-    private final long duracion;
+    private final long duracion; // segundos
 
     /**
      * Crea un contenido y lo cuenta una vez.
@@ -42,7 +42,7 @@ public abstract class ContenidoReproducible {
      * @return true si {@code posicion * 100 >= duracion * 95}
      * @throws IllegalArgumentException si la posición queda fuera del intervalo
      */
-    protected final boolean alcanzaUmbral(long posicion) {
+    protected final boolean alcanza95(long posicion) {
         validar(posicion);
         return posicion * 100 >= duracion * 95;
     }

@@ -1,7 +1,7 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-class UmbralTest {
+class Limite95Test {
     private final Episodio episodio = new Episodio("T1E2", 1200, "T2E1");
     private final Pelicula pelicula = new Pelicula("Viaje", 6000);
 
