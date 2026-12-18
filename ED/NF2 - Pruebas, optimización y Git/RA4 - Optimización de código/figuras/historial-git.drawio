@@ -10,7 +10,7 @@
         <mxCell id="3" parent="1" value="fix-perfil" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;align=left;fontStyle=1;">
           <mxGeometry as="geometry" x="0" y="80" width="104" height="20" />
         </mxCell>
-        <mxCell id="4" parent="1" value="extraer-umbral" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;align=left;fontStyle=1;">
+        <mxCell id="4" parent="1" value="extraer-95" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;align=left;fontStyle=1;">
           <mxGeometry as="geometry" x="0" y="140" width="104" height="20" />
         </mxCell>
         <mxCell id="5" parent="1" value="mi-lista" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;align=left;fontStyle=1;">
@@ -121,7 +121,7 @@
         <mxCell id="31" parent="1" value="" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;ellipse;fillColor=#eeeeee;">
           <mxGeometry as="geometry" x="437" y="144" width="12" height="12" />
         </mxCell>
-        <mxCell id="32" parent="1" value="E3 alcanzaUmbral" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=13;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;">
+        <mxCell id="32" parent="1" value="E3 alcanza95" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=13;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;">
           <mxGeometry as="geometry" x="402" y="158" width="82" height="20" />
         </mxCell>
         <mxCell id="33" parent="1" value="" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;ellipse;fillColor=#eeeeee;">
