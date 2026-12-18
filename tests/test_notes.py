@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
 
-from tools.build import NoteIndex, ROOT, build_module, has_notes, pending_titles, render_figures
+from tools.build import NoteIndex, ROOT, build_module, has_notes, pending_titles, ra_files, render_figures
 
 
 class FigureTests(unittest.TestCase):
@@ -31,6 +31,18 @@ class FigureTests(unittest.TestCase):
 
 
 class ChapterContent(unittest.TestCase):
+    def test_folder_topic_is_at_the_same_level_as_its_siblings(self):
+        with TemporaryDirectory() as temp:
+            ra = Path(temp)
+            folder = ra / "4.4 - Control de versiones"
+            folder.mkdir()
+            topic = folder / (folder.name + ".md")
+            child = folder / "4.4.1 - Repositorios remotos.md"
+            sibling = ra / "4.3 - Git.md"
+            for path in (topic, child, sibling):
+                path.touch()
+            self.assertEqual(ra_files(ra), [(sibling, 1), (topic, 1), (child, 2)])
+
     def test_skip_placeholder_chapter_with_or_without_tasks(self):
         self.assertFalse(has_notes(["# RA1", "## Tema\n- [ ] TODO: Completar."]))
         self.assertFalse(has_notes(["# RA1\nTODO(tiago): Revisar."]))

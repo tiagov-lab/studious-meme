@@ -110,8 +110,16 @@ def ra_files(entry):
         (p for p in entry.rglob("*.md")),
         key=lambda p: (-1,) if is_overview(p) else num_key(p.stem),
     )
-    return [(p, 0 if is_overview(p) else len(p.relative_to(entry).parts))
-            for p in files]
+    def depth(path):
+        if is_overview(path):
+            return 0
+        # A folder's own note (e.g. 4.4) heads its subtopics (4.4.1, ...).
+        level = len(path.relative_to(entry).parts)
+        if level > 1 and path.stem == path.parent.name:
+            return level - 1
+        return level
+
+    return [(p, depth(p)) for p in files]
 
 
 DEFINITION = re.compile(r'<a id="(def-[a-z0-9-]+)"></a>\*\*([^*]+)\*\*')
