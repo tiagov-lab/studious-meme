@@ -62,7 +62,7 @@ Each check has an ID. Report the ID, the file and line, and a one-line fix.
 - **A7** The Markdown uses only elements Pandoc converts: headings, bullets, tables, fenced code, links, bold, `<details>`.
 - **A8** Doubtful text and unverified answers keep a `TODO:` line.
 - **A10** The text does not mention the course, its capsules, its material or its assignments (`el curso`, `la cápsula`, `el material`, `la práctica`). It has no `Ampliación` label.
-- **A11** No characters: no personal names in cases, examples, code strings or headings. Data uses codes such as `P1`.
+- **A11** No characters who act in a story. A personal name appears only as a value of the presented sample data (BD customers). ED profiles are `P1` and `P2`. Headings and code strings have no personal names.
 - **A12** Headings name the concept or operation, never the case.
 - **A13** A worked algorithm appears in one topic only. Another topic links to it or uses a simpler example.
 - **A9** The path follows `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`. Report a path over 200 characters.

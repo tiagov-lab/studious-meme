@@ -79,7 +79,7 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Define el concepto en términos generales. Separa la regla de los nombres y los valores del caso. En una tabla de tipos, distingue el significado de cada tipo del ejemplo de valor.
 - Define cada concepto por lo que es. No presentes como parte de la definición una capacidad opcional, como repartir los datos entre muchos servidores.
 - Escribe las definiciones y las explicaciones generales sin los datos del caso. Reserva los registros, los clientes y los valores concretos para los ejemplos. En un tema de teoría, un ejemplo basta para cada regla.
-- No uses personajes en los casos ni en los ejemplos. Escribe «el usuario», «el perfil» o «el cliente». Identifica los datos con códigos, como `P1` y `P2`.
+- No uses personajes que actúan en una historia, como «Ana pausa un episodio». El sujeto de cada ejemplo es el sistema, la organización o un rol: «la tienda», «el usuario». Un nombre propio solo aparece como valor de los datos de ejemplo ya presentados, como el cliente Ana de la tabla Clientes en BD. En ED, los perfiles se identifican con `P1` y `P2`.
 - Titula cada apartado con el concepto o la operación que explica. No uses el nombre del caso ni de sus datos en los títulos.
 - Antes de cada ejemplo de código, indica qué dato busca o calcula y con qué entrada.
 - Muestra cada algoritmo de ejemplo en un solo tema. En los demás temas, enlázalo o usa el ejemplo más sencillo que muestre la regla. Prefiere los ejemplos del material del curso, como «el mayor de dos valores» para un diagrama de flujo.
