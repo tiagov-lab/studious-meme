@@ -294,17 +294,43 @@ def subject_index(mod, definitions):
 
 
 def cover_metadata(mod):
-    version, stamp = (ROOT / "VERSION").read_text(encoding="utf-8").splitlines()
-    if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
-        raise ValueError("Número de versión incorrecto en VERSION")
-    if (ROOT / ".git").exists() and shutil.which("git"):
-        result = subprocess.run(
-            ["git", "log", "-1", "--format=%cs", "--", mod, "tools", "VERSION"],
-            cwd=ROOT, capture_output=True, text=True,
-        )
-        if result.returncode == 0 and result.stdout.strip():
-            stamp = result.stdout.strip()
-    changed = date.fromisoformat(stamp)
+    """Count module commits since its last release or completion."""
+    major = minor = patch = 0
+    base = changed = None
+    for line in (ROOT / "VERSION").read_text(encoding="utf-8").splitlines():
+        module, event, commit, stamp = line.split()
+        if module not in MODULES or not re.fullmatch(r"[a-f0-9]{40}", commit):
+            raise ValueError(f"Registro incorrecto en VERSION: {line}")
+        if module != mod:
+            continue
+        if event == "release":
+            minor += 1
+        elif event == "complete" and not major:
+            major, minor = 1, 0
+        else:
+            raise ValueError(f"Evento incorrecto en VERSION: {line}")
+        base = commit
+        changed = date.fromisoformat(stamp)
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+    suffix = " (sin historial)"
+    if ((ROOT / ".git").exists() and shutil.which("git")
+            and git("rev-parse", "--is-shallow-repository") == "false"):
+        if base and git("merge-base", base, "HEAD") != base:
+            raise ValueError(f"El commit de VERSION no pertenece al historial de {mod}")
+        paths = ["--", mod, f"tools/{mod}.*"]
+        history = git("log", "--format=%cs", f"{base}..HEAD" if base else "HEAD", *paths)
+        dates = history.splitlines()
+        patch = len(dates)
+        if dates:
+            changed = date.fromisoformat(dates[0])
+        suffix = " (borrador)" if git("status", "--porcelain", *paths) else ""
+
+    version = f"{major}.{minor}.{patch}{suffix}"
+    if changed is None:
+        return version, "Fecha desconocida"
     months = ("enero febrero marzo abril mayo junio julio agosto septiembre "
               "octubre noviembre diciembre").split()
     return version, f"{changed.day} de {months[changed.month - 1]} de {changed.year}"

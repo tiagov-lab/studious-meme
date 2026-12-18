@@ -243,12 +243,24 @@ Cierra PowerShell y vuelve a abrirlo para cargar el `PATH` actualizado.
 
 La portada 01 muestra el título del módulo en mayúsculas. Al pie aparecen la versión y la fecha del último cambio. La portada no lleva firma ni número de página.
 
-Antes de publicar una versión, actualiza las dos líneas de `VERSION`.
+Cada módulo empieza en `0.0.0`. La versión tiene tres números.
 
-- En la primera línea escribe el número sin la letra `v`. Por ejemplo, `0.1.3` corresponde a la etiqueta `v0.1.3`.
-- En la segunda línea escribe la fecha de publicación en formato `AAAA-MM-DD`.
+- El primero pasa a `1` solo cuando el responsable confirma que el módulo está completo. La versión pasa a `1.0.0`.
+- El segundo aumenta en uno con cada publicación oficial del módulo. El tercero vuelve a cero. Las versiones preliminares no cuentan como publicaciones oficiales.
+- El tercero cuenta los commits desde la última publicación o desde la confirmación de que el módulo está completo. Si aún no hay ninguna de las dos, cuenta desde el primer commit del módulo.
 
-El generador usa la fecha del último commit que modificó el módulo, el directorio `tools/` o el archivo `VERSION`. Si no puede consultar Git, usa la fecha de la segunda línea. Los cambios sin commit no actualizan la fecha.
+Cada commit cuenta una vez si cambia la carpeta del módulo o un archivo propio en `tools/`, como `tools/BD.index.json`. Los cambios del generador común no afectan a la versión. La portada muestra la fecha del último commit contado. Si el tercer número es cero, muestra la fecha del evento registrado. Los cambios locales añaden «borrador» sin aumentar el contador.
+
+El archivo `VERSION` registra los eventos en orden cronológico. Para registrar una publicación, guarda primero los cambios del módulo en Git. Obtén el identificador completo con `git rev-parse HEAD`. Añade una línea a `VERSION` con estos campos separados por espacios.
+
+- Código del módulo.
+- `release` para una publicación oficial o `complete` para la primera publicación completa. Usa un solo evento por publicación.
+- Identificador del commit que contiene los apuntes.
+- Fecha de publicación en formato `AAAA-MM-DD`.
+
+Guarda el cambio de `VERSION` en un commit separado y genera el PDF. La primera publicación oficial de BD corresponde a la etiqueta histórica `v0.1.3` y cuenta como `0.1.0` en este sistema.
+
+Sin Git o con un clon superficial, la portada muestra la última versión registrada con la marca «sin historial». Si el módulo aún no tiene publicaciones, muestra `0.0.0` y «Fecha desconocida». Usa el historial completo para publicar.
 
 ### Uso en Linux
 
