@@ -73,6 +73,14 @@
 
 // Muestra I. Mantener el código en línea con el formato de la prosa.
 #let sql-token = regex("--.*|'(?:''|[^'])*'|\"[^\"]*\"|`[^`]*`|[A-Za-z_][A-Za-z_0-9]*")
+// Java: palabras reservadas y tipos primitivos en negrita; comentarios y literales sin cambios.
+#let java-token = regex("//.*|/\\*.*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[A-Za-z_][A-Za-z_0-9]*")
+#let java-keywords = (
+  "abstract boolean break byte case catch char class continue default do double else enum "
+  + "extends final finally float for if implements import instanceof int interface long new "
+  + "package private protected public record return short static super switch this throw "
+  + "throws try var void while true false null"
+).split(" ")
 #let sql-keywords = (
   "ADD ALTER AND AS AUTO_INCREMENT BY CASCADE CAST CHAR CHECK COLUMN CONSTRAINT "
   + "COALESCE COUNT CREATE DATABASE DATE DATETIME DECIMAL DEFAULT DELETE DESCRIBE DIV DROP "
@@ -97,6 +105,11 @@
         {
           if code.lang in ("sql", "sql-with-output") {
             show sql-token: token => if token.text in sql-keywords {
+              strong(token)
+            } else { token }
+            text(line)
+          } else if code.lang == "java" {
+            show java-token: token => if token.text in java-keywords {
               strong(token)
             } else { token }
             text(line)
