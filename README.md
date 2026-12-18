@@ -17,7 +17,7 @@ Marca un núcleo formativo (NF) cuando todos sus temas tengan apuntes.
 
 - [ ] [NF1. Desarrollo de software e IDE](<ED/NF1 - Desarrollo de software e IDE>) (Java)
 - [ ] [NF2. Pruebas, optimización y Git](<ED/NF2 - Pruebas, optimización y Git>)
-- [ ] [NF3. Diagramas UML](<ED/NF3 - Diagramas UML>) (draw.io)
+- [x] [NF3. Diagramas UML](<ED/NF3 - Diagramas UML>) (draw.io)
 
 ### Digitalización aplicada a los sectores productivos (DASP)
 
