@@ -56,20 +56,20 @@ Marca una casilla cuando puedas hacer la tarea sin consultar los apuntes. **P** 
 - [ ] **Cubierto · C · pp. 45–46.** Aplicar Inline a la llamada privada. Las dos versiones devuelven 720 s en la posición 480 s y 0 s al terminar. Insertar el cuerpo de `alcanza95` en ambas subclases duplicaría la regla.
 - [ ] **Cubierto · C · pp. 46–47.** Aplicar Convert Local Variable to Field. Al reiniciar el campo, la segunda llamada devuelve 300 s. Sin reinicio acumula 2100 s. Explicar por qué conviene la variable local.
 - [ ] **Cubierto · P7 y C · pp. 47–51.** Distinguir Git de GitHub. Separar las tareas en ramas. Registrar cambios con mensajes que permitan reconstruir el historial. Explicar por qué publicar una rama conserva la versión estable.
-- [ ] **Cubierto · P7 y C · pp. 51–56.** Revisar las diferencias en una solicitud de incorporación. Resolver un conflicto con la intención de los dos cambios. Probar el resultado y dejar fuera la tarea pendiente. La figura 20 muestra el historial.
+- [ ] **Cubierto · P7 y C · pp. 51–56.** Revisar las diferencias en una solicitud de incorporación. Resolver un conflicto con la intención de los dos cambios. Probar el resultado y dejar fuera la tarea pendiente. La figura 21 muestra el historial.
 - [ ] **Cubierto · C · pp. 53–54.** Elegir nombres que indiquen la función o la unidad. Distinguir `//` de `/* … */` y de `/** … */`. Identificar al autor con `@author`. Distinguir la primera versión con `@since` de la versión documentada con `@version`. Documentar el método con `@param` y `@return`. Generar y comprobar el HTML de Javadoc.
 
 ## RA5 · Diagramas de clases
 
 - [ ] **Cubierto · P8 y C · pp. 57–62.** Obtener las clases de una descripción. Asignar atributos y operaciones con su visibilidad. Distinguir una clase concreta de una abstracta y de una interfaz.
 - [ ] **Cubierto · P8 y C · pp. 60–62.** Elegir entre asociación simple y relación de parte y todo. Justificar la agregación o la composición según el ciclo de vida. Reconocer herencia y realización por sus símbolos.
-- [ ] **Cubierto · P8 · pp. 61–62.** Leer las multiplicidades en ambos sentidos. Justificar una relación de muchos a muchos y dos vínculos con roles distintos entre las mismas clases. La figura 29 muestra ambos casos.
+- [ ] **Cubierto · P8 · pp. 61–62.** Leer las multiplicidades en ambos sentidos. Justificar una relación de muchos a muchos y dos vínculos con roles distintos entre las mismas clases. La figura 30 muestra ambos casos.
 - [ ] **Cubierto · P9 y C · pp. 58–60.** Proteger un saldo privado mediante operaciones públicas. Rechazar importes inválidos sin cambiar el saldo. Comprobar también el importe exacto disponible.
 
 ## RA6 · Diagramas de comportamiento
 
 - [ ] **Cubierto · C · pp. 65–70.** Elegir el diagrama según el dato buscado. Distinguir el objetivo del actor de los mensajes entre objetos. Diferenciar el flujo de actividades de los cambios de estado. Interpretar las claves de cada figura.
-- [ ] **Cubierto · P10 y C · pp. 67–68.** Dibujar al actor y los componentes hasta el acceso a datos. Ordenar las llamadas y los retornos hasta la respuesta visible. Trazar las líneas de vida y las barras de activación. La figura 33 muestra la espera durante una llamada.
+- [ ] **Cubierto · P10 y C · pp. 67–68.** Dibujar al actor y los componentes hasta el acceso a datos. Ordenar las llamadas y los retornos hasta la respuesta visible. Trazar las líneas de vida y las barras de activación. La figura 34 muestra la espera durante una llamada.
 
 # Comprobación de la versión 0.0.265
 
