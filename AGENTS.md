@@ -211,6 +211,14 @@ El script genera un PDF por módulo a partir de los apuntes (`BD`, `ED`, `DASP` 
 - Centra la versión a 249 mm del borde superior y la fecha a 259 mm. Usa letra de 15 pt en ambas líneas. Escribe el mes en español.
 - Omite la firma y el número de página. Consulta «Portada y versión del PDF» en `README.md` antes de publicar.
 
+### Versiones de los módulos
+
+- Calcula la versión de cada módulo por separado con el historial completo de Git. Cada módulo empieza en `0.0.0`.
+- El generador aumenta el tercer número por cada commit del módulo. No edites `VERSION` para registrar correcciones ni compilaciones.
+- Registra una publicación oficial con `release` en `VERSION`. El segundo número aumenta en uno y el tercero vuelve a cero. Excluye las versiones preliminares.
+- Registra `complete` solo cuando el usuario confirme que el módulo está completo. Este evento cambia la versión a `1.0.0`. No deduzcas que el módulo está completo por la ausencia de tareas pendientes.
+- Sigue el procedimiento de «Portada y versión del PDF» en `README.md`. Comprueba el número y la fecha antes de publicar.
+
 ### Bloques de código del PDF (muestra I)
 
 - Aplica el formato de `tools/contents.typ` a los bloques de código. Conserva el formato del código en línea.

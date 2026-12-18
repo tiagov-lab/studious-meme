@@ -249,7 +249,9 @@ Cada módulo empieza en `0.0.0`. La versión tiene tres números.
 - El segundo aumenta en uno con cada publicación oficial del módulo. El tercero vuelve a cero. Las versiones preliminares no cuentan como publicaciones oficiales.
 - El tercero cuenta los commits desde la última publicación o desde la confirmación de que el módulo está completo. Si aún no hay ninguna de las dos, cuenta desde el primer commit del módulo.
 
-Cada commit cuenta una vez si cambia la carpeta del módulo o un archivo propio en `tools/`, como `tools/BD.index.json`. Los cambios del generador común no afectan a la versión. La portada muestra la fecha del último commit contado. Si el tercer número es cero, muestra la fecha del evento registrado. Los cambios locales añaden «borrador» sin aumentar el contador.
+Cada commit cuenta una vez si cambia la carpeta del módulo o un archivo propio en `tools/`, como `tools/BD.index.json`. Los cambios del generador común no afectan a la versión. El generador usa `git rev-list --count` para contar los commits. La portada muestra la fecha que Git guardó para el último commit contado (`%cs`). La hora del equipo y las etiquetas de Git no cambian el resultado.
+
+Con el mismo historial completo y el mismo archivo `VERSION`, cada compilación produce el mismo número y la misma fecha. Si el tercer número es cero, muestra la fecha del evento registrado. Los cambios locales añaden «borrador» sin aumentar el contador.
 
 El archivo `VERSION` registra los eventos en orden cronológico. Para registrar una publicación, guarda primero los cambios del módulo en Git. Obtén el identificador completo con `git rev-parse HEAD`. Añade una línea a `VERSION` con estos campos separados por espacios.
 

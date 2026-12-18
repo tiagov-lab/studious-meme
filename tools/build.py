@@ -313,7 +313,10 @@ def cover_metadata(mod):
         changed = date.fromisoformat(stamp)
 
     def git(*args):
-        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+        try:
+            return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f"No se puede comprobar el historial de {mod}") from error
 
     suffix = " (sin historial)"
     if ((ROOT / ".git").exists() and shutil.which("git")
@@ -321,12 +324,14 @@ def cover_metadata(mod):
         if base and git("merge-base", base, "HEAD") != base:
             raise ValueError(f"El commit de VERSION no pertenece al historial de {mod}")
         paths = ["--", mod, f"tools/{mod}.*"]
-        history = git("log", "--format=%cs", f"{base}..HEAD" if base else "HEAD", *paths)
-        dates = history.splitlines()
-        patch = len(dates)
-        if dates:
-            changed = date.fromisoformat(dates[0])
-        suffix = " (borrador)" if git("status", "--porcelain", *paths) else ""
+        revision = f"{base}..HEAD" if base else "HEAD"
+        patch = int(git("rev-list", "--count", revision, *paths))
+        if patch:
+            stamp = git("log", "-1", "--no-show-signature", "--no-notes", "--no-color",
+                        "--format=%cs", revision, *paths)
+            changed = date.fromisoformat(stamp)
+        dirty = git("status", "--porcelain", "--untracked-files=normal", *paths)
+        suffix = " (borrador)" if dirty else ""
 
     version = f"{major}.{minor}.{patch}{suffix}"
     if changed is None:

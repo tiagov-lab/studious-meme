@@ -1,3 +1,4 @@
+import os
 import subprocess
 import tempfile
 import unittest
@@ -69,3 +70,19 @@ class CoverTests(unittest.TestCase):
         with patch("tools.build.shutil.which", return_value=None):
             self.assertEqual(cover_metadata("BD"), ("0.1.0 (sin historial)", "17 de diciembre de 2026"))
             self.assertEqual(cover_metadata("ED")[0], "0.0.0 (sin historial)")
+
+    def test_repeatable_cover(self):
+        with patch.dict(os.environ, {"TZ": "Pacific/Kiritimati",
+                                     "GIT_COMMITTER_DATE": "2026-01-01T00:01:00+14:00"}):
+            self.commit("ED/c.md")
+            expected = ("0.0.2", "1 de enero de 2026")
+            self.assertEqual(cover_metadata("ED"), expected)
+        self.git("config", "log.showSignature", "true")
+        self.git("config", "status.showUntrackedFiles", "no")
+        self.git("tag", "v1.0.0")
+        with patch.dict(os.environ, {"TZ": "America/Los_Angeles"}):
+            self.assertEqual(cover_metadata("ED"), expected)
+            self.commit("BD/c.md")
+            self.assertEqual(cover_metadata("ED"), expected)
+            (self.root / "ED/new.md").touch()
+            self.assertEqual(cover_metadata("ED")[0], "0.0.2 (borrador)")
