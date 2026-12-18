@@ -1,0 +1,25 @@
+<mxfile host="Electron">
+  <diagram name="ED">
+    <mxGraphModel page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+<mxCell id="3" parent="1" value="Árbol de&#10;trabajo" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;"><mxGeometry as="geometry" x="0" y="50" width="118" height="48" /></mxCell>
+<mxCell id="4" parent="1" value="Área de&#10;preparación" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;"><mxGeometry as="geometry" x="194" y="50" width="118" height="48" /></mxCell>
+<mxCell id="5" parent="1" value="Historial&#10;local" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;"><mxGeometry as="geometry" x="388" y="50" width="118" height="48" /></mxCell>
+<mxCell id="6" parent="1" value="Repositorio&#10;remoto" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;fillColor=#eeeeee;"><mxGeometry as="geometry" x="582" y="50" width="118" height="48" /></mxCell>
+<mxCell id="7" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="118" y="74" /><mxPoint as="targetPoint" x="194" y="74" /></mxGeometry></mxCell>
+<mxCell id="8" parent="1" value="git add" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;fontFamily=Noto Sans Mono;fontSize=12;"><mxGeometry as="geometry" x="106.0" y="28" width="100" height="20" /></mxCell>
+<mxCell id="9" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="312" y="74" /><mxPoint as="targetPoint" x="388" y="74" /></mxGeometry></mxCell>
+<mxCell id="10" parent="1" value="git commit" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;fontFamily=Noto Sans Mono;fontSize=12;"><mxGeometry as="geometry" x="300.0" y="28" width="100" height="20" /></mxCell>
+<mxCell id="11" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="506" y="74" /><mxPoint as="targetPoint" x="582" y="74" /></mxGeometry></mxCell>
+<mxCell id="12" parent="1" value="git push" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;fontFamily=Noto Sans Mono;fontSize=12;"><mxGeometry as="geometry" x="494.0" y="28" width="100" height="20" /></mxCell>
+<mxCell id="13" parent="1" value="En este equipo" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;fontStyle=2;"><mxGeometry as="geometry" x="0" y="0" width="506" height="20" /></mxCell>
+<mxCell id="14" parent="1" edge="1" style="html=0;endArrow=none;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;strokeColor=#aaaaaa;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="0" y="22" /><mxPoint as="targetPoint" x="506" y="22" /></mxGeometry></mxCell>
+<mxCell id="15" parent="1" value="Servidor" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;fontStyle=2;"><mxGeometry as="geometry" x="582" y="0" width="118" height="20" /></mxCell>
+<mxCell id="16" parent="1" edge="1" style="html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#222222;strokeWidth=1;"><mxGeometry as="geometry" relative="1"><mxPoint as="sourcePoint" x="641.0" y="98" /><mxPoint as="targetPoint" x="59.0" y="98" /><Array as="points"><mxPoint x="641.0" y="130" /><mxPoint x="59.0" y="130" /></Array></mxGeometry></mxCell>
+<mxCell id="17" parent="1" value="git pull" vertex="1" style="html=0;fontFamily=Nimbus Sans;fontSize=14;strokeColor=#333333;strokeWidth=0.9;fontColor=#202020;fillColor=#ffffff;spacing=0;strokeColor=none;fillColor=none;fontFamily=Noto Sans Mono;fontSize=12;"><mxGeometry as="geometry" x="300" y="132" width="120" height="20" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
