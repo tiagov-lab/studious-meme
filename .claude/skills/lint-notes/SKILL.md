@@ -43,9 +43,9 @@ Each check has an ID. Report the ID, the file and line, and a one-line fix.
 
 ### RA summary file (`RA<n> - <nombre>.md`)
 
-- **R1** It has an index of topics with relative links. Each link target exists.
-- **R2** Each topic has a 2 to 3 line summary.
-- **R3** It defines the RA dataset (a schema or an XML document) in a code block. Report a missing dataset as a warning when the RA has any `Ejemplo`.
+- **R1** It does not list or describe its topics. The PDF table of contents does that.
+- **R2** It has no characters or story. A case shared by several RA lives in a `0.x` note of the NF, like `BD/NF2 - SQL y bases de datos relacionales/0.1 - Tienda.md`.
+- **R3** If only this RA uses its data, it presents the data (a schema, an XML document or a table).
 - **R4** It has no copied detail from the topic notes.
 
 ### All notes
@@ -58,9 +58,13 @@ Each check has an ID. Report the ID, the file and line, and a one-line fix.
   - `BD`: MySQL/MariaDB. T-SQL in 4.4, 4.5 and all of RA5. MongoDB in RA7.
   - `ED`: Java and JUnit. Git commands in `bash` blocks in 4.3 and 4.4.
   - `LMSGI`: XML, XSD, XSLT, XPath, JSON. HTML, CSS and JavaScript where the RA needs them.
-- **A6** In `ED`, each Mermaid diagram has a one-line caption.
+- **A6** Each figure has a one-line caption. In `ED`, figures are draw.io files in `figuras/`, not Mermaid blocks. A caption explains each shape the figure uses.
 - **A7** The Markdown uses only elements Pandoc converts: headings, bullets, tables, fenced code, links, bold, `<details>`.
 - **A8** Doubtful text and unverified answers keep a `TODO:` line.
+- **A10** The text does not mention the course, its capsules, its material or its assignments (`el curso`, `la cápsula`, `el material`, `la práctica`). It has no `Ampliación` label.
+- **A11** No characters: no personal names in cases, examples, code strings or headings. Data uses codes such as `P1`.
+- **A12** Headings name the concept or operation, never the case.
+- **A13** A worked algorithm appears in one topic only. Another topic links to it or uses a simpler example.
 - **A9** The path follows `<MÓDULO>/NF<n> - <tema del NF>/RA<n> - <nombre>/<n.m> - <tema>.md`. Report a path over 200 characters.
 
 ### Style (all notes, rules in `style.md`)
@@ -94,6 +98,15 @@ grep -rn '^## ' BD ED --include='[0-9]*.md' | grep -v -e '## Idea clave' -e '## 
 
 # A9: long paths
 find BD ED DASP LMSGI -name '*.md' | awk 'length($0)>200'
+
+# A10: references to the course and extension labels
+grep -rniE 'el curso|del curso|la cápsula|el material|la práctica|ampliación' BD ED DASP LMSGI --include='*.md'
+
+# A11/A12: personal names (list the capitalised words that are not at a sentence start, then read them)
+grep -rnoP '(?<![.!?] )(?<!^)(?<!# )\b[A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}\b' ED --include='*.md' | cut -d: -f3 | sort | uniq -c | sort -rn | head -40
+
+# A13: the same algorithm in several topics
+grep -rlniE 'búsqueda binaria' BD ED --include='*.md'
 
 # C1: em dashes, emoji, horizontal rules in note bodies
 grep -rnP '—|[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' BD ED DASP LMSGI --include='*.md'

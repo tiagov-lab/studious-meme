@@ -68,7 +68,7 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 
 - Define qué es cada concepto antes de explicar para qué sirve. Si dos términos se confunden, muestra la diferencia con el mismo caso. Por ejemplo, el modelo conceptual contiene las reglas y el diagrama las expresa con símbolos.
 - Usa el indicativo para explicar una regla o interpretar un resultado. Reserva el imperativo para los pasos que el lector debe ejecutar.
-- Explica la regla directamente. Omite las referencias a «la práctica» o «el material» que no ayuden a localizar información.
+- Escribe cada regla como un libro de texto. No menciones el curso, las cápsulas, el material ni las prácticas («según el curso», «la cápsula agrupa»). No marques el contenido que el curso no trata con etiquetas como «Ampliación». Si un dato no está en el material, compruébalo en la documentación oficial y escríbelo igual que el resto.
 - Revisa juntos el resumen y los temas. Si el ejemplo ya demuestra una regla, elimina las frases que repiten la misma conclusión. Conserva las condiciones que justifican la decisión.
 - Introduce cada tabla con el caso que explica sus datos. Define las siglas en su primer uso. En una comparación, incluye todas las alternativas y distingue las magnitudes que se comparan.
 - Para explicar una transformación, muestra el estado inicial y el problema concreto. Sigue los mismos datos en cada paso. Indica qué cambia y por qué. Si un paso no requiere cambios, explica qué condición ya se cumple.
@@ -79,6 +79,11 @@ Aplica siempre los principios de ASD-STE100 adaptados al español al escribir y 
 - Define el concepto en términos generales. Separa la regla de los nombres y los valores del caso. En una tabla de tipos, distingue el significado de cada tipo del ejemplo de valor.
 - Define cada concepto por lo que es. No presentes como parte de la definición una capacidad opcional, como repartir los datos entre muchos servidores.
 - Escribe las definiciones y las explicaciones generales sin los datos del caso. Reserva los registros, los clientes y los valores concretos para los ejemplos. En un tema de teoría, un ejemplo basta para cada regla.
+- No uses personajes en los casos ni en los ejemplos. Escribe «el usuario», «el perfil» o «el cliente». Identifica los datos con códigos, como `P1` y `P2`.
+- Titula cada apartado con el concepto o la operación que explica. No uses el nombre del caso ni de sus datos en los títulos.
+- Antes de cada ejemplo de código, indica qué dato busca o calcula y con qué entrada.
+- Muestra cada algoritmo de ejemplo en un solo tema. En los demás temas, enlázalo o usa el ejemplo más sencillo que muestre la regla. Prefiere los ejemplos del material del curso, como «el mayor de dos valores» para un diagrama de flujo.
+- Si una frase indica un cambio en un código o en un script, muestra la línea nueva en un bloque.
 - Evita las referencias temporales sin término, como «al final». Indica qué hecho marca el momento.
 - Si el curso usa un término en español para una instrucción, muestra ambos juntos en el título o en la primera frase. Empieza cada explicación de sintaxis por la palabra clave que el lector debe localizar.
 - Introduce una operación cada vez. Indica qué dato se busca. Muestra el ejemplo mínimo y su resultado antes de combinarlo con otra operación. Explica qué condición exige cada alternativa.
@@ -126,15 +131,15 @@ GROUP BY cliente;
 
 ````
 
-- En temas de teoría, usa una tabla o un diagrama Mermaid si facilita la comprensión.
+- En temas de teoría, usa una tabla o una figura si facilita la comprensión.
 
 ### Archivo de resumen del RA
 
 - El PDF de cada módulo empieza con una tabla de contenidos agrupada por NF. Dentro de cada NF, muestra cada RA con sus temas. Enlaza el título del NF al primer RA del grupo. Termina con un índice temático alfabético con enlaces y números de página. No añadas índices a los resúmenes de RA.
 - En el índice temático, selecciona los conceptos que el estudiante buscaría por separado. Agrupa las propiedades que se explican juntas, como las cinco V de Big Data. Deja los títulos del temario en la tabla de contenidos. En BD, actualiza `tools/BD.index.json` al revisar cada tema. Conserva todas las definiciones en los apuntes aunque no aparezcan en el índice.
-- Presenta el caso del RA en un párrafo breve. Antes de usar los datos, explica qué base de datos de ejemplo usan los temas y de dónde viene. Empieza cada RA en página nueva. Mantén el flujo de texto entre temas. Deja que el generador inserte los saltos de página.
+- No describas qué explica cada tema. La tabla de contenidos ya lo muestra. Empieza cada RA en página nueva. Mantén el flujo de texto entre temas. Deja que el generador inserte los saltos de página.
 - No copies los detalles de los apuntes de cada tema.
-- Presenta aquí el caso común. Si el esquema o el documento XML ya se entiende, inclúyelo en el resumen. Si el tema enseña a construirlo, introduce los datos en el primer ejemplo que los necesite. Usa el mismo conjunto en los demás ejemplos. No enlaces los nombres de las tablas ni los datos del ejemplo al resumen del RA.
+- Si varios RA usan el mismo programa o la misma base de datos, preséntalo en una nota `0.1` del NF, antes del primer RA. Usa `BD/NF2 - SQL y bases de datos relacionales/0.1 - Tienda.md` como modelo: indica qué hace el sistema, qué datos guarda y cómo se ejecutan los ejemplos. Si solo un RA usa los datos, preséntalos en su resumen. Si el esquema o el documento XML ya se entiende, inclúyelo en el resumen. Si el tema enseña a construirlo, introduce los datos en el primer ejemplo que los necesite. Usa el mismo conjunto en los demás ejemplos. No enlaces los nombres de las tablas ni los datos del ejemplo al resumen del RA.
 
 ### RA con un solo archivo (DASP y LMSGI)
 
@@ -162,7 +167,8 @@ GROUP BY cliente;
 - Ejecuta `python3 tools/export_drawio.py` desde la raíz después de editar los diagramas. Incluye el archivo `.drawio` y su `.svg` en el mismo commit. Inserta cada figura en una línea independiente con `![](figuras/nombre.svg)`.
 - Sigue la notación de NF1. Coloca cada par (mínimo, máximo) junto a la entidad que se cuenta. Comprueba los dos sentidos de lectura y el subrayado de los identificadores en el PDF.
 
-- En `ED`, usa bloques Mermaid para los diagramas UML de clases, secuencia, casos de uso, actividad y estados.
+- En `ED`, dibuja todas las figuras con draw.io, también los diagramas UML. Sigue las reglas de archivos y exportación de BD.
+- Para comparar códigos de varios lenguajes, colócalos en columnas dentro de una figura de draw.io con el aspecto de un bloque de código.
 - Si el lector necesita reconocer una notación, muestra un ejemplo gráfico con los símbolos correctos. Explica cómo se interpreta cada símbolo en ese caso. Evita sustituir la figura por instrucciones de dibujo.
 - En BD, para mostrar las tablas que intervienen en una consulta, usa el esquema del RA3 de NF2 como modelo. Muestra las columnas y marca las claves. Une las filas correspondientes con la notación de pata de gallo. Para el modelo conceptual, conserva la notación E/R de NF1.
 - En los diagramas E/R de BD, usa la opción B de la figura 11. Usa Nimbus Sans de unos 9 pt. Centra el nombre de cada entidad en negrita sobre fondo gris claro (`#EEEEEE`). Traza líneas de 0,6 pt. Alinea cada identificador con el centro de su entidad. Para una relación binaria sencilla, centra el diagrama y usa cerca del 56 % del ancho del texto.
@@ -177,6 +183,8 @@ GROUP BY cliente;
 - En una figura que reproduce código, conserva la sangría y el aspecto de un bloque de código.
 - Añade un pie breve a cada diagrama. En el PDF usa la muestra B. Centra el pie bajo la figura en letra con remates de 8 pt. Escribe «Figura n.» en negrita y el resto en redonda. Mantén la figura y su pie en la misma página. Comprueba el tamaño real en el PDF.
 - Tras añadir o mover una figura, revisa la numeración y las referencias en el texto. Comprueba que ninguna etiqueta toque una línea o un borde.
+- Si la figura usa formas distintas, como cuadros, cilindros o rombos, explica en el pie qué representa cada forma.
+- No añadas a una figura etiquetas que repiten el texto cercano, como el número de fases de un proceso.
 - Para generar el PDF, `mmdc` convierte cada bloque Mermaid a SVG.
 
 ## Generación de los PDF
