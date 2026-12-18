@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
 
-from tools.build import NoteIndex, ROOT, build_module, has_notes, render_figures
+from tools.build import NoteIndex, ROOT, build_module, has_notes, pending_titles, render_figures
 
 
 class FigureTests(unittest.TestCase):
@@ -35,6 +35,14 @@ class ChapterContent(unittest.TestCase):
         self.assertFalse(has_notes(["# RA1", "## Tema\n- [ ] TODO: Completar."]))
         self.assertFalse(has_notes(["# RA1\nTODO(tiago): Revisar."]))
         self.assertFalse(has_notes(["# RA1", "## Tema"]))
+
+    def test_pending_titles_list_ra_and_topics(self):
+        chapter = ["# RA4 - Optimización\n- [ ] TODO: Completar.",
+                   "## 4.3 Control de versiones.\n- [ ] TODO: Completar.",
+                   "### 4.4 Repositorio.\n- [ ] TODO: Completar.",
+                   "### 4.4.1 Repositorios remotos.\n- [ ] TODO: Completar."]
+        self.assertEqual(pending_titles(chapter),
+                         ("RA4 - Optimización", ["4.3 Control de versiones.", "4.4 Repositorio."]))
 
     def test_keep_partially_written_chapter(self):
         self.assertTrue(has_notes(["# RA1\nTODO: Resumen.", "## Tema\nTexto."]))

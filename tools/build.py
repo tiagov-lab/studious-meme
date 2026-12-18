@@ -193,6 +193,16 @@ def has_notes(chapter):
                for part in chapter for line in TODO.sub("", part).splitlines())
 
 
+def pending_titles(chapter):
+    """RA title and topic titles of a placeholder chapter, for the contents."""
+    titles = [(len(m.group(1)), m.group(2).strip()) for part in chapter
+              for m in map(HEADING.match, part.splitlines()) if m]
+    ra = next((t for level, t in titles if level == 1), "")
+    # A topic kept in a folder (4.4 with 4.4.1...) sits one level deeper.
+    return ra, [t for level, t in titles
+                if level == 2 or (level == 3 and re.match(r"\d+\.\d+\.? ", t))]
+
+
 def module_entries(root):
     """The numbered 0.x notes introduce the shared case before the first NF."""
     groups = sorted((p for p in root.iterdir() if p.is_dir()),
@@ -209,6 +219,7 @@ def module_entries(root):
 def build_module(mod, use_mmdc, keep_todos=True):
     parts = []
     chapter_groups = []
+    entries = []
     index = NoteIndex()
     for group, ra in module_entries(ROOT / mod):
         files = ra_files(ra)
@@ -230,7 +241,10 @@ def build_module(mod, use_mmdc, keep_todos=True):
         if chapter and (not use_mmdc or has_notes(chapter)):
             is_intro = chapter[0].splitlines()[0:1] == [f"# {group}"]
             chapter_groups.append((group, is_intro))
+            entries.append((group, is_intro, None))
             parts.extend(chapter)
+        elif chapter:
+            entries.append((group, False, pending_titles(chapter)))
     index.validate()
     BUILD.mkdir(exist_ok=True)
     md = BUILD / f"{mod}.md"
@@ -246,6 +260,15 @@ def build_module(mod, use_mmdc, keep_todos=True):
             f"({json.dumps(name, ensure_ascii=False)}, {json.dumps(intro)})"
             for name, intro in chapter_groups
         )
+        listed = ", ".join(
+            "(" + ", ".join([json.dumps(name, ensure_ascii=False), json.dumps(intro),
+                             "none" if pending is None else
+                             "(" + json.dumps(pending[0], ensure_ascii=False) + ", ("
+                             + "".join(json.dumps(t, ensure_ascii=False) + ", " for t in pending[1])
+                             + "))"]) + ")"
+            for name, intro, pending in entries
+        )
+        template = template.replace("// contents entries", listed + ",")
         if not chapter_groups:
             template = "Este módulo aún no tiene apuntes."
         (BUILD / f"{mod}.contents.typ").write_text(
